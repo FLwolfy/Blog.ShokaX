@@ -68,9 +68,20 @@
     height: 100%;
     z-index: 5;
     pointer-events: none;
-    background-image: radial-gradient(rgba(0, 0, 0, 0.5) 0.8px, transparent 0.8px);
-    background-size: 2px 2px; /* 调节点点大小和间距 */
+
+    /* 叠加暗角效果 */
+    background: radial-gradient(circle at center,
+      rgba(0, 0, 0, 0) 70%,   /* 中心透明 */
+      rgba(0, 0, 0, 0.6) 100% /* 边缘变暗 */
+    );
+
+    /* 如果还要保留你的点阵，就叠加两层 */
+    background-image:
+      radial-gradient(rgba(0, 0, 0, 0.5) 0.5px, transparent 0.5px),
+      radial-gradient(circle at center, rgba(0,0,0,0) 70%, rgba(0,0,0,0.6) 100%);
+    background-size: 3px 3px, cover;
   }
+
 }
 
 @keyframes imageAnimation {
