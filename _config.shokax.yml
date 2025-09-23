@@ -1,4 +1,4 @@
-alternate: testName # 站点大标题
+alternate: FLwolfy # 站点大标题
 
 statics: "/" # 静态文件根目录
 assets: "assets"
@@ -31,7 +31,7 @@ homeConfig:
   fixedCover: "" # 主页面cover(为空则使用bing随机图片)
   coverConfig:
     enableCover: true # 是否开启头图
-    enablePreload: true #是否开启预加载头图
+    enablePreload: true # 是否开启预加载头图
     enableNextGradientCover: false # 使用CSS渐变作为上/下一页封面
   cateCards:
     - slug: # 分类 slug
@@ -63,8 +63,8 @@ playerAPI: "https://api.injahow.cn" # 结尾不带/,只填写域名
 # 使用vercel自行部署,请参考: https://github.com/xizeyoupan/Meting-API
 
 icon:
-  favicon: "/favicon.ico"
-  apple_touch_icon: "/apple-touch-icon.png"
+  favicon: "/core/favicon.ico"
+  apple_touch_icon: "/core/apple-touch-icon.png"
 
 seo:
   bing:
@@ -79,11 +79,11 @@ visitor:
 
 darkmode: true
 auto_dark: # 自动亮/暗模式
-  enable: true #是否开启
-  start: 20 #开始时间
-  end: 7 #结束时间
+  enable: true # 是否开启
+  start: 20 # 开始时间
+  end: 7 # 结束时间
 
-auto_scroll: false
+auto_scroll: true
 
 loader:
   start: true # 进入页面时显示加载动画
@@ -100,24 +100,25 @@ fireworks:
         move: ["emit"]
         easing: easeOutExpo
         colors:
-          - "rgba(255,182,185,.9)"
-          - "rgba(250,227,217,.9)"
-          - "rgba(187,222,214,.9)"
-          - "rgba(138,198,209,.9)"
-        number: 30
-        duration: [1200, 1800]
+          - "rgba(180,120,255,0.9)"  # 紫色，更亮更柔和
+          - "rgba(255,180,120,0.9)"  # 橙色，更亮
+          - "rgba(120,180,255,0.9)"  # 蓝色，更亮
+        number: 15                   # 粒子数量减少，动画更轻快
+        duration: [900, 1300]        # 略短持续时间
         shapeOptions:
-          radius: [16, 32]
+          radius: [3, 6]             # 半径更小
+          alpha: 0.9                 # 增加透明度效果
+          lineWidth: 2               # 线条更细，视觉更轻盈
       - shape: circle
         move: ["diffuse"]
         easing: easeOutExpo
-        colors: ["#fff"]
+        colors: ["rgba(255,255,255,0.7)"] # 白色扩散粒子
         number: 1
-        duration: [1200, 1800]
+        duration: [900, 1300]
         shapeOptions:
-          radius: 20
+          radius: 5
           alpha: 0.5
-          lineWidth: 6
+          lineWidth: 3
 
 font:
   enable: true
@@ -172,11 +173,11 @@ menu:
   #   default: / || user
   #   aboutsite: /about/  || user
   #   admiration: /admiration/ || coffee
-  # posts:
-  #   default: / || feather
-  #   archives: /archives/ || list-alt
-  #   categories: /categories/ || th
-  #   tags: /tags/ || tags
+  posts:
+    default: / || feather
+    archives: /archives/ || list-alt
+    categories: /categories/ || th
+    tags: /tags/ || tags
   # friends: /friends/ || heart
 
 # https://twikoo.js.org
@@ -235,7 +236,7 @@ pagefind: # pagefind 本地搜索 https://pagefind.app/
 # Value before `||` delimiter is the target permalink,
 # secend value is the name of Font icon.
 social:
-  github: https://github.com/yourname || github || "#191717"
+  github: https://github.com/flwolfy || github || "#191717"
   #gitee: https://gitee.com/yourname || gitee || "#e60026"
   #google: https://plus.google.com/yourname || google
   #twitter: https://twitter.com/yourname || twitter || "#00aff0"
@@ -243,7 +244,7 @@ social:
   #music: https://music.163.com/#/user/home?id=yourid || cloud-music || "#e60026"
   #weibo: https://weibo.com/yourname || weibo || "#ea716e"
   #about: https://about.me/yourname || address-card || "#3b5998"
-  #email: mailto:foo@xxx.com || envelope || "#55acd5"
+  email: mailto:hsuankailiao@gmail.com || envelope || "#55acd5"
   #facebook: https://www.facebook.com/yourname || facebook
   #stackoverflow: https://stackoverflow.com/ || stack-overflow
   #youtube: https://youtube.com/yourname || youtube
@@ -256,7 +257,7 @@ sidebar:
   position: left
   # position: right
   # Replace the default avatar image under <root>/source/_data/assets/ and set the url here.
-  avatar: avatar.jpg
+  avatar: core/avatar.jpg
 
 widgets:
   # if true, will show random posts
@@ -292,7 +293,7 @@ outime:
 
 reward:
   # If true, reward will be displayed in every article by default.
-  enable: true
+  enable: false
   account:
     wechatpay: /wechatpay.png
     alipay: /alipay.png
