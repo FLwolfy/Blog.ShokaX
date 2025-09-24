@@ -73,9 +73,6 @@
 			],
 			"TapBody": [
 				{
-					"File": "mtn/motion_201.motion3.json"
-				},
-				{
 					"File": "mtn/motion_400.motion3.json"
 				}
 			]

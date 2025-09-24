@@ -45,6 +45,20 @@ script.
         step: config.resize.step,
         origin: config.resize.origin
       });
+
+      // ================================
+      // 点击 Live2D 抖动功能
+      // ================================
+      const live2dEl = document.getElementById("live2d");
+      if(live2dEl){
+        live2dEl.addEventListener("click", () => {
+          live2dEl.classList.add("live-2d-shake");
+          live2dEl.addEventListener("animationend", function handler() {
+            live2dEl.classList.remove("live-2d-shake");
+            live2dEl.removeEventListener("animationend", handler);
+          });
+        });
+      }
     });
   }
 
