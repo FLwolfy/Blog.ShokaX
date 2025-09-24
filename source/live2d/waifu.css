@@ -3,19 +3,20 @@
    底部固定，竖排文字，可滑动显示
 ====================================================== */
 #waifu-toggle {
-  background-color: rgba(252, 190, 65, 0.7); /* 半透明背景 */
-  border-radius: 0.3125rem; /* 5px 圆角 */
-  bottom: 4.125rem; /* 66px 底部距离 */
+  background-color: rgba(252, 190, 65, 0.7);
+  border-radius: 0.3125rem; /* 5px */
+  bottom: 4.125rem; /* 66px */
   color: #fff;
   cursor: pointer;
   font-size: 0.75rem; /* 12px */
   left: 0;
-  margin-left: -6.25rem; /* -100px 隐藏在左侧 */
-  padding: 0.3125rem 0.125rem 0.3125rem 0.3125rem; /* 5px 2px 5px 5px */
+  margin-left: -6.25rem; /* -100px */
+  padding: 0.3125rem 0.125rem 0.3125rem 0.3125rem;
   position: fixed;
-  transition: margin-left 1s;
+  transition: margin-left 1s ease;
   width: 3.75rem; /* 60px */
-  writing-mode: vertical-rl; /* 文字竖排 */
+  writing-mode: vertical-rl;
+  will-change: margin-left;
 }
 
 #waifu-toggle.waifu-toggle-active {
@@ -28,52 +29,43 @@
 
 /* ======================================================
    Waifu 主体
-   初始隐藏，固定底部
+   固定底部
 ====================================================== */
 #waifu {
-  bottom: -62.5rem; /* -1000px 隐藏 */
-  left: 0;
-  line-height: 0;
   margin-bottom: -0.625rem; /* -10px */
   position: fixed;
-  transform: translateY(0.1875rem); /* 3px 初始偏移 */
-  transition: transform 0.3s ease-in-out, bottom 3s ease-in-out;
   z-index: 1;
-}
-
-#waifu:hover {
-  transform: translateY(0); /* 悬停时复位 */
 }
 
 /* ======================================================
    Waifu 提示框
-   背景半透明，边框荧光，圆角
+   半透明背景 + 荧光边框
 ====================================================== */
 #waifu-tips {
-  background-color: rgba(236, 217, 188, 0.5); /* 半透明背景 */
-  border: 0.0625rem solid rgba(224, 186, 140, 0.62); /* 边框 */
-  border-radius: 0.75rem; /* 12px 圆角 */
+  background-color: rgba(236, 217, 188, 0.5);
+  border: 0.0625rem solid rgba(224, 186, 140, 0.62);
+  border-radius: 0.75rem;
   box-shadow:
-    0 0 0.5rem 0.125rem rgba(236, 217, 188, 0.8), /* 荧光发光 */
-    0 0.1875rem 0.9375rem 0.125rem rgba(191, 158, 118, 0.2); /* 投影 */
+    0 0 0.5rem 0.125rem rgba(236, 217, 188, 0.8),
+    0 0.1875rem 0.9375rem 0.125rem rgba(191, 158, 118, 0.2);
   font-size: 1.375rem; /* 22px */
-  line-height: 1.5rem; /* 24px */
-  margin: -5rem 1.25rem 0.625rem 1.25rem; /* -80px 20px 10px 20px */
+  line-height: 1.5rem;
+  margin: -5rem 1.25rem 0.625rem 1.25rem;
   min-height: 4.375rem; /* 70px */
   opacity: 0;
   overflow: hidden;
-  padding: 0.3125rem 0.625rem; /* 5px 10px */
+  padding: 0.3125rem 0.625rem;
   text-overflow: ellipsis;
-  transition: opacity 1s;
+  transition: opacity 0.2s ease;
   width: 22.5rem; /* 360px */
   word-break: break-all;
   color: var(--color-red);
-  font-weight: bold; /* 字体加粗 */
+  font-weight: bold;
+  will-change: opacity;
 }
 
 #waifu-tips.waifu-tips-active {
   opacity: 1;
-  transition: opacity 0.2s;
 }
 
 #waifu-tips span {
@@ -82,7 +74,7 @@
 
 /* ======================================================
    Live2D 容器
-   毛玻璃背景 + 边框荧光 + 四周羽化
+   毛玻璃背景 + 荧光边框 + 羽化
 ====================================================== */
 #live2d {
   cursor: grab;
@@ -90,17 +82,16 @@
   width: 25rem;  /* 400px */
   position: relative;
 
-  background-color: var(--grey-6-a2); /* 半透明 */
-  backdrop-filter: blur(0.625rem); /* 毛玻璃模糊 10px */
+  background-color: var(--grey-6-a2);
+  backdrop-filter: blur(0.625rem);
   -webkit-backdrop-filter: blur(0.625rem);
 
-  border-radius: 0.75rem; /* 12px 圆角 */
-  border: 0.625rem solid var(--grey-9-a3); /* 边框 10px */
+  border-radius: 0.75rem;
+  border: 0.625rem solid var(--grey-9-a3);
   box-shadow:
-      0 0 0.9375rem var(--grey-9-a6), /* 外发光 15px */
-      0 0 1.875rem var(--grey-9-a3);  /* 扩散光 30px */
+      0 0 0.9375rem var(--grey-9-a6),
+      0 0 1.875rem var(--grey-9-a3);
 
-  /* 四周羽化透明 */
   -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-size: cover;
@@ -108,6 +99,7 @@
   mask-image: radial-gradient(circle, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
   mask-repeat: no-repeat;
   mask-size: cover;
+  will-change: transform;
 }
 
 #live2d:active {
@@ -122,11 +114,11 @@
   opacity: 0;
   position: absolute;
   left: 50%;
-  bottom: 0.625rem; /* 10px */
+  bottom: 0.625rem;
   transform: translateX(-50%);
-  transition: opacity 1s;
+  transition: opacity 1s ease;
   display: flex;
-  gap: 0.625rem; /* 10px */
+  gap: 0.625rem;
 }
 
 #live2d:hover + #waifu-tool,
@@ -143,24 +135,20 @@
 #waifu-tool svg {
   fill: #7b8c9d;
   cursor: pointer;
-  height: 2.5rem; /* 40px */
-  transition: fill 0.3s;
+  height: 2.5rem;
+  transition: fill 0.3s ease;
 }
 
 #waifu-tool svg:hover {
-  fill: #eea73c; /* #34495e */
+  fill: #eea73c;
 }
 
 /* ======================================================
    Waifu 抖动动画
-====================================================== */
-/* ======================================================
-   点击抖动动画
    类名: live-2d-shake
 ====================================================== */
 .live-2d-shake {
-  animation: live-2d-shake 0.5s; /* 调用 keyframes live-2d-shake，持续0.5秒 */
-  animation-timing-function: ease-in-out;
+  animation: live-2d-shake 0.5s ease-in-out;
 }
 
 /* 复用你已有的 shake keyframes */
@@ -216,5 +204,3 @@
   96% { transform: translate(0.25rem, -0.0625rem) rotate(-0.0625deg); }
   98% { transform: translate(-0.1875rem, -0.1875rem) rotate(-0.0625deg); }
 }
-
-
