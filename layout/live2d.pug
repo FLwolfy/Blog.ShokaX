@@ -1,5 +1,4 @@
 script.
-  const cdnPath = 'https://cdn.jsdelivr.net/gh/letere-gzj/live2d-widget-v3@main'
   const config = {
     path: {
       homePath: "/",
@@ -7,19 +6,13 @@ script.
       cssPath: "/live2d/waifu.css",
       tipsJsonPath: "/live2d/waifu-tips.json",
       tipsJsPath: "/live2d/waifu-tips.js",
-      live2dCorePath: cdnPath + "/Core/live2dcubismcore.js",
-      live2dSdkPath: cdnPath + "/live2d-sdk.js"
+      live2dCorePath: "/live2d/live2dcubismcore.js",
+      live2dSdkPath: "/live2d/live2d-sdk.js"
     },
     tools: ["hitokoto", "asteroids", "express", "photo", "info", "quit"],
     drag: {
-      enable: false,
+      enable: true,
       direction: ["x"]
-    },
-    resize: {
-      defaultScale: 0.7,
-      minScale: 0.2,
-      step: 0.1,
-      origin: "left bottom"
     },
     switchType: "order"
   }
@@ -39,12 +32,6 @@ script.
         dragDirection: config.drag.direction,
         switchType: config.switchType
       });
-      initResize({
-        defaultScale: config.resize.defaultScale,
-        minScale: config.resize.minScale,
-        step: config.resize.step,
-        origin: config.resize.origin
-      });
 
       // ================================
       // 点击 Live2D 抖动功能
@@ -59,7 +46,27 @@ script.
           });
         });
       }
+
+      // ======================================================
+      // 触顶隐藏
+      // ======================================================
+      const SCROLL_THRESHOLD = 50;
+      onScroll(SCROLL_THRESHOLD);
+      window.addEventListener("scroll", () => onScroll(SCROLL_THRESHOLD));
     });
+  }
+
+  function onScroll(threshold) {
+    const waifuEl = document.getElementById("waifu");
+    if (!waifuEl) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (scrollTop < threshold) {
+      let rect = waifuEl.getBoundingClientRect();
+      let visualHeight = rect.height;
+      waifuEl.style.transform = `translateY(${visualHeight}px)`;
+    } else {
+      waifuEl.style.transform = "translateY(0)";
+    }
   }
 
   function loadExternalResource(url, type) {
