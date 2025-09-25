@@ -57,7 +57,6 @@ script.
         if (!canvas) return;
         canvasOpacity += (targetOpacity - canvasOpacity) * FADE_SPEED;
         canvas.style.opacity = canvasOpacity;
-        requestAnimationFrame(updateCanvasOpacity);
     }
 
     // ======================================================
@@ -201,6 +200,11 @@ script.
             cxt.clearRect(0, 0, canvas.width, canvas.height);
             floatList.update();
             floatList.draw(cxt);
+
+            // 启动透明度动画
+            updateCanvasOpacity();
+
+            // 启动下一帧
             stop = requestAnimationFrame(loop);
         }
         loop();
@@ -222,7 +226,6 @@ script.
 
     window.addEventListener("DOMContentLoaded", () => {
         decide();
-        updateCanvasOpacity(); // 启动透明度动画
 
         window.addEventListener("scroll", () => {
             if (!isAllowFloat || !canvas) return;
