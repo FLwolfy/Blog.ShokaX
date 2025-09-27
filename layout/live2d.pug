@@ -36,16 +36,7 @@ script.
       // ================================
       // 点击 Live2D 抖动功能
       // ================================
-      const live2dEl = document.getElementById("live2d");
-      if(live2dEl){
-        live2dEl.addEventListener("click", () => {
-          live2dEl.classList.add("live-2d-shake");
-          live2dEl.addEventListener("animationend", function handler() {
-            live2dEl.classList.remove("live-2d-shake");
-            live2dEl.removeEventListener("animationend", handler);
-          });
-        });
-      }
+      window.addEventListener("click", (event) => clickShake(event));
 
       // ======================================================
       // 触顶隐藏
@@ -67,6 +58,16 @@ script.
     } else {
       waifuEl.style.transform = "translateY(0)";
     }
+  }
+
+  function clickShake(event) {
+    if (event.target.id !== "live2d") return;
+
+    event.target.classList.add("live-2d-shake");
+    event.target.addEventListener("animationend", function handler() {
+      event.target.classList.remove("live-2d-shake");
+      event.target.removeEventListener("animationend", handler);
+    });
   }
 
   function loadExternalResource(url, type) {

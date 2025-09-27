@@ -1,13 +1,15 @@
 ---
 title: Hello World
+description: 这里是测试的简介
 categories:
  - Cat1
  - SubCat1
 tags:
  - Tag1
- - Tag2
+ - 我是标签&……%……&*#&%
  - Tag3
 date: 2025-09-23
+cover: assets/post/hello-world/Cover.jpg
 ---
 
 Welcome to [Hexo](https://hexo.io/)! This is your very first post. Check [documentation](https://hexo.io/docs/) for more info. If you get any problems when using Hexo, you can find the answer in [troubleshooting](https://hexo.io/docs/troubleshooting.html) or you can ask me on [GitHub](https://github.com/hexojs/hexo/issues).

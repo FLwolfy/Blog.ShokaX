@@ -15,11 +15,21 @@ script.
       // 放入 waves
       waves.appendChild(fishContainer);
 
+      // 初始化 fish
       if(typeof RENDERER !== 'undefined' && RENDERER.init){
         RENDERER.$container = fishContainer;
         RENDERER.width = fishContainer.offsetWidth;
         RENDERER.height = fishContainer.offsetHeight;
         RENDERER.init();
       }
+
+      // 非顶部隐藏
+      function checkTop() {
+        var threshold = 15 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+        fishContainer.style.display = window.scrollY > threshold ? 'none' : 'block';
+      }
+      window.addEventListener('scroll', checkTop);
+      checkTop();
     });
+
   })();

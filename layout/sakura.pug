@@ -11,6 +11,7 @@ script.
     const FLOAT_COUNT = 10; // 漂浮物数量
     const FLOAT_SCROLL_THRESHOLD = 50; // 顶部缓冲区 px
     const FADE_SPEED = 0.05; // 每帧透明度变化
+    const OPACITY_THRESHOLD = 0.01; // 透明度阈值（低于该值时隐藏）
 
     // ======================================================
     // 全局变量区
@@ -57,6 +58,13 @@ script.
         if (!canvas) return;
         canvasOpacity += (targetOpacity - canvasOpacity) * FADE_SPEED;
         canvas.style.opacity = canvasOpacity;
+
+        // 当接近 0 时隐藏，提高性能
+        if (canvasOpacity < OPACITY_THRESHOLD) {
+            canvas.style.display = "none";
+        } else {
+            canvas.style.display = "block";
+        }
     }
 
     // ======================================================
