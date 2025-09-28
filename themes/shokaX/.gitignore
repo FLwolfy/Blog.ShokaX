@@ -14,7 +14,7 @@ test.html
 /docs/.vuepress/.cache/
 /docs/.vuepress/dist/
 /docs/.vuepress/.temp
-*.js
+# *.js 保留编译后的 js 文件
 !*.test.js
 test.ts
 *.d.ts
