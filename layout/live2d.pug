@@ -42,12 +42,12 @@ script.
       // 触顶隐藏
       // ======================================================
       const SCROLL_THRESHOLD = 50;
-      onScroll(SCROLL_THRESHOLD);
-      window.addEventListener("scroll", () => onScroll(SCROLL_THRESHOLD));
+      onLive2dScrollTop(SCROLL_THRESHOLD);
+      window.addEventListener("scroll", () => onLive2dScrollTop(SCROLL_THRESHOLD));
     });
   }
 
-  function onScroll(threshold) {
+  function onLive2dScrollTop(threshold) {
     const waifuEl = document.getElementById("waifu");
     if (!waifuEl) return;
     const scrollTop = window.scrollY || document.documentElement.scrollTop;

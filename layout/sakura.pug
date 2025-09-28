@@ -229,14 +229,22 @@ script.
     };
 
     // ======================================================
+    // 滚动窗口变化
+    // ======================================================
+
+    function onSakuraScrollTop() {
+        if (!isAllowFloat || !canvas) return;
+        targetOpacity = window.scrollY < FLOAT_SCROLL_THRESHOLD ? 1 : 0;
+    }
+    
+
+    // ======================================================
     // 页面加载完成后执行
     // ======================================================
 
     window.addEventListener("DOMContentLoaded", () => {
         decide();
+        onSakuraScrollTop();
 
-        window.addEventListener("scroll", () => {
-            if (!isAllowFloat || !canvas) return;
-            targetOpacity = window.scrollY < FLOAT_SCROLL_THRESHOLD ? 1 : 0;
-        });
+        window.addEventListener("scroll", onSakuraScrollTop);
     });
