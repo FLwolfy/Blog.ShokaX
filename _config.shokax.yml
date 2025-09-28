@@ -369,7 +369,7 @@ markdown:
     - plugin:
         name: markdown-it-toc-and-anchor
         enable: true
-        options: # 文章目录以及锚点应用的 class 名称，shoka 系主题必须设置成这样
+        options: # 文章目录以及锚点应用的 class 名称，shoka 系主题必须设置成这样。tocFirstLevel 的值在 pug 中的 `toc` 函数中设置
           tocClassName: "toc"
           anchorClassName: "anchor"
     - plugin:

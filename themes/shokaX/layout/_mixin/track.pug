@@ -37,7 +37,7 @@ mixin postTrack(post)
 
         //- 如果有封面图
         .track-image
-            img(src=url_for(cover) loading="lazy" decoding="async" alt=title)
+            img(src=url_for(cover) decoding="async" alt=title)
 
         //- META 不显示，仅提供信息
         .track-meta-html
@@ -46,7 +46,7 @@ mixin postTrack(post)
 
 mixin postInfo()
   .track-cover
-    img(src='' alt='Info Cover')
+    img(src='' decoding="async" alt='Info Cover')
     h3.track-info-title=__('post.untitled')
 
   .track-card
