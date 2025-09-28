@@ -40,7 +40,7 @@ date: 2025-06-21
 
 需要特别注意的有两点：DA 在近打点是可以**穿盾**的，较为安全，可以作为一种出其不意的接近手段；DA 的攻击判定前期是甜点判定，具备非常优秀的击飞能力。若能在自身中高波导时命中甜点，是个不错的击杀确认。
 
-| ![Lucario Jab 1](/assets/post/lucario-guide/LucarioDashAttack.gif) |
+| ![Lucario Dash Attack](/assets/post/lucario-guide/LucarioDashAttack.gif) |
 |---|
 
 #### 横强攻击 | 横T

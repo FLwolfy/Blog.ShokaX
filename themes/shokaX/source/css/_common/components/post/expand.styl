@@ -137,6 +137,7 @@
     &::after {
       color: var(--color-grey);
       content: "≻꧂";
+      margin-left: 0.25rem;
       opacity: 0.4;
     }
   }
@@ -282,15 +283,44 @@
     color: inherit;           // 保持文字颜色和正文一致
   }
 
+  img {
+    width: auto;
+    display: block;
+    object-fit: cover;
+
+    background: var(--grey-4);
+    border: 0.3rem solid var(--color-grey); /* 单元格线条加粗 */
+    padding: 0.7rem 0.7rem;                /* 给点内边距，不会太挤 */
+
+    /* 禁用 hover 遮罩 */
+    opacity: 1 !important;
+    filter: none !important;
+    transition: none !important;
+    :hover {
+      opacity: 1 !important;
+      filter: none !important;
+    }
+  }
+
   table {
+    width: auto;
+    margin-left: auto;  /* 水平居中 */
+    margin-right: auto;
     border-collapse: collapse;              /* 合并边框 */
     border: 0.3rem solid var(--color-grey); /* 外框加粗 */
+
+    img {
+      min-height: 14rem;
+      max-height: 14rem;
+      border: 0;
+      padding: 0;
+    }
   }
   table th,
   table td {
     background: var(--grey-4);
     border: 0.3rem solid var(--color-grey); /* 单元格线条加粗 */
-    padding: 0.5rem 0.75rem;                /* 给点内边距，不会太挤 */
+    padding: 0.7rem 0.7rem;                /* 给点内边距，不会太挤 */
   }
 
   ruby {
