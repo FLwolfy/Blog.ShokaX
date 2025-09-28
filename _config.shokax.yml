@@ -227,7 +227,7 @@ summary:
 # 在每次 generate 完成后需要执行`pnpm dlx pagefind --site public`，再 deploy，否则 Pagefind 无法正常工作
 # 参见：https://docs.shokax.kaitaku.xyz/features/search/#pagefind-%E6%90%9C%E7%B4%A2
 pagefind: # pagefind 本地搜索 https://pagefind.app/
-  enable: false # 是否启用
+  enable: true # 是否启用
 
 
 # Social Links
@@ -239,7 +239,7 @@ social:
   github: https://github.com/flwolfy || github || "#191717"
   #gitee: https://gitee.com/yourname || gitee || "#e60026"
   #google: https://plus.google.com/yourname || google
-  #twitter: https://twitter.com/yourname || twitter || "#00aff0"
+  twitter: https://twitter.com/fl_wolfy || twitter || "#00aff0"
   #zhihu: https://www.zhihu.com/people/yourname || zhihu || "#1e88e5"
   #music: https://music.163.com/#/user/home?id=yourid || cloud-music || "#e60026"
   #weibo: https://weibo.com/yourname || weibo || "#ea716e"
