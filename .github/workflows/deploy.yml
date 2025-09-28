@@ -1,0 +1,44 @@
+name: Deploy Hexo to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Blog source
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 'lts/*'
+
+      - name: Install dependencies
+        run: |
+          npm install -g pnpm
+          pnpm install
+
+      - name: Clean old files
+        run: pnpm dlx hexo clean
+
+      - name: Generate static files
+        run: pnpm dlx hexo generate
+
+      - name: Run Pagefind Initialization
+        run: pnpm dlx pagefind --site public
+
+      - name: Deploy to FLwolfy.github.io
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          personal_token: ${{ secrets.API_TOKEN_GITHUB }}
+          external_repository: FLwolfy/FLwolfy.github.io
+          publish_dir: ./public
+          publish_branch: main
+          keep_files: false
+          user_name: Hsuan-Kai Liao
+          user_email: hsuankailiao@gmail.com
