@@ -151,11 +151,11 @@
     }
 
     .item::after {
-      content: none;
+      content: none !important;
     }
 
     .item::before {
-      content: none;
+      content: none !important;
     }
   }
 }
@@ -223,6 +223,13 @@
 }
 
 /* ==============================
+   track-meta-html：Meta 完整信息容器
+   ============================== */
+.track .track-meta-html {
+  display: none;
+}
+
+/* ==============================
    响应式
    ============================== */
 @media (max-width: 768px) {
@@ -264,12 +271,12 @@
   display: block;
   gap: 0;
 
-  /* 底部渐变透明效果 */
-  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
+  /* 左侧渐变透明效果 */
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%);
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-size: cover;
 
-  mask-image: linear-gradient(to left, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to left, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%);
   mask-repeat: no-repeat;
   mask-size: cover;
 
@@ -296,7 +303,7 @@
    track-cover：封面图
    ============================== */
 .track-cover {
-  position: absolute;
+  position: relative;
   top: 0;
   left: 0;
   width: 100%;
@@ -304,15 +311,14 @@
   overflow: hidden;
 
   /* 底部渐变透明效果 */
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-size: cover;
 
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
   mask-repeat: no-repeat;
   mask-size: cover;
 
-  a,
   img {
     display: block;
     width: 100%;
@@ -320,6 +326,38 @@
     object-fit: cover;
     pointer-events: none; /* 默认禁止点击 */
   }
+}
+
+/* ==============================
+   track-info-title：标题
+   ============================== */
+.track-cover .track-info-title {
+  position: absolute;
+  width: 95%;
+  top: 35%;          /* 垂直居中 */
+  left: 50%;         /* 水平居中 */
+  transform: translate(-50%, -50%);
+
+  color: var(--color-orange);
+  font-size: 3rem;
+  line-height: 3.2rem;
+  font-weight: bold;
+  text-align: center;
+
+  /* 文字阴影替代描边，兼容性更好（叠加多层） */
+  text-shadow: 
+    -0.1rem -0.1rem 0 var(--grey-8),  
+     0.1rem -0.1rem 0 var(--grey-8),
+    -0.1rem  0.1rem 0 var(--grey-8),
+     0.1rem  0.1rem 0 var(--grey-8);
+
+  /* 多行省略号 */
+  display: -webkit-box;            /* 盒子模型 */
+  -webkit-box-orient: vertical;    /* 垂直布局 */
+  -webkit-line-clamp: 2;           /* 限制最多两行 */
+  overflow: hidden;                /* 超出隐藏 */
+  text-overflow: ellipsis;         /* 省略号 */
+  word-break: break-word;          /* 避免长单词撑开 */
 }
 
 /* ==============================
@@ -331,7 +369,7 @@
   left: 0;
   width: 100%;
   height: 70%;
-  padding: 1.2rem 2rem 2.5rem 2rem;
+  padding: 0.6rem 2rem 2.5rem 2rem;
   box-sizing: border-box;
 
   display: flex;
@@ -339,31 +377,44 @@
 }
 
 /* ==============================
-   track-info-title：标题
-   ============================== */
-.track-info-title {
-  font-size: 1.2rem;
-  margin-top: 0 !important;
-  font-weight: bold;
-  text-decoration: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ==============================
    track-info-meta：Meta 信息
    ============================== */
 .track-info-meta {
-  font-size: 0.8rem;
-  line-height: 1rem;
-  color: #888;
+  display: flex;
+  width: 100%;
+  height: 1.2rem;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+
+  .meta {
+    line-height: 0.9rem;
+
+    .item {
+      padding: 0;
+      font-size: 0.75rem;
+
+      &::after {
+        border: none;
+      }
+    }
+
+    .item::after {
+      content: none !important;
+    }
+
+    .item::before {
+      content: none !important;
+    }
+  }
 }
 
 /* ==============================
    track-info-description：描述
    ============================== */
 .track-info-description {
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.2rem;
   overflow: hidden;
   flex: 1 1 auto; /* 填充剩余空间 */
@@ -383,65 +434,50 @@
   align-items: center;
   justify-content: center;
   width: 80%;
-  height: 2rem; /* 固定高度 */
+  height: 2rem;
   padding: 0.5rem 1%;
   margin: 0 10%;
-  margin-top: auto; /* 推到底部 */
+  margin-top: auto;
   font-size: 1.5rem;
   font-weight: 500;
-  background-color: $btn-default-bg;
+  color: var(--header-text-color);
   border: none;
-  border-radius: 4px;
+  border-radius: 1rem;
   text-decoration: none;
   text-align: center;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
+  transition: transform 0.6s ease;
 
-  &:hover {
-    background-color: $btn-default-hover-bg;
-    transform: translateY(-1px);
-  }
+  /* 纯 CSS 渐变背景 */
+  background: linear-gradient(135deg, var(--color-pink), var(--color-orange));
 }
+
+.track-info-readmore:hover {
+  transform: translateY(-0.5rem);
+}
+
+
 
 /* ==============================
    响应式布局
    ============================== */
 @media (max-width: 768px) {
   .track-detail {
-    width: 98%;
+    width: 100%;
     height: 28rem;
-    right: 1%;
 
-    /* 顶部渐变遮罩 */
-    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
+    /* 底部渐变透明效果 */
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
     -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    -webkit-mask-composite: destination-in;
+    -webkit-mask-size: cover;
 
-    mask-image: linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
     mask-repeat: no-repeat;
-    mask-size: 100% 100%;
-    mask-composite: intersect;
+    mask-size: cover;
   }
 
   .track-cover {
-    width: 98%;
-    left: 1%;
+    width: 100%;
     position: relative;
-
-    /* 上下 + 左右渐变遮罩 */
-    -webkit-mask-image: 
-      linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 30%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%),
-      linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%);
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%, 100% 100%;
-    -webkit-mask-composite: destination-in;
-
-    mask-image: 
-      linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 30%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%),
-      linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%);
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%, 100% 100%;
-    mask-composite: intersect;
   }
 }

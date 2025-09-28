@@ -39,17 +39,20 @@ mixin postTrack(post)
         .track-image
             img(src=url_for(cover) loading="lazy" decoding="async" alt=title)
 
+        //- META 不显示，仅提供信息
+        .track-meta-html
+            +PMRender(post, true)
+
 
 mixin postInfo()
   .track-cover
     img(src='' alt='Info Cover')
+    h3.track-info-title=__('post.untitled')
 
   .track-card
-    h3.track-info-title=__('post.untitled')
-    //- .track-info-meta
-    //-   != partial('_partials/post/post-meta-short.njk', { post: post })
+    .track-info-meta
     p.track-info-description='123'
-    a.track-info-readmore(href='#') 继续阅读→
+    a.track-info-readmore(href='#') More→
 
 mixin osuWheel()
     script.
