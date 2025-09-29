@@ -32,6 +32,12 @@ jobs:
       - name: Run Pagefind Initialization
         run: pnpm dlx pagefind --site public
 
+      - name: Preserve CNAME from repository
+        run: |
+          if [ -f ../FLwolfy.github.io/CNAME ]; then
+            cp ../FLwolfy.github.io/CNAME ./public/CNAME
+          fi
+
       - name: Deploy to FLwolfy.github.io
         uses: peaceiris/actions-gh-pages@v3
         with:
