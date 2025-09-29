@@ -14,45 +14,44 @@ jobs:
       - name: Checkout Blog source
         uses: actions/checkout@v3
 
-      # 2️⃣ Setup Node.js
+      # 2️⃣ 配置 Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: 'lts/*'
 
-      # 3️⃣ Install dependencies
+      # 3️⃣ 安装依赖
       - name: Install dependencies
         run: |
           npm install -g pnpm
           pnpm install
 
-      # 4️⃣ Clean Hexo 旧文件
+      # 4️⃣ 清理 Hexo 旧文件
       - name: Clean old files
         run: pnpm dlx hexo clean
 
-      # 5️⃣ Generate static files
+      # 5️⃣ 生成静态文件
       - name: Generate static files
         run: pnpm dlx hexo generate
 
-      # 6️⃣ Run Pagefind Initialization
+      # 6️⃣ 运行 Pagefind 初始化
       - name: Run Pagefind Initialization
         run: pnpm dlx pagefind --site public
 
-      # 7️⃣ Checkout GitHub Pages 仓库以获取 CNAME
+      # 7️⃣ Checkout GitHub Pages 仓库以获取 CNAME 和 README
       - name: Checkout Pages repository
         uses: actions/checkout@v3
         with:
           repository: FLwolfy/FLwolfy.github.io
           path: pages  # 会把仓库 clone 到 pages/ 目录
 
-      # 8️⃣ Copy CNAME 到 public
-      - name: Preserve CNAME from Pages repository
+      # 8️⃣ Copy CNAME 和 README 到 public
+      - name: Preserve CNAME and README
         run: |
-          if [ -f pages/CNAME ]; then
-            cp pages/CNAME public/CNAME
-          fi
+          [ -f pages/CNAME ] && cp pages/CNAME public/CNAME
+          [ -f pages/README.md ] && cp pages/README.md public/README.md
 
-      # 9️⃣ Deploy to GitHub Pages
+      # 9️⃣ 部署到 GitHub Pages
       - name: Deploy to FLwolfy.github.io
         uses: peaceiris/actions-gh-pages@v3
         with:
@@ -60,6 +59,6 @@ jobs:
           external_repository: FLwolfy/FLwolfy.github.io
           publish_dir: ./public
           publish_branch: main
-          keep_files: false  # 旧文件会被清空，但 CNAME 已复制到 public
+          keep_files: false  # 旧文件会被清空
           user_name: Hsuan-Kai Liao
           user_email: hsuankailiao@gmail.com
