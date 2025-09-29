@@ -10,34 +10,49 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1️⃣ Checkout 博客源码
       - name: Checkout Blog source
         uses: actions/checkout@v3
 
+      # 2️⃣ Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: 'lts/*'
 
+      # 3️⃣ Install dependencies
       - name: Install dependencies
         run: |
           npm install -g pnpm
           pnpm install
 
+      # 4️⃣ Clean Hexo 旧文件
       - name: Clean old files
         run: pnpm dlx hexo clean
 
+      # 5️⃣ Generate static files
       - name: Generate static files
         run: pnpm dlx hexo generate
 
+      # 6️⃣ Run Pagefind Initialization
       - name: Run Pagefind Initialization
         run: pnpm dlx pagefind --site public
 
-      - name: Preserve CNAME from repository
+      # 7️⃣ Checkout GitHub Pages 仓库以获取 CNAME
+      - name: Checkout Pages repository
+        uses: actions/checkout@v3
+        with:
+          repository: FLwolfy/FLwolfy.github.io
+          path: pages  # 会把仓库 clone 到 pages/ 目录
+
+      # 8️⃣ Copy CNAME 到 public
+      - name: Preserve CNAME from Pages repository
         run: |
-          if [ -f ../FLwolfy.github.io/CNAME ]; then
-            cp ../FLwolfy.github.io/CNAME ./public/CNAME
+          if [ -f pages/CNAME ]; then
+            cp pages/CNAME public/CNAME
           fi
 
+      # 9️⃣ Deploy to GitHub Pages
       - name: Deploy to FLwolfy.github.io
         uses: peaceiris/actions-gh-pages@v3
         with:
@@ -45,6 +60,6 @@ jobs:
           external_repository: FLwolfy/FLwolfy.github.io
           publish_dir: ./public
           publish_branch: main
-          keep_files: false
+          keep_files: false  # 旧文件会被清空，但 CNAME 已复制到 public
           user_name: Hsuan-Kai Liao
           user_email: hsuankailiao@gmail.com
