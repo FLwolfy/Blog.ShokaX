@@ -153,8 +153,8 @@
   height: 100%;
   box-sizing: border-box;
   overflow: hidden;
-  margin-left: 0.75rem;
-  margin-right: 0.75rem;
+  margin-left: 0.3rem;
+  margin-right: 0.3rem;
 }
 
 /* ==============================
@@ -170,18 +170,6 @@
   .meta {
     white-space: nowrap;      /* 不允许换行 */
     overflow: hidden;         /* 超出隐藏 */
-
-    .item {
-      padding: 0;
-    }
-
-    .item::after {
-      content: none !important;
-    }
-
-    .item::before {
-      content: none !important;
-    }
   }
 }
 
@@ -238,14 +226,6 @@
       padding: 0;
       font-size: 0.75rem;
       line-height: 1.2rem;
-    }
-
-    .item::after {
-      content: none;
-    }
-
-    .item::before {
-      content: none;
     }
   }
 }
@@ -347,7 +327,7 @@
   left: 50%;         /* 水平居中 */
   transform: translate(-50%, -50%);
 
-  color: var(--color-orange);
+  color: var(--header-text-color);
   font-size: 2.5rem;
   line-height: 3.2rem;
   font-weight: bold;
@@ -403,18 +383,6 @@
     .item {
       padding: 0;
       font-size: 0.75rem;
-
-      &::after {
-        border: none;
-      }
-    }
-
-    .item::after {
-      content: none !important;
-    }
-
-    .item::before {
-      content: none !important;
     }
   }
 }
