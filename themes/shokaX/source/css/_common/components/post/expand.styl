@@ -71,6 +71,12 @@
     .anchor::before {
       content: "⚠️" !important;
     }
+
+    +mobile-small() {
+      .anchor::after {
+        content: "" !important;
+      }
+    }
   }
 
   h1::before,
