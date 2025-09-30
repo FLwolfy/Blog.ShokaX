@@ -8,7 +8,7 @@ tags:
   - SSBU
   - 宝可梦
   - 攻略
-cover: assets/post/lucario-guide/LucarioGuideCover.jpg
+cover: assets/post/lucario-guide/Cover.jpg
 date: 2025-06-21
 
 ---

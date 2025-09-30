@@ -293,7 +293,9 @@
     color: inherit;           // 保持文字颜色和正文一致
   }
 
+  /* 表格图片配置，默认 small */
   img {
+    max-height: 12rem;
     width: auto;
     display: block;
     object-fit: cover;
@@ -312,6 +314,14 @@
     }
   }
 
+  .medium-imgs img {
+    max-height: 24rem; 
+  }
+
+  .large-imgs img {
+    max-height: 36rem; 
+  }
+
   table {
     width: auto;
     margin-left: auto;  /* 水平居中 */
@@ -320,12 +330,11 @@
     border: 0.3rem solid var(--color-grey); /* 外框加粗 */
 
     img {
-      min-height: 12rem;
-      max-height: 12rem;
       border: 0;
       padding: 0;
     }
   }
+
   table th,
   table td {
     background: var(--grey-4);
