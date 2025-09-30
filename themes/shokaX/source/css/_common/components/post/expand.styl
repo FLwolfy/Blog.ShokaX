@@ -296,7 +296,7 @@
   /* 表格图片配置，默认 small */
   img {
     max-height: 12rem;
-    width: auto;
+    width: 100%;
     display: block;
     object-fit: cover;
 
@@ -324,7 +324,6 @@
 
   table {
     width: auto;
-    table-layout: fixed;
     margin-left: auto;  /* 水平居中 */
     margin-right: auto;
     border-collapse: collapse;              /* 合并边框 */
@@ -334,13 +333,17 @@
       border: 0;
       padding: 0;
     }
+
+    +mobile() {
+      width: 100%;
+      table-layout: fixed;
+    }
   }
 
   table th,
   table td {
     background: var(--grey-4);
     border: 0.3rem solid var(--color-grey); /* 单元格线条加粗 */
-    padding: 0.7rem 0.7rem;                /* 给点内边距，不会太挤 */
   }
 
   ruby {
