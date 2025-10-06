@@ -1,0 +1,11 @@
+//- binft.pug
+script(src="/js/binft.js")
+script.
+  (function(){
+    document.addEventListener('DOMContentLoaded', function(){
+      const logo = document.querySelector('a.logo');
+      const titleEl = logo.querySelector('h1.title');
+      if(!titleEl) return;
+      binft(titleEl, titleEl.textContent);
+    });
+  })();

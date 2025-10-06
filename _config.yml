@@ -4,7 +4,7 @@
 
 # Site
 title: FLwolfy's Blog
-subtitle: '欢迎来到我的博客！'
+subtitle: '寄蜉蝣于天地 · 渺沧海之一粟'
 description: '编程、游戏、动漫爱好者！'
 keywords:
 author: FLwolfy
@@ -13,7 +13,7 @@ timezone: 'Asia/Shanghai'
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://flwolfy.github.io
+url: https://blog.flwolfy.xyz
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
