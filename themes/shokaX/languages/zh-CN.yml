@@ -42,8 +42,15 @@ index:
   random_posts: 随机文章
   recent_comments: 最新评论
 
+tag:
+  title: 文章标签
+
+category:
+  title: 文章分类
+
 archive:
   title: 文章储物柜
+  archive: 文章归档
 
 post:
   posted: 发表于

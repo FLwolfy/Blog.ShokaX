@@ -10,6 +10,7 @@ tags:
   - 攻略
 cover: assets/post/lucario-guide/Cover.jpg
 date: 2025-06-21
+sticky: true
 ---
 
 # 前言和申明
