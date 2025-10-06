@@ -5,7 +5,7 @@ categories:
   - 游戏
   - 攻略
 tags:
-  - SSBU
+  - 任斗
   - 宝可梦
   - 攻略
 cover: assets/post/lucario-guide/Cover.jpg
