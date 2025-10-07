@@ -1,5 +1,4 @@
 extends _partials/layout.pug
-include _mixin/track.pug
 include _mixin/segment.pug
 
 block head
@@ -22,27 +21,6 @@ block header
             != __('title.archive')
 
 block content
-    //- 只有在主 archive 页面才显示 osu 选表
-    if page.archive && !page.year && !page.month && !page.day
-        //- 包一层封面的布局
-        div(class="index wrap")
-            h2(class="divider")
-                != __('archive.title')
-
-            //- 这里添加 osu 选表
-            .osu-container
-                // 左侧轮盘
-                .osu-wheel
-                    each post in page.posts.toArray()
-                        +postTrack(post)
-
-                // 右侧详情
-                .track-detail
-                    +postInfo()
-
-            +osuWheel()
-            //- ///////////////
-
     //- 包一层封面的布局
     div(class="index wrap")
         h2(class="divider")

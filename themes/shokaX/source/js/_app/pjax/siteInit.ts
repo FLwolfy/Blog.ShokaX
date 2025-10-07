@@ -56,6 +56,24 @@ const siteInit = async () => {
     })
   }
 
+  // 文章 track 显示
+  document.querySelector('li.item.wheel > i').addEventListener('click', () => {
+    const osuContainer = document.getElementById('osuContainer');
+    if (osuContainer.style.display === 'none') {
+        osuContainer.style.display = 'block';
+        setTimeout(() => {
+          osuContainer.style.opacity = '1', 10;
+          osuContainer.style.transform = 'translate(-50%, -55%)';
+        }); // 小延迟触发过渡
+    } else {
+        osuContainer.style.opacity = '0';
+        osuContainer.style.transform = 'translate(-50%, -80%)'; // 往上偏移
+        osuContainer.addEventListener('transitionend', () => {
+            osuContainer.style.display = 'none';
+        }, { once: true });
+    }
+  }, {capture: true})
+
   window.addEventListener('scroll', scrollHandle, {
     passive: true
   })
