@@ -75,7 +75,7 @@ date: 2025-10-08 14:10:57
 
 ## 特别鸣谢
 
-- [>网站搭建<]{.label .primary} 感谢 **Shoka** 和 **Shokax** 作者们提供的安装和配置文档，这对建站提供很多帮助。文档链接：[Shoka](https://shoka.lostyu.me/categories/computer-science/note/theme-shoka-doc/)；[ShokaX](https://docs.shokax.kaitaku.xyz)。
+- [>网站搭建<]{.label .primary} 感谢 **Shoka** 和 **ShokaX** 作者们提供的安装和配置文档，这对建站提供很多帮助。文档链接：[Shoka](https://shoka.lostyu.me/categories/computer-science/note/theme-shoka-doc/)；[ShokaX](https://docs.shokax.kaitaku.xyz)。
 - [>网站搭建<]{.label .primary} 特别感谢 **流萤白沙** 的 ***ShokaX*** 博客搭建教学！本站很多建设和魔改部分均参考自 [Noctilumina](https://lyrashore.com/) 网站，希望大家也去支持一下这位博客作者，非常漂亮的博客界面和很不错的小说撰写。
 - [>网站美化<]{.label .info} 特别感谢 **莱特雷-letere** 提供的引入 moc3 类型 ***Live2D*** 模型进入博客的方式，并提供教学文档。大家可以前往 [Letere](https://letere-gzj.github.io/hugo-stack/) 去支持这位作者。同时感谢B站 [浩劫者12345](https://www.bilibili.com/video/BV1PG4y1d71R) 提供的魔法纪录模型，版权归游戏开发商所有, 请不要商用！
 - [>网站美化<]{.label .info} 感谢 **Osu** 提供多项选择的丝滑动效设计，本站文章储物柜选择文章是以其为原型。此外，它还是个非常好玩的游戏，欢迎大家支持 [Osu](https://osu.ppy.sh)!
