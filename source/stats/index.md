@@ -1,5 +1,5 @@
 ---
-title: 分类统计示例
+title: 本站统计信息
 date: 2025-10-09 16:42:36
 
 comments: false
