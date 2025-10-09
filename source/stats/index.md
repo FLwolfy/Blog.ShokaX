@@ -1,0 +1,173 @@
+---
+title: 分类统计示例
+date: 2025-10-09 16:42:36
+
+comments: false
+toc: false
+---
+
+## 分类标签统计
+
+这里展示的是我的网站文章分类和标签的可视化，是本站的**柄图小角落🎨**～
+上方的分类统计采用饼图形式，清晰显示了每类文章的数量分布，让你一眼就能看到哪些主题更丰富；下方的标签统计则用环形玫瑰图，根据标签出现的频率拉伸扇区高度，让热门标签一目了然。
+
+---
+
+{% echarts categoryPie %}
+{
+  title: {
+    text: '文章分类统计',
+    left: 'center',
+    textStyle: {
+      color: cssVars['--grey-6'],
+      fontSize: 20,
+      fontWeight: 'bold'
+    }
+  },
+  legend: {
+    type: 'scroll',
+    orient: 'horizontal',
+    bottom: 30,
+    left: 'center',
+    textStyle: {
+        color: cssVars['--text-color'],
+        fontSize: 12
+    }
+  },
+  tooltip: { trigger: 'item' },
+  series: [{
+    type: 'pie',
+    radius: '50%',
+    data: siteData.categories.map(c => ({ name: c.name, value: c.count })),
+    label: {
+      color: cssVars['--text-color'],
+      fontSize: 14,
+      fontWeight: 'bold'
+    }
+  }]
+}
+{% endecharts %}
+
+{% echarts tagsRose %}
+{
+  title: {
+    text: '文章标签统计',
+    left: 'center',
+    textStyle: {
+      color: cssVars['--grey-6'],
+      fontSize: 20,
+      fontWeight: 'bold'
+    }
+  },
+  legend: {
+    type: 'scroll',
+    orient: 'horizontal',
+    bottom: 0,
+    left: 'center',
+    textStyle: {
+        color: cssVars['--text-color'],
+        fontSize: 12
+    }
+  },
+  tooltip: { trigger: 'item' },
+  series: [{
+    type: 'pie',
+    radius: ['20%', '70%'],
+    roseType: 'area',
+    data: siteData.tags.map(t => ({ name: t.name, value: t.count })),
+    label: {
+      color: cssVars['--text-color'],
+      fontSize: 14,
+      fontWeight: 'bold'
+    }
+  }]
+}
+{% endecharts %}
+
+## 文章信息统计
+
+这里展示的是我的文章的**统计小角落📊**～
+上方的日历图展示了我的文章发布频率，让大家直观地看到哪段时间更新比较活跃；下方的柱状图则列出了访问量前 8 的热门文章，让你轻松了解大家最喜欢看的内容。希望大家能快速了解我的文章动态，也能发现一些热门文章～
+
+---
+
+{% echarts postCalendar %}
+{
+  title: {
+    text: '文章发布日历 ' + ${(new Date()).getFullYear()},
+    left: 'center',
+    textStyle: {
+      color: cssVars['--grey-6'],
+      fontSize: 20,
+      fontWeight: 'bold'
+    }
+  },
+  tooltip: {
+    formatter: function (p) {
+      return p.data[0] + ' : ' + p.data[1] + ' 篇文章';
+    }
+  },
+  visualMap: {
+    min: 0,
+    max: 10,
+    type: 'piecewise',
+    orient: 'horizontal',
+    left: 'center',
+    bottom: 120,
+    textStyle: {
+        color: cssVars['--text-color'], 
+        fontSize: 12,
+        fontWeight: 'bold',
+    },
+    textGap: 5,
+    pieces: [
+        { min: 1, max: 1, color: '#db9dccff', label: '1' },
+        { min: 2, max: 2, color: '#c057c2ff', label: '2' },
+        { min: 3, max: 3, color: '#a73085ff', label: '3' },
+        { min: 4, max: 4, color: '#7c1746ff', label: '4' }
+    ],
+    itemGap: 15
+  },
+  calendar: {
+    top: 80,
+    left: 30,
+    right: 30,
+    cellSize: ['auto', 20],
+    range: (new Date()).getFullYear().toString(),
+    itemStyle: { 
+      borderWidth: 1,
+      borderColor: cssVars['--grey-4'],
+      color: cssVars['--grey-2'],
+    },
+    splitLine: {
+        show: true,
+        lineStyle: {
+            width: 2,
+            color: cssVars['--grey-7']
+        }
+    },
+    monthLabel: {
+        show: true,
+        color: cssVars['--text-color'],
+        fontSize: 12,
+        fontWeight: 'bold'
+    },
+    dayLabel: {
+        show: true,
+        color: cssVars['--text-color'],
+        fontSize: 12,
+        fontWeight: 'bold'
+    }
+  },
+  series: [{
+    type: 'heatmap',
+    coordinateSystem: 'calendar',
+    data: Object.entries(siteData.dates)
+      .filter(([date]) => date.startsWith((new Date()).getFullYear().toString()))
+      .map(([date, count]) => [date, count])
+  }]
+}
+{% endecharts %}
+
+
+

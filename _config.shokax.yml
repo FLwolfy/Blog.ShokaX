@@ -178,7 +178,8 @@ menu:
     tags: /tags/ || tags
   about:
     default: / || user
-    aboutsite: /about/  || user
+    aboutsite: /about/ || user
+    statistics: /stats/ || user
   #   admiration: /admiration/ || coffee
   # friends: /friends/ || heart
 
