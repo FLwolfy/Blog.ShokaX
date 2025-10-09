@@ -56,23 +56,48 @@ const siteInit = async () => {
     })
   }
 
-  // 文章 track 显示
-  document.querySelector('li.item.wheel > i').addEventListener('click', () => {
+  // ==============================
+  // osu-container 动画控制函数
+  // ==============================
+
+
+  function toggleOsuContainer() {
     const osuContainer = document.getElementById('osuContainer');
-    if (osuContainer.style.display === 'none') {
-        osuContainer.style.display = 'block';
-        setTimeout(() => {
-          osuContainer.style.opacity = '1', 10;
-          osuContainer.style.transform = 'translate(-50%, -55%)';
-        }); // 小延迟触发过渡
+    if (!osuContainer) return;
+
+    if (osuContainer.style.display === 'block') {
+      hideOsuContainer();
     } else {
-        osuContainer.style.opacity = '0';
-        osuContainer.style.transform = 'translate(-50%, -80%)'; // 往上偏移
-        osuContainer.addEventListener('transitionend', () => {
-            osuContainer.style.display = 'none';
-        }, { once: true });
+      osuContainer.style.display = 'block';
+      void osuContainer.offsetWidth; // 强制重绘触发过渡
+      osuContainer.style.opacity = '1';
+      osuContainer.style.transform = 'translate(-50%, -55%)';
     }
-  }, {capture: true})
+  }
+
+  function hideOsuContainer() {
+    const osuContainer = document.getElementById('osuContainer');
+    if (!osuContainer) return;
+
+    osuContainer.style.opacity = '0';
+    osuContainer.style.transform = 'translate(-50%, -80%)';
+    osuContainer.addEventListener(
+      'transitionend',
+      () => {
+        osuContainer.style.display = 'none';
+      },
+      { once: true }
+    );
+  }
+
+  // ==============================
+  // 事件绑定
+  // ==============================
+
+  document.querySelector('li.item.wheel > i')?.addEventListener('click', toggleOsuContainer);
+  document.getElementById('osu-close')?.addEventListener('click', hideOsuContainer);
+
+  // ==============================
 
   window.addEventListener('scroll', scrollHandle, {
     passive: true
