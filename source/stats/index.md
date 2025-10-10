@@ -2,14 +2,207 @@
 title: 本站统计信息
 date: 2025-10-09 16:42:36
 
-comments: false
+comment: false
 toc: false
 ---
 
+## 文章发布日历
+
+- 这里展示的是我的文章的**日历统计图📅**～
+  日历图展示了我的文章发布频率，让大家直观地看到哪段时间更新比较活跃，也能知道站住到底在不在鸽🐦～
+
+---
+
+{% echarts postCalendar %}
+{
+  title: {
+    text: '文章发布日历 ' + ${(new Date()).getFullYear()},
+    left: 'center',
+    textStyle: {
+      color: cssVars['--grey-6'],
+      fontSize: 20,
+      fontWeight: 'bold'
+    }
+  },
+  tooltip: {
+    formatter: function (p) {
+      return p.data[0] + ' : ' + p.data[1] + ' 篇文章';
+    }
+  },
+  visualMap: {
+    min: 0,
+    max: 10,
+    type: 'piecewise',
+    orient: 'horizontal',
+    left: 'center',
+    bottom: 80,
+    textStyle: {
+        color: cssVars['--text-color'], 
+        fontSize: 12,
+        fontWeight: 'bold',
+    },
+    textGap: 5,
+    pieces: [
+        { min: 1, max: 1, color: '#db9dccff', label: '1' },
+        { min: 2, max: 2, color: '#c057c2ff', label: '2' },
+        { min: 3, max: 3, color: '#a73085ff', label: '3' },
+        { min: 4, max: 4, color: '#7c1746ff', label: '4' }
+    ],
+    itemGap: 15
+  },
+  calendar: {
+    top: 100,
+    left: 30,
+    right: 30,
+    cellSize: ['auto', 20],
+    range: (new Date()).getFullYear().toString(),
+    itemStyle: { 
+      borderWidth: 1,
+      borderColor: cssVars['--grey-4'],
+      color: cssVars['--grey-2'],
+    },
+    splitLine: {
+        show: true,
+        lineStyle: {
+            width: 2,
+            color: cssVars['--grey-7']
+        }
+    },
+    monthLabel: {
+        show: true,
+        color: cssVars['--text-color'],
+        fontSize: 12,
+        fontWeight: 'bold'
+    },
+    dayLabel: {
+        show: true,
+        color: cssVars['--text-color'],
+        fontSize: 12,
+        fontWeight: 'bold'
+    }
+  },
+  series: [{
+    type: 'heatmap',
+    coordinateSystem: 'calendar',
+    data: Object.entries(window.siteData.dates)
+      .filter(([date]) => date.startsWith((new Date()).getFullYear().toString()))
+      .map(([date, count]) => [date, count])
+  }]
+}
+{% endecharts %}
+
+## 文章信息统计
+
+- 这里展示的是我的文章的**统计小角落📊**～
+  上方的柱状图列出了访问量前 8 的热门文章；下方的折线图则绘制出了前 8 评论热度的文章，让你轻松了解大家最喜欢看的内容和评论讨论最多的文章。希望大家能快速了解我的文章动态，也能发现一些热门或是宝藏文章～
+
+---
+
+{% echarts topPosts %}
+{
+  title: {
+    text: '文章浏览量 Top 8',
+    left: 'center',
+    textStyle: {
+      color: cssVars['--grey-6'],
+      fontSize: 20,
+      fontWeight: 'bold'
+    }
+  },
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: { type: 'shadow' }
+  },
+  xAxis: {
+    type: 'category',
+    data: Object.entries(window.siteData.postViewCounts||{}).filter(([k])=>!k.startsWith('__')).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k])=>k),
+    axisLabel: {
+      color: cssVars['--text-color'],
+      fontSize: 12
+    }
+  },
+  yAxis: {
+    type: 'value',
+    axisLabel: {
+      color: cssVars['--text-color'],
+      fontSize: 12
+    }
+  },
+  series: [{
+    type: 'bar',
+    data: Object.entries(window.siteData.postViewCounts||{}).filter(([k])=>!k.startsWith('__')).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([_,v])=>v),
+    itemStyle: {
+      color: cssVars['--color-aqua']
+    },
+    label: {
+      show: true,
+      position: 'top',
+      color: cssVars['--text-color'],
+      fontSize: 12
+    }
+  }]
+}
+{% endecharts %}
+
+{% echarts topComments %}
+{
+  title: {
+    text: '文章评论量 Top 8',
+    left: 'center',
+    textStyle: {
+      color: cssVars['--grey-6'],
+      fontSize: 20,
+      fontWeight: 'bold'
+    }
+  },
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: { type: 'shadow' }
+  },
+  xAxis: {
+    type: 'category',
+    data: Object.entries(window.siteData.postCommentCounts||{})
+           .filter(([k]) => !k.startsWith('__'))
+           .sort((a, b) => b[1] - a[1])
+           .slice(0, 8)
+           .map(([k]) => k),
+    axisLabel: {
+      color: cssVars['--text-color'],
+      fontSize: 12
+    }
+  },
+  yAxis: {
+    type: 'value',
+    axisLabel: {
+      color: cssVars['--text-color'],
+      fontSize: 12
+    }
+  },
+  series: [{
+    type: 'line',
+    data: Object.entries(window.siteData.postCommentCounts||{})
+            .filter(([k]) => !k.startsWith('__'))
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 8)
+            .map(([_, v]) => v),
+    itemStyle: {
+      color: cssVars['--color-aqua']
+    },
+    label: {
+      show: true,
+      position: 'top',
+      color: cssVars['--text-color'],
+      fontSize: 12
+    },
+    smooth: true
+  }]
+}
+{% endecharts %}
+
 ## 分类标签统计
 
-这里展示的是我的网站文章分类和标签的可视化，是本站的**柄图小角落🎨**～
-上方的分类统计采用饼图形式，清晰显示了每类文章的数量分布，让你一眼就能看到哪些主题更丰富；下方的标签统计则用环形玫瑰图，根据标签出现的频率拉伸扇区高度，让热门标签一目了然。
+- 这里展示的是我的网站文章分类和标签的可视化，是本站的**柄图小角落🎨**～
+  上方的分类统计采用饼图形式，清晰显示了每类文章的数量分布，让你一眼就能看到哪些主题更丰富；下方的标签统计则用环形玫瑰图，根据标签出现的频率拉伸扇区高度，让热门标签一目了然。
 
 ---
 
@@ -38,7 +231,7 @@ toc: false
   series: [{
     type: 'pie',
     radius: '50%',
-    data: siteData.categories.map(c => ({ name: c.name, value: c.count })),
+    data: window.siteData.categories.map(c => ({ name: c.name, value: c.count })),
     label: {
       color: cssVars['--text-color'],
       fontSize: 14,
@@ -74,7 +267,7 @@ toc: false
     type: 'pie',
     radius: ['20%', '70%'],
     roseType: 'area',
-    data: siteData.tags.map(t => ({ name: t.name, value: t.count })),
+    data: window.siteData.tags.map(t => ({ name: t.name, value: t.count })),
     label: {
       color: cssVars['--text-color'],
       fontSize: 14,
@@ -83,91 +276,3 @@ toc: false
   }]
 }
 {% endecharts %}
-
-## 文章信息统计
-
-这里展示的是我的文章的**统计小角落📊**～
-上方的日历图展示了我的文章发布频率，让大家直观地看到哪段时间更新比较活跃；下方的柱状图则列出了访问量前 8 的热门文章，让你轻松了解大家最喜欢看的内容。希望大家能快速了解我的文章动态，也能发现一些热门文章～
-
----
-
-{% echarts postCalendar %}
-{
-  title: {
-    text: '文章发布日历 ' + ${(new Date()).getFullYear()},
-    left: 'center',
-    textStyle: {
-      color: cssVars['--grey-6'],
-      fontSize: 20,
-      fontWeight: 'bold'
-    }
-  },
-  tooltip: {
-    formatter: function (p) {
-      return p.data[0] + ' : ' + p.data[1] + ' 篇文章';
-    }
-  },
-  visualMap: {
-    min: 0,
-    max: 10,
-    type: 'piecewise',
-    orient: 'horizontal',
-    left: 'center',
-    bottom: 120,
-    textStyle: {
-        color: cssVars['--text-color'], 
-        fontSize: 12,
-        fontWeight: 'bold',
-    },
-    textGap: 5,
-    pieces: [
-        { min: 1, max: 1, color: '#db9dccff', label: '1' },
-        { min: 2, max: 2, color: '#c057c2ff', label: '2' },
-        { min: 3, max: 3, color: '#a73085ff', label: '3' },
-        { min: 4, max: 4, color: '#7c1746ff', label: '4' }
-    ],
-    itemGap: 15
-  },
-  calendar: {
-    top: 80,
-    left: 30,
-    right: 30,
-    cellSize: ['auto', 20],
-    range: (new Date()).getFullYear().toString(),
-    itemStyle: { 
-      borderWidth: 1,
-      borderColor: cssVars['--grey-4'],
-      color: cssVars['--grey-2'],
-    },
-    splitLine: {
-        show: true,
-        lineStyle: {
-            width: 2,
-            color: cssVars['--grey-7']
-        }
-    },
-    monthLabel: {
-        show: true,
-        color: cssVars['--text-color'],
-        fontSize: 12,
-        fontWeight: 'bold'
-    },
-    dayLabel: {
-        show: true,
-        color: cssVars['--text-color'],
-        fontSize: 12,
-        fontWeight: 'bold'
-    }
-  },
-  series: [{
-    type: 'heatmap',
-    coordinateSystem: 'calendar',
-    data: Object.entries(siteData.dates)
-      .filter(([date]) => date.startsWith((new Date()).getFullYear().toString()))
-      .map(([date, count]) => [date, count])
-  }]
-}
-{% endecharts %}
-
-
-

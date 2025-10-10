@@ -1,13 +1,11 @@
 // scripts/echarts.js
 hexo.extend.tag.register('echarts', function (args, content) {
-  // 自动生成唯一 id，如果用户没有指定
   const baseId = args[0] || 'chart';
   const uniqueId = baseId + '_' + Math.floor(Math.random() * 1000000);
   const optionString = content.replace(/\n/g, '');
 
   return `
 <div id="chart-${uniqueId}" style="width:100%;height:400px;"></div>
-
 <script>
 (function() {
   // -------------------------------
@@ -29,15 +27,6 @@ hexo.extend.tag.register('echarts', function (args, content) {
 
   loadECharts(function() {
     // -------------------------------
-    // 直接在 siteData 中注入 Hexo 数据
-    // -------------------------------
-    const siteData = {
-      categories: ${JSON.stringify(hexo.database.model('Category').toArray().map(c => ({ name: c.name, count: c.length })))},
-      tags: ${JSON.stringify(hexo.database.model('Tag').toArray().map(t => ({ name: t.name, count: t.length })))},
-      dates: ${JSON.stringify(hexo.database.model('Post').toArray().reduce((acc, p) => (acc[p.date.format('YYYY-MM-DD')] = (acc[p.date.format('YYYY-MM-DD')]||0)+1, acc), {}))}
-    };
-
-    // -------------------------------
     // 获取 CSS 变量
     // -------------------------------
     let cssVars = {};
@@ -56,6 +45,9 @@ hexo.extend.tag.register('echarts', function (args, content) {
     const chartEl = document.getElementById('chart-${uniqueId}');
     const chart = echarts.init(chartEl, null, { renderer: 'svg', devicePixelRatio: window.devicePixelRatio });
 
+    // -------------------------------
+    // 渲染图表
+    // -------------------------------
     function renderChart() {
       let option;
       try {
@@ -67,7 +59,17 @@ hexo.extend.tag.register('echarts', function (args, content) {
       chart.setOption(option, true);
     }
 
-    renderChart();
+    // -------------------------------
+    // 监听 window.siteData 变化（防抖 0.2 秒）
+    // -------------------------------
+    let renderTimer = null;
+    window.addEventListener('siteDataChange', function() {
+      if (renderTimer) clearTimeout(renderTimer);
+      renderTimer = setTimeout(() => {
+        renderChart();
+        renderTimer = null;
+      }, 200); // 200ms 防抖
+    });
 
     // -------------------------------
     // 监听主题变化
