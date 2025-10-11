@@ -177,8 +177,8 @@ menu:
     categories: /categories/ || th
     tags: /tags/ || tags
   about:
-    default: / || guanyu
-    aboutsite: /aboutsite/ || address-card
+    default: / || address-card
+    aboutsite: /aboutsite/ || guanyu
     statistics: /stats/ || tongji
   #   admiration: /admiration/ || coffee
   # friends: /friends/ || heart
