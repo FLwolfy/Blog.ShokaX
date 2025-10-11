@@ -56,64 +56,6 @@ const siteInit = async () => {
     })
   }
 
-  // ==============================
-  // 侧边栏阴影控制
-  // ==============================
-
-  const inner = document.querySelector('#sidebar .panels > .inner');
-  console.log(inner)
-  if (!inner) return;
-
-  const updateShadows = () => {
-    const scrollTop = inner.scrollTop;
-    const maxScroll = inner.scrollHeight - inner.clientHeight;
-
-    inner.classList.toggle('scroll-top', scrollTop > 0);
-    inner.classList.toggle('scroll-bottom', scrollTop < maxScroll);
-  };
-
-  inner.addEventListener('scroll', updateShadows);
-  window.addEventListener('resize', updateShadows);
-  updateShadows();
-
-  // ==============================
-  // osu-container 动画控制函数
-  // ==============================
-
-  function toggleOsuContainer() {
-    const osuContainer = document.getElementById('osuContainer');
-    if (!osuContainer) return;
-
-    if (osuContainer.style.display === 'block') {
-      hideOsuContainer();
-    } else {
-      osuContainer.style.display = 'block';
-      void osuContainer.offsetWidth; // 强制重绘触发过渡
-      osuContainer.style.opacity = '1';
-      osuContainer.style.transform = 'translate(-50%, -55%)';
-    }
-  }
-
-  function hideOsuContainer() {
-    const osuContainer = document.getElementById('osuContainer');
-    if (!osuContainer) return;
-
-    osuContainer.style.opacity = '0';
-    osuContainer.style.transform = 'translate(-50%, -80%)';
-    osuContainer.addEventListener(
-      'transitionend',
-      () => {
-        osuContainer.style.display = 'none';
-      },
-      { once: true }
-    );
-  }
-
-  document.querySelector('li.item.wheel > i')?.addEventListener('click', toggleOsuContainer);
-  document.getElementById('osu-close')?.addEventListener('click', hideOsuContainer);
-
-  // ==============================
-
   window.addEventListener('scroll', scrollHandle, {
     passive: true
   })

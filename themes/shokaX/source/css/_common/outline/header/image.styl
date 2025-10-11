@@ -14,6 +14,7 @@
   /* 垂直视差滚动 */
   will-change: transform;
   transform: translate3d(0, var(--parallax-offset, 0), 0);
+  transition: transform 0.1s ease;
 
   li.stop-animation {
     animation-play-state: paused;
