@@ -167,18 +167,19 @@ font:
 
 # //at.alicdn.com/t/c/font_4415496_59g1326wajd.css => 4415496_59g1326wajd
 # 自定义iconfont图标参见文档教程
-iconfont: "4415496_59g1326wajd"
+iconfont: "5038032_k77kv9bxg8"
 
 menu:
   home: / || home
   posts:
     default: / || feather
-    archives: /archives/ || list-alt
+    archives: /archives/ || archive
     categories: /categories/ || th
     tags: /tags/ || tags
   about:
-    default: / || user
-    aboutsite: /about/  || user
+    default: / || guanyu
+    aboutsite: /aboutsite/ || address-card
+    statistics: /stats/ || tongji
   #   admiration: /admiration/ || coffee
   # friends: /friends/ || heart
 
