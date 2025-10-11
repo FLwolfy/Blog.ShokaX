@@ -4,7 +4,7 @@ hexo.extend.tag.register('echarts', function (args, content) {
   const optionString = content.replace(/\n/g, '');
 
   return `
-<div id="chart-${id}" style="width:100%;height:400px;"></div>
+<div id="chart-${id}" style="width:100%;height:20rem;"></div>
 <script>
 (function() {
   // -------------------------------

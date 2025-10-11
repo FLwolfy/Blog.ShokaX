@@ -35,7 +35,7 @@ toc: false
     type: 'piecewise',
     orient: 'horizontal',
     left: 'center',
-    bottom: 80,
+    bottom: 60,
     textStyle: {
         color: cssVars['--text-color'], 
         fontSize: 12,
@@ -51,15 +51,14 @@ toc: false
     itemGap: 15
   },
   calendar: {
-    top: 150,
+    top: 80,
     left: 30,
     right: 30,
     cellSize: (function(){
       const container = document.getElementById('chart-postCalendar');
       const width = container.clientWidth;
       const height = container.clientHeight;
-      const cell = Math.min(width / 53, height / 7);
-      return [cell, 1.2 * cell];
+      return [width / 53, height / 20];
     })(),
     range: (new Date()).getFullYear().toString(),
     itemStyle: { 
