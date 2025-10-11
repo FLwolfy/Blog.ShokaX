@@ -57,6 +57,26 @@ const siteInit = async () => {
   }
 
   // ==============================
+  // 侧边栏阴影控制
+  // ==============================
+
+  const inner = document.querySelector('#sidebar .panels > .inner');
+  console.log(inner)
+  if (!inner) return;
+
+  const updateShadows = () => {
+    const scrollTop = inner.scrollTop;
+    const maxScroll = inner.scrollHeight - inner.clientHeight;
+
+    inner.classList.toggle('scroll-top', scrollTop > 0);
+    inner.classList.toggle('scroll-bottom', scrollTop < maxScroll);
+  };
+
+  inner.addEventListener('scroll', updateShadows);
+  window.addEventListener('resize', updateShadows);
+  updateShadows();
+
+  // ==============================
   // osu-container 动画控制函数
   // ==============================
 
