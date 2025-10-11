@@ -1,11 +1,10 @@
 // scripts/echarts.js
 hexo.extend.tag.register('echarts', function (args, content) {
-  const baseId = args[0] || 'chart';
-  const uniqueId = baseId + '_' + Math.floor(Math.random() * 1000000);
+  const id = args[0] || 'echart_' + Math.floor(Math.random() * 1000000);
   const optionString = content.replace(/\n/g, '');
 
   return `
-<div id="chart-${uniqueId}" style="width:100%;height:400px;"></div>
+<div id="chart-${id}" style="width:100%;height:400px;"></div>
 <script>
 (function() {
   // -------------------------------
@@ -42,7 +41,7 @@ hexo.extend.tag.register('echarts', function (args, content) {
     // -------------------------------
     // 初始化图表
     // -------------------------------
-    const chartEl = document.getElementById('chart-${uniqueId}');
+    const chartEl = document.getElementById('chart-${id}');
     const chart = echarts.init(chartEl, null, { renderer: 'svg', devicePixelRatio: window.devicePixelRatio });
 
     // -------------------------------

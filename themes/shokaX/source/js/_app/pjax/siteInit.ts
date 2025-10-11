@@ -60,7 +60,6 @@ const siteInit = async () => {
   // osu-container 动画控制函数
   // ==============================
 
-
   function toggleOsuContainer() {
     const osuContainer = document.getElementById('osuContainer');
     if (!osuContainer) return;
@@ -89,10 +88,6 @@ const siteInit = async () => {
       { once: true }
     );
   }
-
-  // ==============================
-  // 事件绑定
-  // ==============================
 
   document.querySelector('li.item.wheel > i')?.addEventListener('click', toggleOsuContainer);
   document.getElementById('osu-close')?.addEventListener('click', hideOsuContainer);

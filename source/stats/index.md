@@ -9,7 +9,7 @@ toc: false
 ## 文章发布日历
 
 - 这里展示的是我的文章的**日历统计图📅**～
-  日历图展示了我的文章发布频率，让大家直观地看到哪段时间更新比较活跃，也能知道站住到底在不在鸽🐦～
+  日历图展示了我的文章发布频率，让大家直观地看到哪段时间更新比较活跃，也能知道站主到底在不在鸽🐦～
 
 ---
 
@@ -51,10 +51,16 @@ toc: false
     itemGap: 15
   },
   calendar: {
-    top: 100,
+    top: 150,
     left: 30,
     right: 30,
-    cellSize: ['auto', 20],
+    cellSize: (function(){
+      const container = document.getElementById('chart-postCalendar');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      const cell = Math.min(width / 53, height / 7);
+      return [cell, 1.2 * cell];
+    })(),
     range: (new Date()).getFullYear().toString(),
     itemStyle: { 
       borderWidth: 1,
@@ -117,8 +123,14 @@ toc: false
     type: 'category',
     data: Object.entries(window.siteData.postViewCounts||{}).filter(([k])=>!k.startsWith('__')).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k])=>k),
     axisLabel: {
+      rotate: 10,
+      align: 'center',
+      verticalAlign: 'top',
+      margin: 30,
       color: cssVars['--text-color'],
-      fontSize: 12
+      fontSize: 12,
+      fontWeight: 'bold',
+      interval: 0
     }
   },
   yAxis: {
@@ -167,8 +179,14 @@ toc: false
            .slice(0, 8)
            .map(([k]) => k),
     axisLabel: {
+      rotate: 10,
+      align: 'center',
+      verticalAlign: 'top',
+      margin: 30,
       color: cssVars['--text-color'],
-      fontSize: 12
+      fontSize: 12,
+      fontWeight: 'bold',
+      interval: 0
     }
   },
   yAxis: {
