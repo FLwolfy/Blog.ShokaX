@@ -111,7 +111,7 @@ deploy:
 
 # sitemap 网站地图
 sitemap:
-  path: sitemap.xml
+  path: sitemap1.xml
   template: ./source/sitemap_template.xml
   tags: false
   categories: false
