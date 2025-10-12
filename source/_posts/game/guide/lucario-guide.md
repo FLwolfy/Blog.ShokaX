@@ -32,7 +32,7 @@ sticky: true
 
 | ![Lucario Jab 1](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioJab1.gif) | ![Lucario Jab 2](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioJab2.gif) | ![Lucario Jab 3](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioJab3.gif) |
 |---|---|---|
-
+{: .no-borders}
 
 #### 冲刺攻击 | DA
 
@@ -42,6 +42,7 @@ sticky: true
 
 | ![Lucario Dash Attack](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioDashAttack.gif) |
 |---|
+{: .no-borders}
 
 #### 横强攻击 | 横T
 
@@ -51,6 +52,7 @@ sticky: true
 
 | ![Lucario Forward Tilt](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioFTilt.gif) |
 |---|
+{: .no-borders}
 
 #### 上强攻击 | 上T
 
@@ -60,6 +62,7 @@ sticky: true
 
 | ![Lucario Up Tilt](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioUTilt.gif) |
 |---|
+{: .no-borders}
 
 #### 下强攻击 | 下T
 
@@ -69,6 +72,7 @@ sticky: true
 
 | ![Lucario Down Tilt](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioDTilt.gif) |
 |---|
+{: .no-borders}
 
 #### 横猛击 | 横S
 
@@ -78,6 +82,7 @@ sticky: true
 
 | ![Lucario Forward Smash](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioFSmash.gif) |
 |---|
+{: .no-borders}
 
 #### 上猛击 | 上S
 
@@ -89,6 +94,7 @@ sticky: true
 
 | ![Lucario Up Smash](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioUSmash.gif) |
 |---|
+{: .no-borders}
 
 #### 下猛击 | 下S
 
@@ -98,6 +104,7 @@ sticky: true
 
 | ![Lucario Down Smash](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioDSmash.gif) |
 |---|
+{: .no-borders}
 
 ---
 
@@ -115,6 +122,7 @@ sticky: true
 
 | ![Lucario Neutral Air](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioNAir.gif) |
 |---|
+{: .no-borders}
 
 #### 空中前攻击 | 空前
 
@@ -126,6 +134,7 @@ sticky: true
 
 | ![Lucario Forward Air](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioFAir.gif) |
 |---|
+{: .no-borders}
 
 #### 空中后攻击 | 空后
 
@@ -135,6 +144,7 @@ sticky: true
 
 | ![Lucario Back Air](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioBAir.gif) |
 |---|
+{: .no-borders}
 
 #### 空中上攻击 | 空上
 
@@ -146,6 +156,7 @@ sticky: true
 
 | ![Lucario Up Air](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioUAir.gif) |
 |---|
+{: .no-borders}
 
 #### 空中下攻击 | 空下
 
@@ -157,6 +168,7 @@ sticky: true
 
 | ![Lucario Down Air](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioDAir.gif) |
 |---|
+{: .no-borders}
 
 ---
 
@@ -176,6 +188,7 @@ sticky: true
 
 | ![Lucario Neutral B](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioNB.gif) |
 |---|
+{: .no-borders}
 
 #### 发劲 | 横B
 
@@ -187,6 +200,7 @@ sticky: true
 
 | ![Lucario Force Palm](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioFB.gif) | ![Lucario Force Palm (Grab)](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioFBGrab.gif) |
 |---|---|
+{: .no-borders}
 
 #### 神速 | 上B
 
@@ -201,6 +215,7 @@ sticky: true
 
 | ![Lucario Extreme Speed](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioUB.gif) | ![Lucario Extreme Speed (Hit)](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioUBHit.gif) |
 |---|---|
+{: .no-borders}
 
 #### 影子分身 | 下B
 
@@ -212,6 +227,7 @@ sticky: true
 
 | ![Lucario Double Team](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioDB.gif) | ![Lucario Double Team (Hit)](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioDBHit.gif) |
 |---|---|
+{: .no-borders}
 
 ---
 
@@ -229,6 +245,7 @@ sticky: true
 
 | ![Lucario Grab](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioGrab.gif) | ![Lucario Dash Grab](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioDashGrab.gif) | ![Lucario Pivot Grab](https://imgs.flwolfy.site/img/post/lucario-guide/LucarioPivotGrab.gif) |
 |---|---|---|
+{: .no-borders}
 
 #### 向前投技 | 前投
 

@@ -31,7 +31,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 | ![Akihabara Station](https://imgs.flwolfy.site/img/post/sg-visit/AkihabaraStation.webp) | ![Akihabara Station Visit](https://imgs.flwolfy.site/img/post/sg-visit/AkihabaraStationVisit.webp) | 
 |---|---|
-{: .medium-imgs}
+{: .medium-imgs .no-borders}
 
 ### 广播会馆
 
@@ -39,7 +39,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 | ![Boardcast](https://imgs.flwolfy.site/img/post/sg-visit/Boardcast.webp) | ![Boardcast Visit](https://imgs.flwolfy.site/img/post/sg-visit/BoardcastVisit.webp) | 
 |---|---|
-{: .medium-imgs}
+{: .medium-imgs .no-borders}
 
 ### 神田ふわあい桥
 
@@ -47,7 +47,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 | ![Bridge](https://imgs.flwolfy.site/img/post/sg-visit/Bridge.webp) | ![Bridge Visit](https://imgs.flwolfy.site/img/post/sg-visit/BridgeVisit.webp) | 
 |---|---|
-{: .medium-imgs}
+{: .medium-imgs .no-borders}
 
 ### 神田ふわあい桥前斜坡
 
@@ -55,7 +55,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 | ![Slope](https://imgs.flwolfy.site/img/post/sg-visit/Slope.webp) | ![Slope Visit](https://imgs.flwolfy.site/img/post/sg-visit/SlopeVisit.webp) |
 |---|---|
-{: .medium-imgs} 
+{: .medium-imgs .no-borders} 
 
 ### 菲利斯 Nyan² 女仆咖啡厅
 
@@ -63,7 +63,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 | ![Nyan2](https://imgs.flwolfy.site/img/post/sg-visit/Nyan2.webp) | ![Nyan2 Visit](https://imgs.flwolfy.site/img/post/sg-visit/Nyan2Visit.webp) | 
 |---|---|
-{: .medium-imgs}
+{: .medium-imgs .no-borders}
 
 ### 柳森神社
 
@@ -71,7 +71,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 | ![Temple](https://imgs.flwolfy.site/img/post/sg-visit/Temple.webp) | ![Temple Visit](https://imgs.flwolfy.site/img/post/sg-visit/TempleVisit.webp) | ![Temple Visit 2](https://imgs.flwolfy.site/img/post/sg-visit/TempleVisit2.webp) | 
 |---|---|---|
-{: .medium-imgs}
+{: .medium-imgs .no-borders}
 
 ### 秋叶原十字场
 
@@ -79,7 +79,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 | ![CrossField](https://imgs.flwolfy.site/img/post/sg-visit/CrossField.webp) | ![CrossField Visit](https://imgs.flwolfy.site/img/post/sg-visit/CrossFieldVisit.webp) | 
 |---|---|
-{: .medium-imgs}
+{: .medium-imgs .no-borders}
 
 ### UDX 大楼
 
@@ -87,7 +87,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 | ![UDX](https://imgs.flwolfy.site/img/post/sg-visit/UDX.webp) | ![UDX Visit](https://imgs.flwolfy.site/img/post/sg-visit/UDXVisit.webp) | 
 |---|---|
-{: .medium-imgs}
+{: .medium-imgs .no-borders}
 
 ### 西池袋公园
 
@@ -95,7 +95,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 | ![Park](https://imgs.flwolfy.site/img/post/sg-visit/Park.webp) | ![Temple Visit](https://imgs.flwolfy.site/img/post/sg-visit/ParkVisit.webp) |
 |---|---|
-{: .medium-imgs}
+{: .medium-imgs .no-borders}
 
 ## 番外和其他 | Others
 
@@ -107,7 +107,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 | ![Goods](https://imgs.flwolfy.site/img/post/sg-visit/Goods.webp) | ![Sayaka](https://imgs.flwolfy.site/img/post/sg-visit/Sayaka.webp) |
 |---|---|
-{: .medium-imgs}
+{: .medium-imgs .no-borders}
 
 ### 日本美食
 
@@ -116,14 +116,14 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 | ![Food1](https://imgs.flwolfy.site/img/post/sg-visit/Food1.webp) | ![Food2](https://imgs.flwolfy.site/img/post/sg-visit/Food2.webp) |
 | ![Food3](https://imgs.flwolfy.site/img/post/sg-visit/Food3.webp) | ![Food4](https://imgs.flwolfy.site/img/post/sg-visit/Food4.webp) |
 |---|---|
-{: .medium-imgs}
+{: .medium-imgs .no-borders}
 
 ---
 
 当然还有地道饮料野菜人生（个人觉得很不错）和石头门中二必备经典饮料 Dr.Pepper（超级难喝）～
 | ![VegetableJuice](https://imgs.flwolfy.site/img/post/sg-visit/VegetableJuice.webp) | ![DrPepper](https://imgs.flwolfy.site/img/post/sg-visit/DrPepper.webp) |
 |---|---|
-{: .large-imgs}
+{: .large-imgs .no-borders}
 
 ## 结语 | Conclusion
 
