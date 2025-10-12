@@ -2,6 +2,7 @@
 title: 关于本站
 date: 2025-10-08 14:10:57
 
+footer: false
 comment: false
 toc: false
 ---

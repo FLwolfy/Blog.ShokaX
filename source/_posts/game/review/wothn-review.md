@@ -7,7 +7,7 @@ categories:
 tags:
   - 型月
   - 杂谈
-cover: assets/post/wothn-review/Cover.jpg
+cover: https://imgs.flwolfy.site/img/post/wothn-review/Cover.webp
 date: 2025-09-17
 ---
 

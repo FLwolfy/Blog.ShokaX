@@ -7,7 +7,7 @@ categories:
 tags:
   - 旅游
   - 秋叶原
-cover: assets/post/sg-visit/Cover.jpg
+cover: https://imgs.flwolfy.site/img/post/sg-visit/Cover.webp
 date: 2025-05-27
 ---
 
@@ -29,7 +29,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 这里是一切梦开始的地方，秋叶原车站真的很大（虽然感觉不如上海虹桥站哈哈），走出来那种一片二次元氛围扑面而来的感觉真的很爽～
 
-| ![Akihabara Station](/assets/post/sg-visit/AkihabaraStation.jpg) | ![Akihabara Station Visit](/assets/post/sg-visit/AkihabaraStationVisit.jpg) | 
+| ![Akihabara Station](https://imgs.flwolfy.site/img/post/sg-visit/AkihabaraStation.webp) | ![Akihabara Station Visit](https://imgs.flwolfy.site/img/post/sg-visit/AkihabaraStationVisit.webp) | 
 |---|---|
 {: .medium-imgs}
 
@@ -37,7 +37,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 这里是牧濑红莉栖的~~葬身之地~~，现实生活中这里是一个重要的买谷子的地方，不过有一说一这里的谷子比其他地方贵很多，而且品种基本都是一些当季潮漫，也就可能因为石头门比较特殊，所以有一些石头门的谷子还在售卖。
 
-| ![Boardcast](/assets/post/sg-visit/Boardcast.jpg) | ![Boardcast Visit](/assets/post/sg-visit/BoardcastVisit.jpg) | 
+| ![Boardcast](https://imgs.flwolfy.site/img/post/sg-visit/Boardcast.webp) | ![Boardcast Visit](https://imgs.flwolfy.site/img/post/sg-visit/BoardcastVisit.webp) | 
 |---|---|
 {: .medium-imgs}
 
@@ -45,7 +45,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 这张图是本人本次秋叶原之行最满意的拍摄图。不论是但是的天气还是时间都非常合适，正好对应原作动漫里桥上那种朦胧氛围。
 
-| ![Bridge](/assets/post/sg-visit/Bridge.jpg) | ![Bridge Visit](/assets/post/sg-visit/BridgeVisit.jpg) | 
+| ![Bridge](https://imgs.flwolfy.site/img/post/sg-visit/Bridge.webp) | ![Bridge Visit](https://imgs.flwolfy.site/img/post/sg-visit/BridgeVisit.webp) | 
 |---|---|
 {: .medium-imgs}
 
@@ -53,7 +53,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 这个斜坡前是冈部伦太郎为了拯救真有理不断循环的开端，这个场景虽然很好见到，不过由于这个桥现在使用率很高，很难找到时机等没人的时候拍摄。不过日本人都挺有礼貌的，我在拍摄的时候，有一些上班族宁可停下来等我拍完。
 
-| ![Slope](/assets/post/sg-visit/Slope.jpg) | ![Slope Visit](/assets/post/sg-visit/SlopeVisit.jpg) |
+| ![Slope](https://imgs.flwolfy.site/img/post/sg-visit/Slope.webp) | ![Slope Visit](https://imgs.flwolfy.site/img/post/sg-visit/SlopeVisit.webp) |
 |---|---|
 {: .medium-imgs} 
 
@@ -61,7 +61,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 这也是动漫里一个非常重要的地方，是真有理和菲利斯打工的女仆咖啡厅。本人没有实际进去，但是从外面看去好像已经不是女仆咖啡厅了（有点可惜），不过招牌还在，打卡还是ok的～
 
-| ![Nyan2](/assets/post/sg-visit/Nyan2.jpg) | ![Nyan2 Visit](/assets/post/sg-visit/Nyan2Visit.jpg) | 
+| ![Nyan2](https://imgs.flwolfy.site/img/post/sg-visit/Nyan2.webp) | ![Nyan2 Visit](https://imgs.flwolfy.site/img/post/sg-visit/Nyan2Visit.webp) | 
 |---|---|
 {: .medium-imgs}
 
@@ -69,7 +69,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 这里动漫里应该是叫做“柳林神社”，是原作琉华子的家，实际比动漫里要小很多，而且一般时间都是不让人进去的。本人也只能在外面简单拍摄，不做过多打扰...
 
-| ![Temple](/assets/post/sg-visit/Temple.jpg) | ![Temple Visit](/assets/post/sg-visit/TempleVisit.jpg) | ![Temple Visit 2](/assets/post/sg-visit/TempleVisit2.jpg) | 
+| ![Temple](https://imgs.flwolfy.site/img/post/sg-visit/Temple.webp) | ![Temple Visit](https://imgs.flwolfy.site/img/post/sg-visit/TempleVisit.webp) | ![Temple Visit 2](https://imgs.flwolfy.site/img/post/sg-visit/TempleVisit2.webp) | 
 |---|---|---|
 {: .medium-imgs}
 
@@ -77,7 +77,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 这个是天桥上面，就是当时牧濑红莉栖点醒冈部伦太郎去撤回 DMail 拯救真有理的地点，非常令人印象深刻，地点是在秋叶原车站的正对面。这里也是上班族来往很密集的地方，不过原作游戏中这里就是人来人往的，也符合设定。
 
-| ![CrossField](/assets/post/sg-visit/CrossField.jpg) | ![CrossField Visit](/assets/post/sg-visit/CrossFieldVisit.jpg) | 
+| ![CrossField](https://imgs.flwolfy.site/img/post/sg-visit/CrossField.webp) | ![CrossField Visit](https://imgs.flwolfy.site/img/post/sg-visit/CrossFieldVisit.webp) | 
 |---|---|
 {: .medium-imgs}
 
@@ -85,7 +85,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 这个大楼的楼顶就是动漫里牧濑红莉栖住的酒店。这个大楼作为秋叶原地标之一也是很显眼的存在，它在动漫里也是反复出现作为地标。
 
-| ![UDX](/assets/post/sg-visit/UDX.jpg) | ![UDX Visit](/assets/post/sg-visit/UDXVisit.jpg) | 
+| ![UDX](https://imgs.flwolfy.site/img/post/sg-visit/UDX.webp) | ![UDX Visit](https://imgs.flwolfy.site/img/post/sg-visit/UDXVisit.webp) | 
 |---|---|
 {: .medium-imgs}
 
@@ -93,7 +93,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 西池袋公园是《命运石之门：0》第2集结尾，冈部伦太郎和真由理一起散步的地方。这里也是牧濑红莉栖和冈部伦太郎谈心的地方，红莉栖在这里公园的滑梯上与伦太郎讲述自己童年的故事和与父亲的关系，是个很重要的地点（就是比较隐蔽不好找哈哈）。
 
-| ![Park](/assets/post/sg-visit/Park.jpg) | ![Temple Visit](/assets/post/sg-visit/ParkVisit.jpg) |
+| ![Park](https://imgs.flwolfy.site/img/post/sg-visit/Park.webp) | ![Temple Visit](https://imgs.flwolfy.site/img/post/sg-visit/ParkVisit.webp) |
 |---|---|
 {: .medium-imgs}
 
@@ -105,7 +105,7 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 谷子大部分是在秋叶原买的，也有少部分是在池袋和涉谷买的。大部分是在 K-Books 和 Animate 买的，种类很多，新番老番都有，只要你肯仔细找，基本都能找到心中那个“隐藏款”。（谷子里面那个爽哥吧唧是我最喜欢的，本人爽哥厨，哈哈～）
 
-| ![Goods](/assets/post/sg-visit/Goods.jpg) | ![Sayaka](/assets/post/sg-visit/Sayaka.jpg) |
+| ![Goods](https://imgs.flwolfy.site/img/post/sg-visit/Goods.webp) | ![Sayaka](https://imgs.flwolfy.site/img/post/sg-visit/Sayaka.webp) |
 |---|---|
 {: .medium-imgs}
 
@@ -113,15 +113,15 @@ PS: 取景原图均来自《命运石之门》、《命运石之门：0》，其
 
 美食的话就不仅限于秋叶原啦，猪排饭、拉面、咖喱饭等应有尽有，真的很爽！
 
-| ![Food1](/assets/post/sg-visit/Food1.jpg) | ![Food2](/assets/post/sg-visit/Food2.jpg) |
-| ![Food3](/assets/post/sg-visit/Food3.jpg) | ![Food4](/assets/post/sg-visit/Food4.jpg) |
+| ![Food1](https://imgs.flwolfy.site/img/post/sg-visit/Food1.webp) | ![Food2](https://imgs.flwolfy.site/img/post/sg-visit/Food2.webp) |
+| ![Food3](https://imgs.flwolfy.site/img/post/sg-visit/Food3.webp) | ![Food4](https://imgs.flwolfy.site/img/post/sg-visit/Food4.webp) |
 |---|---|
 {: .medium-imgs}
 
 ---
 
 当然还有地道饮料野菜人生（个人觉得很不错）和石头门中二必备经典饮料 Dr.Pepper（超级难喝）～
-| ![VegetableJuice](/assets/post/sg-visit/VegetableJuice.jpg) | ![DrPepper](/assets/post/sg-visit/DrPepper.jpg) |
+| ![VegetableJuice](https://imgs.flwolfy.site/img/post/sg-visit/VegetableJuice.webp) | ![DrPepper](https://imgs.flwolfy.site/img/post/sg-visit/DrPepper.webp) |
 |---|---|
 {: .large-imgs}
 
