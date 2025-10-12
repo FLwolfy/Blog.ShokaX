@@ -112,8 +112,9 @@ deploy:
 # sitemap 网站地图
 sitemap:
   path: sitemap.xml
-  tag: false
-  category: false
+  template: ./source/sitemap_template.xml
+  tags: false
+  categories: false
 
 # markdown
 markdown:
