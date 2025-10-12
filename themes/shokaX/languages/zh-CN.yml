@@ -49,8 +49,7 @@ category:
   title: 文章分类
 
 archive:
-  title: 文章储物柜
-  archive: 文章归档
+  title: 文章归档
 
 post:
   posted: 发表于
