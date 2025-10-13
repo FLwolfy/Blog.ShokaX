@@ -77,10 +77,10 @@ toc: false
 - 以下是本站作者的曾经使用的博客网站的地址和其所用到的 Hexo 框架～
 
 {% links %}
-- site: FLwolfy's Blog (旧址)
-  url: https://flwolfy.github.io
+- site: FLwolfy's Blog (旧址仓库)
+  url: https://github.com/FLwolfy/Blog
   desc: 博客旧址
-  image: https://flwolfy.github.io/images/core/avatar.jpg
+  image: https://blog.flwolfy.xyz/assets/core/avatar.jpg
   color: var(--color-pink)
 
 - site: NexT

@@ -10,7 +10,6 @@ tags:
   - 攻略
 cover: https://imgs.flwolfy.site/img/post/lucario-guide/Cover.webp
 date: 2025-06-21
-sticky: true
 ---
 
 # 前言和申明
@@ -265,7 +264,7 @@ sticky: true
 
 ---
 
-## 后续
+## 后续 | Following
 
 这边路卡利欧的大部分攻击招式和帧数就算写完了。但这不代表路卡利欧的教学在此结束。后续将会持续更新包括但不限于：基础连段、进阶连段、板与受身择、立回思路、技巧练习等，敬请期待～
 

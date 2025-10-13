@@ -59,8 +59,9 @@ index_generator:
   order_by: -date
 
 # Category & Tag
-default_category: uncategorized
+default_category: 其他
 category_map:
+  其他: other
   游戏: game
   攻略: guide
   动漫: anime
