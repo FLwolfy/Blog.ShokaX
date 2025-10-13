@@ -110,11 +110,6 @@ deploy:
   type: ''
 
 # sitemap 网站地图
-sitemap:
-  path: sitemap.xml
-  template: ./source/sitemap_template.xml
-
-# baidusitemap 百度网站地图
 baidusitemap:
   path: baidusitemap.xml
 
