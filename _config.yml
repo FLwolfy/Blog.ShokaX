@@ -113,8 +113,10 @@ deploy:
 sitemap:
   path: sitemap.xml
   template: ./source/sitemap_template.xml
-  tags: false
-  categories: false
+
+# baidusitemap 百度网站地图
+baidusitemap:
+  path: baidusitemap.xml
 
 # markdown
 markdown:

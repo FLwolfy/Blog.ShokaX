@@ -1,3 +1,6 @@
 onlyBuiltDependencies:
+  - ejs
   - esbuild
+  - fsevents
   - hexo-util
+  - highlight.js
