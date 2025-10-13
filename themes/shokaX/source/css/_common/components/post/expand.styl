@@ -295,7 +295,7 @@
 
   /* 表格图片配置，默认 small */
   img {
-    max-height: 10rem;
+    height: 10rem !important;
     width: 100%;
     display: block;
     object-fit: cover;
@@ -364,28 +364,6 @@
     background-clip: text;
     color: transparent;
     animation: rainbow 60s linear infinite;
-  }
-
-  /* =================================== */
-  /* 以下是一些自定义的 markdown attributes */
-  /* =================================== */
-  .no-borders {
-    border: none;
-    th, td {
-      border: none;
-    }
-  }
-
-  .medium-imgs img {
-    max-height: 20rem; 
-  }
-
-  .large-imgs img {
-    max-height: 32rem; 
-  }
-
-  .max-imgs img {
-    width: 100%;
   }
 }
 
