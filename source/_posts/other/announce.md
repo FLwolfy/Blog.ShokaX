@@ -27,7 +27,7 @@ sticky: true
    &nbsp;
 
  - 更新中 | Updating
-   [25-10-13]{.label .info} [《魔法使之夜通关感想》](game/review/wothn-review/) => 持续更新中，敬请期待...
+   [25-10-13]{.label .info} [《魔法使之夜通关感想》](/game/review/wothn-review/) => 持续更新中，敬请期待...
    &nbsp; 
 
  - 文章发布预告 | Trailer
