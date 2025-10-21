@@ -21,19 +21,19 @@ sticky: true
 
 ## 最新资讯 | News
 
- - 已更新完毕 | Published
-   [25-09-14]{.label .success} [《命运石之门圣地巡礼》](/anime/pilgrimage/sg-visit/) => 讲了站主去秋叶原玩打卡的经历，欢迎阅读～
-   [25-07-28]{.label .success} [《路卡利欧全方位教程》](/game/guide/lucario-guide/) => 如果你玩《任天堂明星大乱斗》，同时又对路卡利欧感兴趣想学习，这是一个不错的参考～
+ - 已发布 | Published
+   [25-09-14]{.label .success} [**《命运石之门圣地巡礼》**](/anime/pilgrimage/sg-visit/) => 讲了站主去秋叶原玩打卡的经历，欢迎阅读～
+   [25-07-28]{.label .success} [**《路卡利欧全方位教程》**](/game/guide/lucario-guide/) => 如果你玩《任天堂明星大乱斗》，同时又对路卡利欧感兴趣想学习，这是一个不错的参考～
    &nbsp;
 
  - 更新中 | Updating
-   [25-10-13]{.label .info} [《魔法使之夜通关感想》](/game/review/wothn-review/) => 持续更新中，敬请期待...
+   [25-10-13]{.label .info} [**《魔法使之夜通关感想》**]{.pink} => 持续更新中，敬请期待...
    &nbsp; 
 
  - 文章发布预告 | Trailer
-   [??-??-??]{.label .danger} **《Hexo 的安装教学系列》** => 整理并教学如何从 0 安装和部署 Hexo，并且添加主题美化和个性化设置。  
-   [??-??-??]{.label .danger} **《FLwolfy.ShokaX 日志》** => 为我魔改 ShokaX 源码的部分进行讲解和撰写 API 文档。 
-   [??-??-??]{.label .danger} **《十三机兵防卫圈剧情梳理》** => 以正时间线的方式梳理这部浪漫的科幻情书。
+   [??-??-??]{.label .danger} [**《Hexo 的安装教学系列》**]{.purple} => 整理并教学如何从 0 安装和部署 Hexo，并且添加主题美化和个性化设置。  
+   [??-??-??]{.label .danger} [**《FLwolfy.ShokaX 日志》**]{.purple} => 为我魔改 ShokaX 源码的部分进行讲解和撰写 API 文档。 
+   [??-??-??]{.label .danger} [**《十三机兵防卫圈剧情梳理》**]{.purple} => 以正时间线的方式梳理这部浪漫的科幻情书。
    
 ## 后续 | Following
 
