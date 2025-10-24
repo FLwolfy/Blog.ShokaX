@@ -222,11 +222,22 @@ script.
     // 自适应窗口变化
     // ======================================================
 
-    window.onresize = function () {
+    window.addEventListener("resize", () => {
         if (!canvas) return;
+
+        // 重新设定画布尺寸
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-    };
+
+        // 若有动画循环，强制触发一次重绘
+        if (typeof stop === "number") {
+            cancelAnimationFrame(stop);
+        }
+
+        // 重新启动动画循环
+        startFloat();
+    });
+
 
     // ======================================================
     // 滚动窗口变化
