@@ -1,4 +1,16 @@
 /* ==============================
+   参数设置（参考来自 ShokaX 设置）
+   ============================== */
+$zindex-4 = 999;
+$mobile-wdith = unquote(hexo-config('experiments.mobileWidth'))
+
+mobile() {
+  @media (max-width: $mobile-wdith) {
+    {block};
+  }
+}
+
+/* ==============================
    osu-container：整体容器
    ============================== */
 .osu-container {
@@ -10,7 +22,7 @@
   height: 70%;
 
   transform: translate(-50%, -80%); /* 初始上移一点 */
-  z-index: 999; /* 与 $zindex-4 相同 */
+  z-index: $zindex-4;
 
   background: var(--grey-1-a5);
   backdrop-filter: blur(12px);
