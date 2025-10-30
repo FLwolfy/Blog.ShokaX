@@ -1,9 +1,9 @@
 ---
-title: 《魔法使之夜》通关感想【更新中...】
+title: 《魔法使之夜》玩后感——细腻平稳的奇幻故事
 description: TBA
 categories:
   - 游戏
-  - 观后感
+  - 赏析
 tags:
   - 型月
   - 杂谈
