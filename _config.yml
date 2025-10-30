@@ -66,7 +66,7 @@ category_map:
   攻略: guide
   动漫: anime
   圣地巡礼: pilgrimage
-  观后感: review
+  赏析: review
 tag_map:
   任斗: ssbu
   宝可梦: pokemon
@@ -74,6 +74,9 @@ tag_map:
   旅游: travel
   秋叶原: akihabara
   型月: type-moon
+  科幻: scifi
+  群像: ensemble
+  Gal: gal
   杂谈: misc
 
 # Metadata elements
