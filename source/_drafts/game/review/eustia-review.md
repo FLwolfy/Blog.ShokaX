@@ -1,5 +1,5 @@
 ---
-title: 《秽翼の尤斯缇娅》玩后感——人生的意义为何？
+title: 旮旯杂谈之《秽翼の尤斯缇娅》——人生的意义为何？
 description: TBA
 categories:
   - 游戏
@@ -9,5 +9,4 @@ tags:
   - 杂谈
 cover: https://imgs.flwolfy.site/img/post/eustia-review/Cover.webp
 date: 2025-09-17
-draft: true
 ---
