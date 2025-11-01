@@ -8,5 +8,5 @@ tags:
   - Gal
   - 杂谈
 cover: https://imgs.flwolfy.site/img/post/eustia-review/Cover.webp
-date: 2025-09-17
+date: 2025-11-01
 ---
