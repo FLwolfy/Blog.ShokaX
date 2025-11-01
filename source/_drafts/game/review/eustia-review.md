@@ -1,5 +1,5 @@
 ---
-title: 旮旯杂谈之《秽翼の尤斯缇娅》——人生的意义为何？
+title: 旮旯杂谈之《秽翼の尤斯缇娅》，人生的意义为何？
 description: TBA
 categories:
   - 游戏
