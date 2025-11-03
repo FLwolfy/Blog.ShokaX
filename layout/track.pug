@@ -52,7 +52,7 @@ mixin postTrack(post)
         let result = [], m;
         const regex = /<p[^>]*>([\s\S]*?)<\/p>/gi;
         while ((m = regex.exec(post.content)) !== null) {
-          result.push('<p>' + m[1].replace(/<[^>]+>/g,'').trim() + '</p>');
+          result.push('<p>' + m[1].replace(/<(?!br\s*\/?)[^>]+>/gi,'').trim() + '</p>');
         }
         return result.join('<br>');
       })(),
