@@ -10,25 +10,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1️⃣ Checkout 博客源码
+      # Checkout 博客源码
       - name: Checkout Blog source
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      # 2️⃣ 配置 Node.js
+      # 配置 Node.js
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
+          cache: pnpm
 
-      # 3️⃣ 安装依赖
+      # 安装依赖
       - name: Install dependencies
         run: |
           npm install -g pnpm
-          pnpm install
+          pnpm install --prod=false
 
-      # 4️⃣ 编译 ShokaX 主题并提升依赖
+      # 编译 ShokaX 主题
       - name: Build ShokaX theme
         run: |
           cd themes/shokaX
@@ -36,31 +37,31 @@ jobs:
           cd ../..
           node ./themes/shokaX/toolbox/hoistdep.mjs
 
-      # 5️⃣ 清理 Hexo 旧文件
+      # 清理 Hexo 旧文件
       - name: Clean old files
         run: pnpm dlx hexo clean
 
-      # 6️⃣ 生成静态文件
+      # 生成静态文件
       - name: Generate static files
         run: pnpm dlx hexo generate
 
-      # 7️⃣ 运行 Pagefind 初始化
+      # 运行 Pagefind 初始化
       - name: Run Pagefind Initialization
         run: pnpm dlx pagefind --site public
 
-      # 8️⃣ Checkout Blog Pages 仓库以获取 CNAME 和 README
+      # Checkout Blog Pages 仓库以获取 CNAME 和 README
       - name: Checkout Pages repository
         uses: actions/checkout@v4
         with:
           repository: FLwolfy/Blog-Pages
           path: pages  # 会把仓库 clone 到 pages/ 目录
 
-      # 9️⃣ 拷贝 README 到 public
+      # 拷贝 README 到 public
       - name: Preserve README
         run: |
           [ -f pages/README.md ] && cp pages/README.md public/README.md
 
-      # 🔟 部署到 Blog Pages
+      # 部署到 Blog Pages
       - name: Deploy to Blog Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
