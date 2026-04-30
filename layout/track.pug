@@ -89,7 +89,7 @@ mixin postInfo()
   .track-card
     .track-info-meta
     p.track-info-description='123'
-    a.track-info-readmore(href='#') continue→
+    a.track-info-readmore(href='#') more...
 
 
 //- ==========================
@@ -101,7 +101,7 @@ div(class="osu-container" id="osuContainer" style="display:none;opacity:0;")
       +postTrack(post)
   .track-detail
     +postInfo()
-  i(class="i-ri-close-line absolute bottom-4 right-4 cursor-pointer text-8" id="osu-close")
+  i(class="i-ri-close-line absolute top-4 right-4 cursor-pointer text-8" id="osu-close")
 
 script.
   (function(){
