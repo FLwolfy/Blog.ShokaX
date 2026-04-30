@@ -12,7 +12,7 @@
     "version": "7.3.0"
   },
   "devDependencies": {
-      "glob": "^11.0.3"
+    "glob": "^11.0.3"
   },
   "dependencies": {
     "@algolia/client-search": "^5.34.1",
@@ -30,6 +30,7 @@
     "hexo-generator-baidu-sitemap": "^0.1.9",
     "hexo-generator-category": "^2.0.0",
     "hexo-generator-index": "^4.0.0",
+    "hexo-generator-sitemap": "^3.0.1",
     "hexo-generator-tag": "^2.0.0",
     "hexo-pagination": "^4.0.0",
     "hexo-renderer-aether": "^0.0.6",
