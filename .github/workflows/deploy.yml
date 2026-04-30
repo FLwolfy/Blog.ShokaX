@@ -12,7 +12,9 @@ jobs:
     steps:
       # 1️⃣ Checkout 博客源码
       - name: Checkout Blog source
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       # 2️⃣ 配置 Node.js
       - name: Setup Node.js
@@ -40,7 +42,7 @@ jobs:
 
       # 7️⃣ Checkout Blog Pages 仓库以获取 CNAME 和 README
       - name: Checkout Pages repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           repository: FLwolfy/Blog-Pages
           path: pages  # 会把仓库 clone 到 pages/ 目录
