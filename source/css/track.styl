@@ -150,18 +150,20 @@ mobile() {
 .osu-timeline {
   position: absolute;
   left: 1rem;
-  bottom: .7rem;
+  bottom: 1rem;
   width: calc(62% - 2rem);
   display: flex;
   align-items: center;
   gap: .5rem;
-  z-index: 20;
+  z-index: 180;
   padding: .35rem .55rem;
   border-radius: .7rem;
   background: var(--grey-1-a6);
   backdrop-filter: blur(.3rem);
   -webkit-backdrop-filter: blur(.3rem);
   box-shadow: 0 .15rem .45rem var(--box-bg-shadow);
+  pointer-events: auto;
+  touch-action: pan-x;
 
   .label {
     font-size: .72rem;
@@ -217,7 +219,7 @@ mobile() {
   +mobile() {
     width: calc(100% - .8rem);
     left: .4rem;
-    bottom: .35rem;
+    bottom: .5rem;
     padding: .25rem .4rem;
     gap: .35rem;
 
