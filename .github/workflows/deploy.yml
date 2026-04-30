@@ -16,6 +16,11 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: latest
+
       # 配置 Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -26,8 +31,12 @@ jobs:
       # 安装依赖
       - name: Install dependencies
         run: |
-          npm install -g pnpm
           pnpm install --prod=false
+
+      # 安装 ShokaX 子模块依赖（含 devDependencies）
+      - name: Install ShokaX dependencies
+        run: |
+          CI=true pnpm --dir themes/shokaX install --prod=false --no-frozen-lockfile --config.confirmModulesPurge=false
 
       # 编译 ShokaX 主题
       - name: Build ShokaX theme
@@ -35,6 +44,7 @@ jobs:
           cd themes/shokaX
           node ./toolbox/compiler.mjs
           cd ../..
+          pnpm config set ignore-workspace-root-check true
           node ./themes/shokaX/toolbox/hoistdep.mjs
 
       # 清理 Hexo 旧文件
