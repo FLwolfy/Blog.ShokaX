@@ -25,6 +25,8 @@ script.
     let canvas; // 全局 canvas
     let canvasOpacity = 0; // 当前透明度
     let targetOpacity = 1; // 滚动目标透明度
+    let floatList = null;
+    let animationFrameId = null;
 
     // ======================================================
     // 工具函数
@@ -191,17 +193,23 @@ script.
 
         createCanvas();
         const cxt = canvas.getContext("2d");
+        if (!floatList) {
+          floatList = new FloatList();
+          for (var i = 0; i < FLOAT_COUNT; i++) {
+              const float = new Float(
+                  getRandom("x"),
+                  getRandom("y"),
+                  getRandom("s"),
+                  getRandom("r"),
+                  { x: getRandom("fnx"), y: getRandom("fny"), r: getRandom("fnr") }
+              );
+              floatList.push(float);
+          }
+        }
 
-        const floatList = new FloatList();
-        for (var i = 0; i < FLOAT_COUNT; i++) {
-            const float = new Float(
-                getRandom("x"),
-                getRandom("y"),
-                getRandom("s"),
-                getRandom("r"),
-                { x: getRandom("fnx"), y: getRandom("fny"), r: getRandom("fnr") }
-            );
-            floatList.push(float);
+        if (animationFrameId !== null) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
         }
 
         function loop() {
@@ -214,6 +222,7 @@ script.
 
             // 启动下一帧
             stop = requestAnimationFrame(loop);
+            animationFrameId = stop;
         }
         loop();
     }
@@ -229,13 +238,7 @@ script.
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
 
-        // 若有动画循环，强制触发一次重绘
-        if (typeof stop === "number") {
-            cancelAnimationFrame(stop);
-        }
-
-        // 重新启动动画循环
-        startFloat();
+        // 不重启动画循环，避免移动端下拉刷新导致重复 requestAnimationFrame
     });
 
 

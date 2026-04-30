@@ -34,6 +34,8 @@ script.
         switchType: config.switchType
       });
 
+      setLive2dDefaultHidden();
+
       // ================================
       // 点击 Live2D 抖动功能
       // ================================
@@ -69,6 +71,26 @@ script.
       event.target.classList.remove("live-2d-shake");
       event.target.removeEventListener("animationend", handler);
     });
+  }
+
+  function setLive2dDefaultHidden() {
+    let retries = 0;
+    const maxRetries = 30;
+    const timer = setInterval(() => {
+      const waifuEl = document.getElementById("waifu");
+      const toggleEl = document.getElementById("waifu-toggle");
+      if (!waifuEl || !toggleEl) {
+        retries += 1;
+        if (retries >= maxRetries) clearInterval(timer);
+        return;
+      }
+
+      // 默认隐藏 Live2D 主体，仅显示可恢复标签
+      waifuEl.style.display = "none";
+      toggleEl.classList.add("waifu-toggle-active");
+      localStorage.setItem("waifu-display", String(Date.now()));
+      clearInterval(timer);
+    }, 100);
   }
 
   function loadExternalResource(url, type) {
