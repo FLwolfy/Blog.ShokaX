@@ -51,14 +51,24 @@ mobile() {
     align-items: center;
     justify-content: center;
     color: var(--grey-0);
+    opacity: 1;
     border-radius: 50%;
-    background: var(--grey-8-a8);
-    box-shadow: 0 .25rem .75rem alpha(#000, .35);
+    border: .08rem solid var(--grey-0-a6, rgba(255, 255, 255, .58));
+    background: var(--grey-9-a9, rgba(26, 20, 34, .92));
+    box-shadow:
+      0 .25rem .75rem alpha(#000, .55),
+      0 0 .35rem alpha(#000, .4);
     transition: transform .25s ease, background-color .25s ease;
 
     &:hover {
       transform: translateY(-0.125rem) scale(1.06);
       background: var(--color-red-a3);
+    }
+  }
+
+  +mobile() {
+    &::after {
+      content: none;
     }
   }
 }
@@ -99,17 +109,110 @@ mobile() {
     bottom: 0%;
     width: 100%;
     height: 40%;
+    border: none;
+    border-radius: 0 0 1rem 1rem;
+    box-shadow: inset 0 0 .6rem var(--box-bg-shadow);
 
-    /* 顶部渐变遮罩 */
-    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    -webkit-mask-composite: destination-in;
+    /* 取消轮盘区遮罩，避免边框与上角透明缺口 */
+    -webkit-mask-image: none;
+    mask-image: none;
+    z-index: 13;
+  }
 
-    mask-image: linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 90%, rgba(0,0,0,0) 100%);
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
-    mask-composite: intersect;
+  +mobile() {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: .18rem solid rgba(229, 208, 169, .85);
+      border-radius: 0 0 1rem 1rem;
+      box-shadow: 0 0 .45rem rgba(229, 208, 169, .25);
+      pointer-events: none;
+      z-index: 120;
+    }
+  }
+}
+
+/* ==============================
+   osu-timeline：底部时间滑杆
+   ============================== */
+.osu-timeline {
+  position: absolute;
+  left: 1rem;
+  bottom: .7rem;
+  width: calc(62% - 2rem);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  z-index: 20;
+  padding: .35rem .55rem;
+  border-radius: .7rem;
+  background: var(--grey-1-a6);
+  backdrop-filter: blur(.3rem);
+  -webkit-backdrop-filter: blur(.3rem);
+  box-shadow: 0 .15rem .45rem var(--box-bg-shadow);
+
+  .label {
+    font-size: .72rem;
+    color: var(--grey-5);
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  #osu-timeline-slider {
+    flex: 1 1 auto;
+    width: 100%;
+    height: .9rem;
+    appearance: none;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      height: .34rem;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--color-aqua-a5), var(--color-pink-a5));
+      box-shadow: inset 0 0 0 .06rem var(--grey-4-a5);
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: .95rem;
+      height: .95rem;
+      margin-top: -.3rem;
+      border-radius: 50%;
+      background: linear-gradient(to right, var(--color-pink), var(--color-orange));
+      border: .1rem solid var(--grey-0-a8);
+      box-shadow: 0 0 .35rem var(--color-pink-a5);
+    }
+
+    &::-moz-range-track {
+      height: .34rem;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--color-aqua-a5), var(--color-pink-a5));
+      box-shadow: inset 0 0 0 .06rem var(--grey-4-a5);
+    }
+
+    &::-moz-range-thumb {
+      width: .95rem;
+      height: .95rem;
+      border-radius: 50%;
+      background: linear-gradient(to right, var(--color-pink), var(--color-orange));
+      border: .1rem solid var(--grey-0-a8);
+      box-shadow: 0 0 .35rem var(--color-pink-a5);
+    }
+  }
+
+  +mobile() {
+    width: calc(100% - .8rem);
+    left: .4rem;
+    bottom: .35rem;
+    padding: .25rem .4rem;
+    gap: .35rem;
+
+    .label {
+      font-size: .6rem;
+    }
   }
 }
 
@@ -341,7 +444,7 @@ mobile() {
   right: 0%;
   width: 38%;
   height: 100%; /* 整体撑满容器 */
-  overflow: hidden;
+  overflow: visible;
   display: block;
   border: 0.5rem solid var(--grey-6-a2);
   border-radius: 1rem;
@@ -370,8 +473,9 @@ mobile() {
   +mobile() {
     width: 100%;
     height: 60%;
-
-    border: 0.2rem solid var(--grey-6-a2);
+    border: none;
+    border-radius: 1rem 1rem 0 0;
+    overflow: hidden;
   }
 }
 
@@ -541,8 +645,8 @@ mobile() {
    ============================== */
 .track-info-readmore {
   position: absolute;
-  right: .25rem;
-  bottom: .2rem;
+  right: -.45rem;
+  bottom: -.35rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -560,6 +664,7 @@ mobile() {
   text-decoration: none;
   text-align: center;
   cursor: pointer;
+  z-index: 30;
   transform-style: preserve-3d;
   transform: translateZ(2rem);
   backface-visibility: hidden;
@@ -592,6 +697,7 @@ mobile() {
     padding: .2rem .75rem;
     right: .1rem;
     bottom: .1rem;
+    border-radius: 1rem 0 1rem 0;
   }
 }
 

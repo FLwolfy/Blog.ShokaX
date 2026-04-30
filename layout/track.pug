@@ -99,6 +99,10 @@ div(class="osu-container" id="osuContainer" style="display:none;opacity:0;")
   div(class="osu-wheel")
     each post in site.posts.toArray()
       +postTrack(post)
+  div(class="osu-timeline")
+    span(class="label left") E
+    input(type="range" id="osu-timeline-slider" min="0" max="0" value="0" step="1" aria-label="Track timeline")
+    span(class="label right") L
   .track-detail
     +postInfo()
   i(class="i-ri-close-line absolute top-4 right-4 cursor-pointer text-8" id="osu-close")
@@ -133,18 +137,29 @@ script.
           hideOsuContainer();
         } else {
           osuContainer.style.display = 'block';
+          osuContainer.style.visibility = 'hidden';
+          osuContainer.style.opacity = '0';
+          osuContainer.style.transform = 'translate(-50%, -80%)';
           void osuContainer.offsetWidth;
-          osuContainer.style.opacity = '1';
-          osuContainer.style.transform = 'translate(-50%, -55%)';
+          window.setOsuWheelActive?.(true);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              osuContainer.style.visibility = 'visible';
+              osuContainer.style.opacity = '1';
+              osuContainer.style.transform = 'translate(-50%, -55%)';
+            });
+          });
         }
       }
 
       function hideOsuContainer() {
         if (!osuContainer) return;
+        window.setOsuWheelActive?.(false);
         osuContainer.style.opacity = '0';
         osuContainer.style.transform = 'translate(-50%, -80%)';
         osuContainer.addEventListener('transitionend', () => {
           osuContainer.style.display = 'none';
+          osuContainer.style.visibility = 'hidden';
         }, { once: true });
       }
 
@@ -158,6 +173,7 @@ script.
       // 4. 初始化函数
       // --------------------------
       initOsuWheel();
+      window.setOsuWheelActive?.(false);
 
     });
   })();
