@@ -6,9 +6,6 @@ css: "css"
 js: "js"
 
 open_graph:
-  type: website
-  image: https://blog.flwolfy.xyz/assets/core/avatar.jpg
-  twitter_card: summary_large_image
 #twitter_id:
 #google_plus:
 #fb_admins:
