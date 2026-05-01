@@ -130,23 +130,30 @@ script.
       // 2. 动画函数
       // --------------------------
       const osuContainer = document.getElementById('osuContainer');
+      const isPortrait = () => window.matchMedia('(orientation: portrait)').matches;
+      const getShowTransform = () => (isPortrait() ? 'translate(-50%, -75%)' : 'translate(-50%, -55%)');
+      const getHideTransform = () => (isPortrait() ? 'translate(-50%, -65%)' : 'translate(-50%, -80%)');
+      const getContainerTop = () => (isPortrait() ? '42%' : '50%');
 
       function toggleOsuContainer() {
         if (!osuContainer) return;
         if (osuContainer.style.display === 'block') {
           hideOsuContainer();
         } else {
+          osuContainer.style.top = getContainerTop();
           osuContainer.style.display = 'block';
           void osuContainer.offsetWidth;
           osuContainer.style.opacity = '1';
-          osuContainer.style.transform = 'translate(-50%, -55%)';
+          osuContainer.style.transform = getShowTransform();
+          requestAnimationFrame(() => window.forceOsuTitleTruncation?.());
         }
       }
 
       function hideOsuContainer() {
         if (!osuContainer) return;
+        osuContainer.style.top = getContainerTop();
         osuContainer.style.opacity = '0';
-        osuContainer.style.transform = 'translate(-50%, -80%)';
+        osuContainer.style.transform = getHideTransform();
         osuContainer.addEventListener('transitionend', () => {
           osuContainer.style.display = 'none';
         }, { once: true });
