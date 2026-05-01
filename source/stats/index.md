@@ -238,7 +238,7 @@ toc: false
   legend: {
     type: 'scroll',
     orient: 'horizontal',
-    bottom: 30,
+    bottom: 10,
     left: 'center',
     textStyle: {
         color: cssVars['--text-color'],
@@ -248,14 +248,31 @@ toc: false
   tooltip: { trigger: 'item' },
   series: [{
     type: 'pie',
-    radius: '50%',
+    center: ['50%', '44%'],
+    radius: '45%',
     data: window.siteData.categories.map(c => ({ name: c.name, value: c.count })),
     label: {
       color: cssVars['--text-color'],
       fontSize: 14,
       fontWeight: 'bold'
     }
-  }]
+  }],
+  media: [
+    {
+      query: { maxWidth: 768 },
+      option: {
+        legend: {
+          bottom: 0,
+          textStyle: { fontSize: 10 }
+        },
+        series: [{
+          center: ['50%', '40%'],
+          radius: '38%',
+          label: { fontSize: 11 }
+        }]
+      }
+    }
+  ]
 }
 {% endecharts %}
 
@@ -283,7 +300,8 @@ toc: false
   tooltip: { trigger: 'item' },
   series: [{
     type: 'pie',
-    radius: ['20%', '70%'],
+    center: ['50%', '44%'],
+    radius: ['16%', '58%'],
     roseType: 'area',
     data: window.siteData.tags.map(t => ({ name: t.name, value: t.count })),
     label: {
@@ -291,8 +309,22 @@ toc: false
       fontSize: 14,
       fontWeight: 'bold'
     }
-  }]
+  }],
+  media: [
+    {
+      query: { maxWidth: 768 },
+      option: {
+        legend: {
+          bottom: 0,
+          textStyle: { fontSize: 10 }
+        },
+        series: [{
+          center: ['50%', '40%'],
+          radius: ['14%', '50%'],
+          label: { fontSize: 11 }
+        }]
+      }
+    }
+  ]
 }
 {% endecharts %}
-
-# 祝愿站主不咕🐦吧～
