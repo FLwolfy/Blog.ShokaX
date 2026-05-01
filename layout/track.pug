@@ -131,9 +131,9 @@ script.
       // --------------------------
       const osuContainer = document.getElementById('osuContainer');
       const isPortrait = () => window.matchMedia('(orientation: portrait)').matches;
-      const getShowTransform = () => (isPortrait() ? 'translate(-50%, -75%)' : 'translate(-50%, -55%)');
-      const getHideTransform = () => (isPortrait() ? 'translate(-50%, -65%)' : 'translate(-50%, -80%)');
-      const getContainerTop = () => (isPortrait() ? '42%' : '50%');
+      const getShowTransform = () => (isPortrait() ? 'translate(-50%, -55%)' : 'translate(-50%, -55%)');
+      const getHideTransform = () => (isPortrait() ? 'translate(-50%, -80%)' : 'translate(-50%, -80%)');
+      const getContainerTop = () => (isPortrait() ? '50%' : '50%');
 
       function toggleOsuContainer() {
         if (!osuContainer) return;

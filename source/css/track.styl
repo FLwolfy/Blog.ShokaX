@@ -639,6 +639,12 @@ mobile() {
   &.fade-out {
     opacity: 0;
     transform: translateX(20px); /* 向右淡出 */
+
+    +mobile() {
+      @media (orientation: portrait) {
+        transform: translateX(0);
+      }
+    }
   }
 
   &.fade-in {
