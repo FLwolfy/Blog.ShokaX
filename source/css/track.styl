@@ -306,7 +306,7 @@ mobile() {
       flex-direction: column;
       justify-content: center;
       gap: .15rem;
-      touch-action: pan-y;
+      touch-action: none;
       z-index: 260;
 
       span.label {
@@ -336,6 +336,7 @@ mobile() {
         border: 0;
         outline: none;
         box-shadow: none;
+        touch-action: none;
 
         &::-webkit-slider-runnable-track {
           width: .165rem;
