@@ -14,6 +14,7 @@ const ROOT_INDEX_SRC = path.join(ROOT, 'source', 'index.html');
 const ROOT_INDEX_OUT = path.join(OUT_ROOT_DIR, 'index.html');
 const SOURCE_DIR = path.join(ROOT, 'source');
 const CONFIG_PATH = path.join(ROOT, '_config.yml');
+const TAXONOMY_CONFIG_PATH = path.join(ROOT, '.tmp-taxonomy.generated.yml');
 const TEXT_EXTENSIONS = new Set(['.html', '.xml', '.json', '.txt']);
 
 const toCN = Converter({ from: 'tw', to: 'cn' });
@@ -165,7 +166,17 @@ function normalizeVariantSeoTags(variantDirName, baseDir) {
 
 function runHexoGenerateWithConfig(extraConfigFilename) {
   const draftFlag = process.env.HEXO_INCLUDE_DRAFTS === '1' ? ' --draft' : '';
-  execSync(`pnpm exec hexo generate --config _config.yml,${extraConfigFilename}${draftFlag}`, { stdio: 'inherit' });
+  execSync(
+    `pnpm exec hexo generate --config _config.yml,${path.basename(TAXONOMY_CONFIG_PATH)},${extraConfigFilename}${draftFlag}`,
+    { stdio: 'inherit' }
+  );
+}
+
+function generateTaxonomyConfig() {
+  execSync(`node tools/generate-taxonomy-map.js --out ${path.basename(TAXONOMY_CONFIG_PATH)}`, { stdio: 'inherit' });
+  if (!fs.existsSync(TAXONOMY_CONFIG_PATH)) {
+    throw new Error('taxonomy generated config missing');
+  }
 }
 
 function copyIndexNowKeyFilesToRoot() {
@@ -223,40 +234,45 @@ function buildVariant({ variantDirName, rootPath, converter, language }) {
 
 function main() {
   console.log('[bilingual] preparing output directories ...');
-  if (!SITE_ORIGIN) {
-    console.warn('[bilingual] site url is empty in _config.yml, SEO canonical/hreflang will be skipped.');
+  try {
+    generateTaxonomyConfig();
+    if (!SITE_ORIGIN) {
+      console.warn('[bilingual] site url is empty in _config.yml, SEO canonical/hreflang will be skipped.');
+    }
+    fs.rmSync(OUT_ROOT_DIR, { recursive: true, force: true });
+    fs.mkdirSync(OUT_ROOT_DIR, { recursive: true });
+
+    buildVariant({
+      variantDirName: 'zh-cn',
+      rootPath: '/zh-cn/',
+      converter: toCN,
+      language: 'zh-CN'
+    });
+
+    buildVariant({
+      variantDirName: 'zh-tw',
+      rootPath: '/zh-tw/',
+      converter: toTW,
+      language: 'zh-TW'
+    });
+
+    if (fs.existsSync(ROOT_INDEX_SRC)) {
+      fs.copyFileSync(ROOT_INDEX_SRC, ROOT_INDEX_OUT);
+      console.log(`[bilingual] copied root index: ${path.relative(ROOT, ROOT_INDEX_OUT)}`);
+    } else {
+      console.warn('[bilingual] root index not found at source/index.html');
+    }
+
+    copyIndexNowKeyFilesToRoot();
+
+    console.log('[bilingual] done.');
+    console.log('[bilingual] output:');
+    console.log(`  - ${path.relative(ROOT, OUT_ROOT_DIR)}`);
+    console.log(`    - ${path.relative(ROOT, OUT_CN_DIR)}`);
+    console.log(`    - ${path.relative(ROOT, OUT_TW_DIR)}`);
+  } finally {
+    fs.rmSync(TAXONOMY_CONFIG_PATH, { force: true });
   }
-  fs.rmSync(OUT_ROOT_DIR, { recursive: true, force: true });
-  fs.mkdirSync(OUT_ROOT_DIR, { recursive: true });
-
-  buildVariant({
-    variantDirName: 'zh-cn',
-    rootPath: '/zh-cn/',
-    converter: toCN,
-    language: 'zh-CN'
-  });
-
-  buildVariant({
-    variantDirName: 'zh-tw',
-    rootPath: '/zh-tw/',
-    converter: toTW,
-    language: 'zh-TW'
-  });
-
-  if (fs.existsSync(ROOT_INDEX_SRC)) {
-    fs.copyFileSync(ROOT_INDEX_SRC, ROOT_INDEX_OUT);
-    console.log(`[bilingual] copied root index: ${path.relative(ROOT, ROOT_INDEX_OUT)}`);
-  } else {
-    console.warn('[bilingual] root index not found at source/index.html');
-  }
-
-  copyIndexNowKeyFilesToRoot();
-
-  console.log('[bilingual] done.');
-  console.log('[bilingual] output:');
-  console.log(`  - ${path.relative(ROOT, OUT_ROOT_DIR)}`);
-  console.log(`    - ${path.relative(ROOT, OUT_CN_DIR)}`);
-  console.log(`    - ${path.relative(ROOT, OUT_TW_DIR)}`);
 }
 
 main();
