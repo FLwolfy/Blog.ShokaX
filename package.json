@@ -9,7 +9,8 @@
     "deploy": "hexo deploy",
     "server": "hexo server",
     "export-sitemaps": "node tools/export-sitemaps.js",
-    "verify:seo": "node tools/verify-seo.js"
+    "verify:seo": "node tools/verify-seo.js",
+    "indexnow:submit": "node tools/submit-indexnow.js"
   },
   "hexo": {
     "version": "7.3.0"

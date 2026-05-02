@@ -99,4 +99,10 @@ jobs:
       - name: Deploy with Python script
         run: |
           python3 tools/deploy_pages.py --source public --target pages --commit-message "Deploy blog from ${{ github.sha }}"
+
+      # 部署后自动通知 IndexNow（未配置密钥则跳过）
+      - name: Submit IndexNow
+        env:
+          INDEXNOW_HOST: blog.flwolfy.xyz
+        run: pnpm run indexnow:submit
           
