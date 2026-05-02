@@ -11,6 +11,7 @@ const OUT_CN_DIR = path.join(OUT_ROOT_DIR, 'zh-cn');
 const OUT_TW_DIR = path.join(OUT_ROOT_DIR, 'zh-tw');
 const ROOT_INDEX_SRC = path.join(ROOT, 'source', 'index.html');
 const ROOT_INDEX_OUT = path.join(OUT_ROOT_DIR, 'index.html');
+const SOURCE_DIR = path.join(ROOT, 'source');
 const TEXT_EXTENSIONS = new Set(['.html', '.xml', '.json', '.txt', '.csv', '.md']);
 const SITE_ORIGIN = 'https://blog.flwolfy.xyz';
 
@@ -131,6 +132,24 @@ function runHexoGenerateWithConfig(extraConfigFilename) {
   execSync(`pnpm exec hexo generate --config _config.yml,${extraConfigFilename}`, { stdio: 'inherit' });
 }
 
+function copyIndexNowKeyFilesToRoot() {
+  if (!fs.existsSync(SOURCE_DIR)) return;
+  const entries = fs.readdirSync(SOURCE_DIR, { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    if (!entry.name.toLowerCase().endsWith('.txt')) continue;
+
+    const src = path.join(SOURCE_DIR, entry.name);
+    const key = entry.name.slice(0, -4);
+    const content = fs.readFileSync(src, 'utf8').trim();
+    if (!key || key !== content) continue;
+
+    const dest = path.join(OUT_ROOT_DIR, entry.name);
+    fs.copyFileSync(src, dest);
+    console.log(`[bilingual] copied indexnow key file: ${path.relative(ROOT, dest)}`);
+  }
+}
+
 function buildVariant({ variantDirName, rootPath, converter, language }) {
   const tempPublicDir = path.join(ROOT, `.tmp-public-${variantDirName}`);
   const tempConfigPath = path.join(ROOT, `_config.bilingual-${variantDirName}.yml`);
@@ -189,6 +208,8 @@ function main() {
   } else {
     console.warn('[bilingual] root index not found at source/index.html');
   }
+
+  copyIndexNowKeyFilesToRoot();
 
   console.log('[bilingual] done.');
   console.log('[bilingual] output:');
