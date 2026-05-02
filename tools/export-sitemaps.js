@@ -15,7 +15,6 @@ const EXPORTS = [
   { variantDir: 'zh-tw', outName: 'sitemap.zh-tw.xml' }
 ];
 const SITE_ORIGIN = 'https://blog.flwolfy.xyz';
-const CORE_PATHS = ['/', '/archives/', '/tags/', '/categories/', '/aboutsite/', '/stats/'];
 
 function copyIfExists(src, dest) {
   if (!fs.existsSync(src)) {
@@ -69,11 +68,28 @@ function dedupeEntries(entries) {
   return Array.from(map.values());
 }
 
-function buildCoreEntries(lang, fallbackLastmod) {
-  return CORE_PATHS.map((p) => ({
-    loc: `${SITE_ORIGIN}/${lang}${p}`.replace(/([^:]\/)\/+/g, '$1'),
-    lastmod: fallbackLastmod || ''
-  }));
+function isArticleUrl(variantDir, loc) {
+  try {
+    const url = new URL(loc);
+    const prefix = `/${variantDir}/`;
+    if (!url.pathname.startsWith(prefix)) return false;
+    const localPath = url.pathname.slice(prefix.length);
+    if (!localPath || localPath === 'index.html') return false;
+
+    const blockedStarts = [
+      'archives/',
+      'tags/',
+      'categories/',
+      'aboutsite/',
+      'stats/',
+      'page/',
+      'search/',
+      '404'
+    ];
+    return !blockedStarts.some((x) => localPath.startsWith(x));
+  } catch {
+    return false;
+  }
 }
 
 function exportEnhancedVariantSitemap({ variantDir, outName }) {
@@ -86,9 +102,7 @@ function exportEnhancedVariantSitemap({ variantDir, outName }) {
 
   const rawXml = fs.readFileSync(src, 'utf8');
   const parsed = parseSitemapXml(rawXml);
-  const fallbackLastmod = parsed.find((x) => x.lastmod)?.lastmod || '';
-  const coreEntries = buildCoreEntries(variantDir, fallbackLastmod);
-  const merged = dedupeEntries([...coreEntries, ...parsed]);
+  const merged = dedupeEntries(parsed.filter((x) => isArticleUrl(variantDir, x.loc)));
   const outXml = buildSitemapXml(merged);
   fs.writeFileSync(dest, outXml, 'utf8');
   console.log(`[sitemap] exported: ${path.relative(ROOT, dest)} (${merged.length} urls)`);

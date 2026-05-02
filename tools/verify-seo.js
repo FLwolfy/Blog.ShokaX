@@ -157,8 +157,20 @@ function verifySitemaps() {
 
   const cnXml = readUtf8(sitemapCn);
   const twXml = readUtf8(sitemapTw);
-  if (!cnXml.includes(`${SITE}/zh-cn/`)) fail('sitemap.zh-cn.xml missing /zh-cn/ URL');
-  if (!twXml.includes(`${SITE}/zh-tw/`)) fail('sitemap.zh-tw.xml missing /zh-tw/ URL');
+  const extractLocs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+  const cnLocs = extractLocs(cnXml);
+  const twLocs = extractLocs(twXml);
+
+  if (!cnLocs.length) fail('sitemap.zh-cn.xml has no URLs');
+  if (!twLocs.length) fail('sitemap.zh-tw.xml has no URLs');
+
+  const nonArticlePattern = /\/(?:archives|tags|categories|aboutsite|stats|page|search)(?:\/|$)/i;
+  if (cnLocs.some((u) => nonArticlePattern.test(u))) {
+    fail('sitemap.zh-cn.xml contains non-article URLs');
+  }
+  if (twLocs.some((u) => nonArticlePattern.test(u))) {
+    fail('sitemap.zh-tw.xml contains non-article URLs');
+  }
 
   ok('sitemap index and variant sitemaps verified');
 }
