@@ -2,7 +2,7 @@
 set -e
 cd "$(dirname "$0")"
 
-pnpm run build:bilingual
+HEXO_INCLUDE_DRAFTS=1 pnpm run build:bilingual
 pnpm dlx pagefind --site public
 pnpm run export-sitemaps
 pnpm run verify:seo

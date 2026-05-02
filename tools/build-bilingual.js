@@ -164,7 +164,8 @@ function normalizeVariantSeoTags(variantDirName, baseDir) {
 }
 
 function runHexoGenerateWithConfig(extraConfigFilename) {
-  execSync(`pnpm exec hexo generate --config _config.yml,${extraConfigFilename}`, { stdio: 'inherit' });
+  const draftFlag = process.env.HEXO_INCLUDE_DRAFTS === '1' ? ' --draft' : '';
+  execSync(`pnpm exec hexo generate --config _config.yml,${extraConfigFilename}${draftFlag}`, { stdio: 'inherit' });
 }
 
 function copyIndexNowKeyFilesToRoot() {
