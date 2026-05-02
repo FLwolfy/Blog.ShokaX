@@ -1,7 +1,7 @@
 //- binft.pug
 //- 只有在主页才启用 binft
 - if (page.path === 'index.html')
-  script(src="/js/binft.js")
+  script(src=url_for('/js/binft.js'))
   script.
     (function(){
       document.addEventListener('DOMContentLoaded', function(){
