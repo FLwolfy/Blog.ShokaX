@@ -8,8 +8,8 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 const SOURCE_SITEMAP = 'baidusitemap.xml';
 
 const EXPORTS = [
-  { variantDir: 'zh-cn', outName: 'sitemap.zh_cn.xml' },
-  { variantDir: 'zh-tw', outName: 'sitemap.zh_tw.xml' }
+  { variantDir: 'zh-cn', outName: 'sitemap.zh-cn.xml' },
+  { variantDir: 'zh-tw', outName: 'sitemap.zh-tw.xml' }
 ];
 
 function copyIfExists(src, dest) {
