@@ -79,8 +79,12 @@ jobs:
       # 保留 Pages 仓库中的 README/CNAME
       - name: Preserve Pages metadata
         run: |
-          [ -f pages/README.md ] && cp pages/README.md public/README.md
-          [ -f pages/CNAME ] && cp pages/CNAME public/CNAME
+          if [ -f pages/README.md ]; then
+            cp pages/README.md public/README.md
+          fi
+          if [ -f pages/CNAME ]; then
+            cp pages/CNAME public/CNAME
+          fi
 
       - name: Configure git identity
         run: |
