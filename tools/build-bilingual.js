@@ -46,18 +46,35 @@ function convertTextFiles(baseDir, converter) {
   });
 }
 
+function ensureVariantAbsolutePaths(baseDir, variantDirName) {
+  walkFiles(baseDir, (filePath) => {
+    if (path.extname(filePath).toLowerCase() !== '.html') return;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const updated = raw.replace(/(['"])(\/[^'"]*)\1/g, (m, quote, p) => {
+      if (p === '/' || p.startsWith('/zh-cn/') || p.startsWith('/zh-tw/')) return m;
+      const rootTarget = path.join(OUT_ROOT_DIR, p.slice(1));
+      const variantTarget = path.join(OUT_ROOT_DIR, variantDirName, p.slice(1));
+      const rootExists = fs.existsSync(rootTarget);
+      const variantExists = fs.existsSync(variantTarget);
+      if (!rootExists && variantExists) return `${quote}/${variantDirName}${p}${quote}`;
+      return m;
+    });
+    if (updated !== raw) fs.writeFileSync(filePath, updated, 'utf8');
+  });
+}
+
 function runHexoGenerateWithConfig(extraConfigFilename) {
   execSync(`pnpm exec hexo generate --config _config.yml,${extraConfigFilename}`, { stdio: 'inherit' });
 }
 
-function buildVariant({ variantDirName, rootPath, converter }) {
+function buildVariant({ variantDirName, rootPath, converter, language }) {
   const tempPublicDir = path.join(ROOT, `.tmp-public-${variantDirName}`);
   const tempConfigPath = path.join(ROOT, `_config.bilingual-${variantDirName}.yml`);
 
   removeDirIfExists(tempPublicDir);
   fs.writeFileSync(
     tempConfigPath,
-    `root: ${rootPath}\npublic_dir: ${path.basename(tempPublicDir)}\n`,
+    `root: ${rootPath}\npublic_dir: ${path.basename(tempPublicDir)}\nlanguage: ${language}\n`,
     'utf8'
   );
 
@@ -74,6 +91,7 @@ function buildVariant({ variantDirName, rootPath, converter }) {
 
     console.log(`[bilingual] converting ${variantDirName} text content ...`);
     convertTextFiles(outDir, converter);
+    ensureVariantAbsolutePaths(outDir, variantDirName);
     return outDir;
   } finally {
     removeDirIfExists(tempPublicDir);
@@ -89,13 +107,15 @@ function main() {
   buildVariant({
     variantDirName: 'zh-cn',
     rootPath: '/zh-cn/',
-    converter: toCN
+    converter: toCN,
+    language: 'zh-CN'
   });
 
   buildVariant({
     variantDirName: 'zh-tw',
     rootPath: '/zh-tw/',
-    converter: toTW
+    converter: toTW,
+    language: 'zh-TW'
   });
 
   if (fs.existsSync(ROOT_INDEX_SRC)) {

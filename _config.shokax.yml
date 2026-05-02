@@ -8,8 +8,7 @@ js: "js"
 open_graph:
   type: website
   title: FLwolfy's Blog
-  url: https://blog.flwolfy.xyz
-  image: https://blog.flwolfy.xyz/assets/core/avatar.jpg
+  image: https://blog.flwolfy.xyz/zh-cn/assets/core/avatar.jpg
   site_name: FLwolfy's Blog
   description: FLwolfy的博客～不定时分享编程、游戏、动漫的小干货、技巧、观后感等，期待你的拜访～
 #twitter_id:

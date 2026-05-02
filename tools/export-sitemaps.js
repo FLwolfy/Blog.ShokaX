@@ -14,6 +14,8 @@ const EXPORTS = [
   { variantDir: 'zh-cn', outName: 'sitemap.zh-cn.xml' },
   { variantDir: 'zh-tw', outName: 'sitemap.zh-tw.xml' }
 ];
+const SITE_ORIGIN = 'https://blog.flwolfy.xyz';
+const CORE_PATHS = ['/', '/archives/', '/tags/', '/categories/', '/aboutsite/', '/stats/'];
 
 function copyIfExists(src, dest) {
   if (!fs.existsSync(src)) {
@@ -23,6 +25,93 @@ function copyIfExists(src, dest) {
   fs.copyFileSync(src, dest);
   console.log(`[sitemap] exported: ${path.relative(ROOT, dest)}`);
   return true;
+}
+
+function parseSitemapXml(xml) {
+  const urls = [];
+  const regex = /<url>[\s\S]*?<loc>([^<]+)<\/loc>[\s\S]*?(?:<lastmod>([^<]+)<\/lastmod>)?[\s\S]*?<\/url>/g;
+  let m;
+  while ((m = regex.exec(xml)) !== null) {
+    urls.push({
+      loc: (m[1] || '').trim(),
+      lastmod: (m[2] || '').trim()
+    });
+  }
+  return urls;
+}
+
+function buildSitemapXml(entries) {
+  const lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+  ];
+  for (const item of entries) {
+    lines.push('  <url>');
+    lines.push(`    <loc>${item.loc}</loc>`);
+    if (item.lastmod) lines.push(`    <lastmod>${item.lastmod}</lastmod>`);
+    lines.push('  </url>');
+  }
+  lines.push('</urlset>');
+  return lines.join('\n') + '\n';
+}
+
+function dedupeEntries(entries) {
+  const map = new Map();
+  for (const item of entries) {
+    const key = item.loc;
+    if (!key) continue;
+    if (!map.has(key)) {
+      map.set(key, { loc: key, lastmod: item.lastmod || '' });
+    } else if (!map.get(key).lastmod && item.lastmod) {
+      map.get(key).lastmod = item.lastmod;
+    }
+  }
+  return Array.from(map.values());
+}
+
+function buildCoreEntries(lang, fallbackLastmod) {
+  return CORE_PATHS.map((p) => ({
+    loc: `${SITE_ORIGIN}/${lang}${p}`.replace(/([^:]\/)\/+/g, '$1'),
+    lastmod: fallbackLastmod || ''
+  }));
+}
+
+function exportEnhancedVariantSitemap({ variantDir, outName }) {
+  const src = path.join(PUBLIC_DIR, variantDir, SOURCE_SITEMAP);
+  const dest = path.join(PUBLIC_DIR, outName);
+  if (!fs.existsSync(src)) {
+    console.warn(`[sitemap] missing source: ${path.relative(ROOT, src)}`);
+    return false;
+  }
+
+  const rawXml = fs.readFileSync(src, 'utf8');
+  const parsed = parseSitemapXml(rawXml);
+  const fallbackLastmod = parsed.find((x) => x.lastmod)?.lastmod || '';
+  const coreEntries = buildCoreEntries(variantDir, fallbackLastmod);
+  const merged = dedupeEntries([...coreEntries, ...parsed]);
+  const outXml = buildSitemapXml(merged);
+  fs.writeFileSync(dest, outXml, 'utf8');
+  console.log(`[sitemap] exported: ${path.relative(ROOT, dest)} (${merged.length} urls)`);
+  return true;
+}
+
+function exportSitemapIndex() {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = EXPORTS.map((x) => `${SITE_ORIGIN}/${x.outName}`);
+  const lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+  ];
+  for (const url of urls) {
+    lines.push('  <sitemap>');
+    lines.push(`    <loc>${url}</loc>`);
+    lines.push(`    <lastmod>${today}</lastmod>`);
+    lines.push('  </sitemap>');
+  }
+  lines.push('</sitemapindex>');
+  const out = path.join(PUBLIC_DIR, 'sitemap.xml');
+  fs.writeFileSync(out, lines.join('\n') + '\n', 'utf8');
+  console.log(`[sitemap] exported: ${path.relative(ROOT, out)}`);
 }
 
 function renderRobotsTemplate(template, variants) {
@@ -44,11 +133,8 @@ function main() {
     throw new Error('public directory not found, run build first');
   }
 
-  for (const item of EXPORTS) {
-    const src = path.join(PUBLIC_DIR, item.variantDir, SOURCE_SITEMAP);
-    const dest = path.join(PUBLIC_DIR, item.outName);
-    copyIfExists(src, dest);
-  }
+  for (const item of EXPORTS) exportEnhancedVariantSitemap(item);
+  exportSitemapIndex();
 
   const rootRobotsSource = path.join(SOURCE_DIR, SOURCE_ROBOTS_TEMPLATE);
   const rootRobotsDest = path.join(PUBLIC_DIR, OUTPUT_ROBOTS);
