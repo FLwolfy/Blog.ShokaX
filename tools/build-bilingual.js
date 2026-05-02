@@ -12,6 +12,7 @@ const OUT_TW_DIR = path.join(OUT_ROOT_DIR, 'zh-tw');
 const ROOT_INDEX_SRC = path.join(ROOT, 'source', 'index.html');
 const ROOT_INDEX_OUT = path.join(OUT_ROOT_DIR, 'index.html');
 const TEXT_EXTENSIONS = new Set(['.html', '.xml', '.json', '.txt', '.csv', '.md']);
+const SITE_ORIGIN = 'https://blog.flwolfy.xyz';
 
 const toCN = Converter({ from: 'tw', to: 'cn' });
 const toTW = Converter({ from: 'cn', to: 'tw' });
@@ -63,6 +64,69 @@ function ensureVariantAbsolutePaths(baseDir, variantDirName) {
   });
 }
 
+function toRoutePath(relativeHtmlPath) {
+  const normalized = relativeHtmlPath.split(path.sep).join('/');
+  if (normalized === 'index.html') return '/';
+  if (normalized.endsWith('/index.html')) return `/${normalized.slice(0, -'index.html'.length)}`;
+  return `/${normalized}`;
+}
+
+function absoluteSiteUrl(variantDirName, routePath) {
+  const cleanRoute = routePath.startsWith('/') ? routePath : `/${routePath}`;
+  return `${SITE_ORIGIN}/${variantDirName}${cleanRoute}`.replace(/([^:]\/)\/+/g, '$1');
+}
+
+function upsertCanonical(html, canonicalUrl) {
+  const canonicalTag = `<link rel="canonical" href="${canonicalUrl}">`;
+  if (/<link\s+rel=["']canonical["'][^>]*>/i.test(html)) {
+    return html.replace(/<link\s+rel=["']canonical["'][^>]*>/gi, canonicalTag);
+  }
+  return html.replace('</head>', `${canonicalTag}\n</head>`);
+}
+
+function upsertOpenGraphUrl(html, pageUrl) {
+  const ogTag = `<meta property="og:url" content="${pageUrl}">`;
+  if (/<meta\s+property=["']og:url["'][^>]*>/i.test(html)) {
+    return html.replace(/<meta\s+property=["']og:url["'][^>]*>/gi, ogTag);
+  }
+  return html.replace('</head>', `${ogTag}\n</head>`);
+}
+
+function upsertHreflangCluster(html, routePath) {
+  const route = routePath.startsWith('/') ? routePath : `/${routePath}`;
+  const cnUrl = `${SITE_ORIGIN}/zh-cn${route}`.replace(/([^:]\/)\/+/g, '$1');
+  const twUrl = `${SITE_ORIGIN}/zh-tw${route}`.replace(/([^:]\/)\/+/g, '$1');
+  const xDefaultUrl = `${SITE_ORIGIN}/`;
+
+  const cluster = [
+    `<link rel="alternate" hreflang="zh-CN" href="${cnUrl}">`,
+    `<link rel="alternate" hreflang="zh-TW" href="${twUrl}">`,
+    `<link rel="alternate" hreflang="x-default" href="${xDefaultUrl}">`
+  ].join('\n');
+
+  const cleaned = html.replace(
+    /\n?<link\s+rel=["']alternate["'][^>]*hreflang=["'](?:zh-CN|zh-TW|x-default)["'][^>]*>/gi,
+    ''
+  );
+  return cleaned.replace('</head>', `${cluster}\n</head>`);
+}
+
+function normalizeVariantSeoTags(variantDirName, baseDir) {
+  walkFiles(baseDir, (filePath) => {
+    if (path.extname(filePath).toLowerCase() !== '.html') return;
+
+    const relativePath = path.relative(baseDir, filePath);
+    const routePath = toRoutePath(relativePath);
+    const canonicalUrl = absoluteSiteUrl(variantDirName, routePath);
+
+    let html = fs.readFileSync(filePath, 'utf8');
+    html = upsertCanonical(html, canonicalUrl);
+    html = upsertOpenGraphUrl(html, canonicalUrl);
+    html = upsertHreflangCluster(html, routePath);
+    fs.writeFileSync(filePath, html, 'utf8');
+  });
+}
+
 function runHexoGenerateWithConfig(extraConfigFilename) {
   execSync(`pnpm exec hexo generate --config _config.yml,${extraConfigFilename}`, { stdio: 'inherit' });
 }
@@ -92,6 +156,7 @@ function buildVariant({ variantDirName, rootPath, converter, language }) {
     console.log(`[bilingual] converting ${variantDirName} text content ...`);
     convertTextFiles(outDir, converter);
     ensureVariantAbsolutePaths(outDir, variantDirName);
+    normalizeVariantSeoTags(variantDirName, outDir);
     return outDir;
   } finally {
     removeDirIfExists(tempPublicDir);
