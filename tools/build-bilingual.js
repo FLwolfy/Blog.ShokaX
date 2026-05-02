@@ -74,6 +74,7 @@ function buildVariant({ variantDirName, rootPath, converter }) {
 
     console.log(`[bilingual] converting ${variantDirName} text content ...`);
     convertTextFiles(outDir, converter);
+    return outDir;
   } finally {
     removeDirIfExists(tempPublicDir);
     if (fs.existsSync(tempConfigPath)) fs.unlinkSync(tempConfigPath);

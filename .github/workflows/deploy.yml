@@ -51,35 +51,44 @@ jobs:
       - name: Clean old files
         run: pnpm dlx hexo clean
 
-      # 生成静态文件
-      - name: Generate static files
-        run: pnpm dlx hexo generate
+      # 生成双语静态文件
+      - name: Build bilingual static files
+        run: pnpm run build:bilingual
+
+      # 导出双语 sitemap（独立工具）
+      - name: Export bilingual sitemaps
+        run: pnpm run export-sitemaps
 
       # 运行 Pagefind 初始化
       - name: Run Pagefind Initialization
         run: pnpm dlx pagefind --site public
 
-      # Checkout Blog Pages 仓库以获取 CNAME 和 README
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      # Checkout Blog Pages 仓库
       - name: Checkout Pages repository
         uses: actions/checkout@v4
         with:
+          token: ${{ secrets.API_TOKEN_GITHUB }}
           repository: FLwolfy/Blog-Pages
           path: pages  # 会把仓库 clone 到 pages/ 目录
 
-      # 拷贝 README 到 public
-      - name: Preserve README
+      # 保留 Pages 仓库中的 README/CNAME
+      - name: Preserve Pages metadata
         run: |
           [ -f pages/README.md ] && cp pages/README.md public/README.md
+          [ -f pages/CNAME ] && cp pages/CNAME public/CNAME
 
-      # 部署到 Blog Pages
-      - name: Deploy to Blog Pages
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          personal_token: ${{ secrets.API_TOKEN_GITHUB }}
-          external_repository: FLwolfy/Blog-Pages
-          publish_dir: ./public
-          publish_branch: main
-          keep_files: false  # 旧文件会被清空
-          user_name: Hsuan-Kai Liao
-          user_email: hsuankailiao@gmail.com
+      - name: Configure git identity
+        run: |
+          git -C pages config user.name "Hsuan-Kai Liao"
+          git -C pages config user.email "hsuankailiao@gmail.com"
+
+      # 用 Python 脚本执行部署
+      - name: Deploy with Python script
+        run: |
+          python3 tools/deploy_pages.py --source public --target pages --commit-message "Deploy blog from ${{ github.sha }}"
           
