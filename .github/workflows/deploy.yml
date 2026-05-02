@@ -59,6 +59,10 @@ jobs:
       - name: Export bilingual sitemaps
         run: pnpm run export-sitemaps
 
+      # SEO 发布前校验（canonical / hreflang / sitemap / robots）
+      - name: Verify SEO
+        run: pnpm run verify:seo
+
       # 运行 Pagefind 初始化
       - name: Run Pagefind Initialization
         run: pnpm dlx pagefind --site public
