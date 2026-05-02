@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execSync } = require('node:child_process');
 const { Converter } = require('opencc-js');
+const yaml = require('js-yaml');
 
 const ROOT = process.cwd();
 const OUT_ROOT_DIR = path.join(ROOT, 'public');
@@ -12,21 +13,29 @@ const OUT_TW_DIR = path.join(OUT_ROOT_DIR, 'zh-tw');
 const ROOT_INDEX_SRC = path.join(ROOT, 'source', 'index.html');
 const ROOT_INDEX_OUT = path.join(OUT_ROOT_DIR, 'index.html');
 const SOURCE_DIR = path.join(ROOT, 'source');
-const TEXT_EXTENSIONS = new Set(['.html', '.xml', '.json', '.txt', '.csv', '.md']);
-const SITE_ORIGIN = 'https://blog.flwolfy.xyz';
+const CONFIG_PATH = path.join(ROOT, '_config.yml');
+const TEXT_EXTENSIONS = new Set(['.html', '.xml', '.json', '.txt']);
 
 const toCN = Converter({ from: 'tw', to: 'cn' });
 const toTW = Converter({ from: 'cn', to: 'tw' });
 
-function removeDirIfExists(dir) {
-  if (fs.existsSync(dir)) fs.rmSync(dir, { recursive: true, force: true });
+function getSiteOrigin() {
+  try {
+    if (!fs.existsSync(CONFIG_PATH)) return '';
+    const raw = fs.readFileSync(CONFIG_PATH, 'utf8');
+    const cfg = yaml.load(raw) || {};
+    const url = String(cfg.url || '').trim();
+    return url.replace(/\/+$/, '');
+  } catch (err) {
+    console.warn('[bilingual] failed to read _config.yml url, fallback to empty origin');
+    return '';
+  }
 }
 
-function copyDir(src, dest) {
-  fs.cpSync(src, dest, { recursive: true });
-}
+const SITE_ORIGIN = getSiteOrigin();
 
 function walkFiles(dir, visitor) {
+  if (!fs.existsSync(dir)) return;
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   for (const entry of entries) {
     const fullPath = path.join(dir, entry.name);
@@ -36,6 +45,15 @@ function walkFiles(dir, visitor) {
     }
     visitor(fullPath);
   }
+}
+
+function buildFileIndex(baseDir) {
+  const relSet = new Set();
+  walkFiles(baseDir, (filePath) => {
+    const rel = path.relative(baseDir, filePath).split(path.sep).join('/');
+    relSet.add(rel);
+  });
+  return relSet;
 }
 
 function convertTextFiles(baseDir, converter) {
@@ -48,19 +66,32 @@ function convertTextFiles(baseDir, converter) {
   });
 }
 
-function ensureVariantAbsolutePaths(baseDir, variantDirName) {
+function shouldRewriteAbsolutePath(p) {
+  if (!p || p[0] !== '/') return false;
+  if (p === '/') return false;
+  if (p.startsWith('/zh-cn/') || p.startsWith('/zh-tw/')) return false;
+  if (p.startsWith('/#')) return false;
+  if (p.startsWith('/?')) return false;
+  return true;
+}
+
+function ensureVariantAbsolutePaths(baseDir, variantDirName, rootFileIndex, variantFileIndex) {
   walkFiles(baseDir, (filePath) => {
     if (path.extname(filePath).toLowerCase() !== '.html') return;
     const raw = fs.readFileSync(filePath, 'utf8');
-    const updated = raw.replace(/(['"])(\/[^'"]*)\1/g, (m, quote, p) => {
-      if (p === '/' || p.startsWith('/zh-cn/') || p.startsWith('/zh-tw/')) return m;
-      const rootTarget = path.join(OUT_ROOT_DIR, p.slice(1));
-      const variantTarget = path.join(OUT_ROOT_DIR, variantDirName, p.slice(1));
-      const rootExists = fs.existsSync(rootTarget);
-      const variantExists = fs.existsSync(variantTarget);
-      if (!rootExists && variantExists) return `${quote}/${variantDirName}${p}${quote}`;
-      return m;
-    });
+
+    // Rewrite URL-like attribute values only; keep data-* payloads untouched.
+    const updated = raw.replace(
+      /(\b(?:href|src|action)=)(['"])(\/[^'"]*)\2/gi,
+      (m, attrPrefix, quote, p) => {
+        if (!shouldRewriteAbsolutePath(p)) return m;
+        const rel = p.slice(1);
+        const rootExists = rootFileIndex.has(rel);
+        const variantExists = variantFileIndex.has(rel);
+        if (!rootExists && variantExists) return `${attrPrefix}${quote}/${variantDirName}${p}${quote}`;
+        return m;
+      }
+    );
     if (updated !== raw) fs.writeFileSync(filePath, updated, 'utf8');
   });
 }
@@ -73,27 +104,31 @@ function toRoutePath(relativeHtmlPath) {
 }
 
 function absoluteSiteUrl(variantDirName, routePath) {
+  if (!SITE_ORIGIN) return '';
   const cleanRoute = routePath.startsWith('/') ? routePath : `/${routePath}`;
   return `${SITE_ORIGIN}/${variantDirName}${cleanRoute}`.replace(/([^:]\/)\/+/g, '$1');
 }
 
 function upsertCanonical(html, canonicalUrl) {
+  if (!canonicalUrl) return html;
   const canonicalTag = `<link rel="canonical" href="${canonicalUrl}">`;
   if (/<link\s+rel=["']canonical["'][^>]*>/i.test(html)) {
     return html.replace(/<link\s+rel=["']canonical["'][^>]*>/gi, canonicalTag);
   }
-  return html.replace('</head>', `${canonicalTag}\n</head>`);
+  return html.replace(/<\/head>/i, `${canonicalTag}\n</head>`);
 }
 
 function upsertOpenGraphUrl(html, pageUrl) {
+  if (!pageUrl) return html;
   const ogTag = `<meta property="og:url" content="${pageUrl}">`;
   if (/<meta\s+property=["']og:url["'][^>]*>/i.test(html)) {
     return html.replace(/<meta\s+property=["']og:url["'][^>]*>/gi, ogTag);
   }
-  return html.replace('</head>', `${ogTag}\n</head>`);
+  return html.replace(/<\/head>/i, `${ogTag}\n</head>`);
 }
 
 function upsertHreflangCluster(html, routePath) {
+  if (!SITE_ORIGIN) return html;
   const route = routePath.startsWith('/') ? routePath : `/${routePath}`;
   const cnUrl = `${SITE_ORIGIN}/zh-cn${route}`.replace(/([^:]\/)\/+/g, '$1');
   const twUrl = `${SITE_ORIGIN}/zh-tw${route}`.replace(/([^:]\/)\/+/g, '$1');
@@ -109,7 +144,7 @@ function upsertHreflangCluster(html, routePath) {
     /\n?<link\s+rel=["']alternate["'][^>]*hreflang=["'](?:zh-CN|zh-TW|x-default)["'][^>]*>/gi,
     ''
   );
-  return cleaned.replace('</head>', `${cluster}\n</head>`);
+  return cleaned.replace(/<\/head>/i, `${cluster}\n</head>`);
 }
 
 function normalizeVariantSeoTags(variantDirName, baseDir) {
@@ -154,7 +189,7 @@ function buildVariant({ variantDirName, rootPath, converter, language }) {
   const tempPublicDir = path.join(ROOT, `.tmp-public-${variantDirName}`);
   const tempConfigPath = path.join(ROOT, `_config.bilingual-${variantDirName}.yml`);
 
-  removeDirIfExists(tempPublicDir);
+  fs.rmSync(tempPublicDir, { recursive: true, force: true });
   fs.writeFileSync(
     tempConfigPath,
     `root: ${rootPath}\npublic_dir: ${path.basename(tempPublicDir)}\nlanguage: ${language}\n`,
@@ -169,23 +204,28 @@ function buildVariant({ variantDirName, rootPath, converter, language }) {
     }
 
     const outDir = path.join(OUT_ROOT_DIR, variantDirName);
-    removeDirIfExists(outDir);
-    copyDir(tempPublicDir, outDir);
+    fs.rmSync(outDir, { recursive: true, force: true });
+    fs.cpSync(tempPublicDir, outDir, { recursive: true });
 
     console.log(`[bilingual] converting ${variantDirName} text content ...`);
     convertTextFiles(outDir, converter);
-    ensureVariantAbsolutePaths(outDir, variantDirName);
+    const rootFileIndex = buildFileIndex(OUT_ROOT_DIR);
+    const variantFileIndex = buildFileIndex(outDir);
+    ensureVariantAbsolutePaths(outDir, variantDirName, rootFileIndex, variantFileIndex);
     normalizeVariantSeoTags(variantDirName, outDir);
     return outDir;
   } finally {
-    removeDirIfExists(tempPublicDir);
+    fs.rmSync(tempPublicDir, { recursive: true, force: true });
     if (fs.existsSync(tempConfigPath)) fs.unlinkSync(tempConfigPath);
   }
 }
 
 function main() {
   console.log('[bilingual] preparing output directories ...');
-  removeDirIfExists(OUT_ROOT_DIR);
+  if (!SITE_ORIGIN) {
+    console.warn('[bilingual] site url is empty in _config.yml, SEO canonical/hreflang will be skipped.');
+  }
+  fs.rmSync(OUT_ROOT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_ROOT_DIR, { recursive: true });
 
   buildVariant({

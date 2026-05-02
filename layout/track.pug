@@ -189,6 +189,14 @@ script.
       // --------------------------
       document.querySelector('li.item.wheel > i')?.addEventListener('click', toggleOsuContainer);
       document.getElementById('osu-close')?.addEventListener('click', hideOsuContainer);
+      window.addEventListener('click', (event) => {
+        if (!osuContainer || osuContainer.style.display !== 'block') return;
+        const target = event.target;
+        const wheelTrigger = document.querySelector('li.item.wheel');
+        if (osuContainer.contains(target)) return;
+        if (wheelTrigger && wheelTrigger.contains(target)) return;
+        hideOsuContainer();
+      });
 
       // --------------------------
       // 4. 初始化函数

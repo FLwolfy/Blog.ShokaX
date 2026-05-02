@@ -2,13 +2,13 @@
 script.
   const config = {
     path: {
-      homePath: "/",
-      modelPath: "/live2d/resources/",
-      cssPath: "/css/live2d.css",
-      tipsJsonPath: "/live2d/waifu-tips.json",
-      tipsJsPath: "/live2d/waifu-tips.js",
-      live2dCorePath: "/live2d/live2dcubismcore.js",
-      live2dSdkPath: "/live2d/live2d-sdk.js"
+      homePath: "#{url_for('/')}",
+      modelPath: "#{url_for('/live2d/resources/')}",
+      cssPath: "#{url_for('/css/live2d.css')}",
+      tipsJsonPath: "#{url_for('/live2d/waifu-tips.json')}",
+      tipsJsPath: "#{url_for('/live2d/waifu-tips.js')}",
+      live2dCorePath: "#{url_for('/live2d/live2dcubismcore.js')}",
+      live2dSdkPath: "#{url_for('/live2d/live2d-sdk.js')}"
     },
     tools: ["hitokoto", "asteroids", "express", "photo", "info", "quit"],
     drag: {

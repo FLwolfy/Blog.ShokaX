@@ -105,7 +105,23 @@ toc: false
 ---
 
 {% echarts topPosts %}
-{
+(() => {
+  const topPostsPairs = Object.entries(window.siteData.postViewCounts || {})
+    .filter(([k]) => !k.startsWith('__'))
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8);
+  const topPostsTitles = topPostsPairs.map(([k]) => k);
+  const topPostsValues = topPostsPairs.map(([_, v]) => v);
+  const getTopPostsLabel = (value) => {
+    const chartEl = document.getElementById('chart-topPosts');
+    const chartWidth = chartEl && chartEl.clientWidth ? chartEl.clientWidth : 800;
+    const itemCount = Math.max(1, topPostsTitles.length);
+    const perItemWidth = Math.max(24, (chartWidth - 120) / itemCount);
+    const maxLen = Math.max(4, Math.min(12, Math.floor((perItemWidth - 24) / 12)));
+    const text = String(value || '');
+    return text.length > maxLen ? text.slice(0, maxLen) + '...' : text;
+  };
+  return {
   title: {
     text: '文章浏览量 Top 8',
     left: 'center',
@@ -121,16 +137,20 @@ toc: false
   },
   xAxis: {
     type: 'category',
-    data: Object.entries(window.siteData.postViewCounts||{}).filter(([k])=>!k.startsWith('__')).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k])=>k),
+    data: topPostsTitles,
     axisLabel: {
-      rotate: 10,
+      rotate: 0,
       align: 'center',
       verticalAlign: 'top',
       margin: 30,
       color: cssVars['--text-color'],
       fontSize: 12,
-      fontWeight: 'bold',
-      interval: 0
+      fontWeight: 'normal',
+      interval: 0,
+      padding: [0, 6, 0, 6],
+      formatter: function (value) {
+        return getTopPostsLabel(value);
+      }
     }
   },
   yAxis: {
@@ -142,7 +162,7 @@ toc: false
   },
   series: [{
     type: 'bar',
-    data: Object.entries(window.siteData.postViewCounts||{}).filter(([k])=>!k.startsWith('__')).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([_,v])=>v),
+    data: topPostsValues,
     itemStyle: {
       color: cssVars['--color-aqua']
     },
@@ -153,11 +173,28 @@ toc: false
       fontSize: 12
     }
   }]
-}
+};
+})()
 {% endecharts %}
 
 {% echarts topComments %}
-{
+(() => {
+  const topCommentsPairs = Object.entries(window.siteData.postCommentCounts || {})
+    .filter(([k]) => !k.startsWith('__'))
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8);
+  const topCommentsTitles = topCommentsPairs.map(([k]) => k);
+  const topCommentsValues = topCommentsPairs.map(([_, v]) => v);
+  const getTopCommentsLabel = (value) => {
+    const chartEl = document.getElementById('chart-topComments');
+    const chartWidth = chartEl && chartEl.clientWidth ? chartEl.clientWidth : 800;
+    const itemCount = Math.max(1, topCommentsTitles.length);
+    const perItemWidth = Math.max(24, (chartWidth - 120) / itemCount);
+    const maxLen = Math.max(4, Math.min(12, Math.floor((perItemWidth - 24) / 12)));
+    const text = String(value || '');
+    return text.length > maxLen ? text.slice(0, maxLen) + '...' : text;
+  };
+  return {
   title: {
     text: '文章评论量 Top 8',
     left: 'center',
@@ -173,20 +210,20 @@ toc: false
   },
   xAxis: {
     type: 'category',
-    data: Object.entries(window.siteData.postCommentCounts||{})
-           .filter(([k]) => !k.startsWith('__'))
-           .sort((a, b) => b[1] - a[1])
-           .slice(0, 8)
-           .map(([k]) => k),
+    data: topCommentsTitles,
     axisLabel: {
-      rotate: 10,
+      rotate: 0,
       align: 'center',
       verticalAlign: 'top',
       margin: 30,
       color: cssVars['--text-color'],
       fontSize: 12,
-      fontWeight: 'bold',
-      interval: 0
+      fontWeight: 'normal',
+      interval: 0,
+      padding: [0, 6, 0, 6],
+      formatter: function (value) {
+        return getTopCommentsLabel(value);
+      }
     }
   },
   yAxis: {
@@ -198,11 +235,7 @@ toc: false
   },
   series: [{
     type: 'line',
-    data: Object.entries(window.siteData.postCommentCounts||{})
-            .filter(([k]) => !k.startsWith('__'))
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 8)
-            .map(([_, v]) => v),
+    data: topCommentsValues,
     itemStyle: {
       color: cssVars['--color-aqua']
     },
@@ -214,7 +247,8 @@ toc: false
     },
     smooth: true
   }]
-}
+};
+})()
 {% endecharts %}
 
 ## 分类标签统计
@@ -238,7 +272,7 @@ toc: false
   legend: {
     type: 'scroll',
     orient: 'horizontal',
-    bottom: 10,
+    bottom: 28,
     left: 'center',
     textStyle: {
         color: cssVars['--text-color'],
