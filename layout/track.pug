@@ -134,6 +134,15 @@ script.
       const getShowTransform = () => (isPortrait() ? 'translate(-50%, -55%)' : 'translate(-50%, -55%)');
       const getHideTransform = () => (isPortrait() ? 'translate(-50%, -80%)' : 'translate(-50%, -80%)');
       const getContainerTop = () => (isPortrait() ? '50%' : '50%');
+      let osuReady = false;
+
+      function ensureOsuReady() {
+        if (osuReady) return;
+        if (typeof window.initOsuWheel === 'function') {
+          window.initOsuWheel();
+        }
+        osuReady = true;
+      }
 
       function toggleOsuContainer() {
         if (!osuContainer) return;
@@ -141,6 +150,22 @@ script.
           hideOsuContainer();
         } else {
           osuContainer.style.top = getContainerTop();
+          // 首次显示前先完成布局初始化，避免首开抽搐
+          if (!osuReady) {
+            osuContainer.style.visibility = 'hidden';
+            osuContainer.style.display = 'block';
+            ensureOsuReady();
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                osuContainer.style.visibility = '';
+                void osuContainer.offsetWidth;
+                osuContainer.style.opacity = '1';
+                osuContainer.style.transform = getShowTransform();
+                requestAnimationFrame(() => window.forceOsuTitleTruncation?.());
+              });
+            });
+            return;
+          }
           osuContainer.style.display = 'block';
           void osuContainer.offsetWidth;
           osuContainer.style.opacity = '1';
@@ -168,7 +193,8 @@ script.
       // --------------------------
       // 4. 初始化函数
       // --------------------------
-      initOsuWheel();
+      // 延迟到首次打开再初始化，避免 display:none 时测量错误导致首开重排
+      // initOsuWheel();
 
     });
   })();
