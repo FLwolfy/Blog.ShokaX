@@ -12,6 +12,8 @@ const OUT_CN_DIR = path.join(OUT_ROOT_DIR, 'zh-cn');
 const OUT_TW_DIR = path.join(OUT_ROOT_DIR, 'zh-tw');
 const ROOT_INDEX_SRC = path.join(ROOT, 'source', 'index.html');
 const ROOT_INDEX_OUT = path.join(OUT_ROOT_DIR, 'index.html');
+const ROOT_LANG_REDIRECT_SRC = path.join(ROOT, 'source', 'js', 'lang-redirect.js');
+const ROOT_LANG_REDIRECT_OUT = path.join(OUT_ROOT_DIR, 'js', 'lang-redirect.js');
 const SOURCE_DIR = path.join(ROOT, 'source');
 const CONFIG_PATH = path.join(ROOT, '_config.yml');
 const TAXONOMY_CONFIG_PATH = path.join(ROOT, '.tmp-taxonomy.generated.yml');
@@ -197,6 +199,17 @@ function copyIndexNowKeyFilesToRoot() {
   }
 }
 
+function copyRootGatewayAssets() {
+  if (!fs.existsSync(ROOT_LANG_REDIRECT_SRC)) {
+    console.warn('[bilingual] root lang-redirect script not found at source/js/lang-redirect.js');
+    return;
+  }
+
+  fs.mkdirSync(path.dirname(ROOT_LANG_REDIRECT_OUT), { recursive: true });
+  fs.copyFileSync(ROOT_LANG_REDIRECT_SRC, ROOT_LANG_REDIRECT_OUT);
+  console.log(`[bilingual] copied root gateway asset: ${path.relative(ROOT, ROOT_LANG_REDIRECT_OUT)}`);
+}
+
 function buildVariant({ variantDirName, rootPath, converter, language }) {
   const tempPublicDir = path.join(ROOT, `.tmp-public-${variantDirName}`);
   const tempConfigPath = path.join(ROOT, `_config.bilingual-${variantDirName}.yml`);
@@ -262,6 +275,7 @@ function main() {
     } else {
       console.warn('[bilingual] root index not found at source/index.html');
     }
+    copyRootGatewayAssets();
 
     copyIndexNowKeyFilesToRoot();
 
