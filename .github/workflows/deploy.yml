@@ -33,6 +33,13 @@ jobs:
         run: |
           pnpm install --prod=false
 
+      # 对齐 local-fetch：同步并更新子模块到远端最新
+      - name: Sync and update submodules
+        run: |
+          git submodule sync --recursive
+          git submodule update --init --recursive
+          git submodule update --remote --recursive
+
       # 编译 ShokaX 主题
       - name: Build ShokaX theme
         run: |
@@ -46,6 +53,10 @@ jobs:
       - name: Build bilingual static files
         run: pnpm run build:bilingual
 
+      # 运行 Pagefind 初始化
+      - name: Run Pagefind Initialization
+        run: pnpm dlx pagefind --site public
+
       # 导出双语 sitemap（独立工具）
       - name: Export bilingual sitemaps
         run: pnpm run export-sitemaps
@@ -53,10 +64,6 @@ jobs:
       # SEO 发布前校验（canonical / hreflang / sitemap / robots）
       - name: Verify SEO
         run: pnpm run verify:seo
-
-      # 运行 Pagefind 初始化
-      - name: Run Pagefind Initialization
-        run: pnpm dlx pagefind --site public
 
       - name: Setup Python
         uses: actions/setup-python@v5
