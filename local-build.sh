@@ -3,7 +3,7 @@ set -e
 cd "$(dirname "$0")"
 
 pnpm install --prod=false
-cd ./themes/shokax
+cd ./themes/shokaX
 node ./toolbox/compiler.mjs
 cd ../../
-node ./themes/shokax/toolbox/hoistdep.mjs
+node ./themes/shokaX/toolbox/hoistdep.mjs

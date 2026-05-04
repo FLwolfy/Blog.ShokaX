@@ -33,32 +33,15 @@ jobs:
         run: |
           pnpm install --prod=false
 
-      # 对齐 local-fetch：同步并更新子模块到远端最新
-      - name: Sync and update submodules
-        run: |
-          git submodule sync --recursive
-          git submodule update --init --recursive
-          git submodule update --remote --recursive
-
-      - name: Debug build inputs
-        run: |
-          echo "== git head =="
-          git rev-parse HEAD
-          echo "== submodule status =="
-          git submodule status
-          echo "== _config.shokax.yml (cateCards) =="
-          grep -nE "homeConfig:|cateCards:|slug:|cover:" _config.shokax.yml || true
-
-      # 编译 ShokaX 主题
+      # 对齐 local-build.sh：编译 ShokaX 主题
       - name: Build ShokaX theme
         run: |
           cd themes/shokaX
           node ./toolbox/compiler.mjs
           cd ../..
-          pnpm config set ignore-workspace-root-check true
           node ./themes/shokaX/toolbox/hoistdep.mjs
 
-      # 生成双语静态文件
+      # 对齐 local-deploy.sh：生成双语静态文件（不包含 draft）
       - name: Build bilingual static files
         run: pnpm run build:bilingual
 
@@ -75,21 +58,7 @@ jobs:
         run: pnpm run verify:seo
 
       - name: Validate cateCards rendered
-        run: |
-          echo "== check zh-cn cards =="
-          if ! grep -nE "精选分类|<div class=\"cards\">" public/zh-cn/index.html; then
-            echo "::error::zh-cn cateCards not rendered"
-            echo "== zh-cn index first 220 lines =="
-            sed -n '1,220p' public/zh-cn/index.html || true
-            exit 1
-          fi
-          echo "== check zh-tw cards =="
-          if ! grep -nE "精選分類|<div class=\"cards\">" public/zh-tw/index.html; then
-            echo "::error::zh-tw cateCards not rendered"
-            echo "== zh-tw index first 220 lines =="
-            sed -n '1,220p' public/zh-tw/index.html || true
-            exit 1
-          fi
+        run: ./tools/validate-catecards.sh
 
       - name: Setup Python
         uses: actions/setup-python@v5
