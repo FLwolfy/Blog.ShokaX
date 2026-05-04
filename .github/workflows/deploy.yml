@@ -77,9 +77,19 @@ jobs:
       - name: Validate cateCards rendered
         run: |
           echo "== check zh-cn cards =="
-          grep -nE "精选分类|<div class=\"cards\">" public/zh-cn/index.html
+          if ! grep -nE "精选分类|<div class=\"cards\">" public/zh-cn/index.html; then
+            echo "::error::zh-cn cateCards not rendered"
+            echo "== zh-cn index first 220 lines =="
+            sed -n '1,220p' public/zh-cn/index.html || true
+            exit 1
+          fi
           echo "== check zh-tw cards =="
-          grep -nE "精選分類|<div class=\"cards\">" public/zh-tw/index.html
+          if ! grep -nE "精選分類|<div class=\"cards\">" public/zh-tw/index.html; then
+            echo "::error::zh-tw cateCards not rendered"
+            echo "== zh-tw index first 220 lines =="
+            sed -n '1,220p' public/zh-tw/index.html || true
+            exit 1
+          fi
 
       - name: Setup Python
         uses: actions/setup-python@v5
