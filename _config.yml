@@ -63,7 +63,6 @@ default_category: 其他
 # category_map / tag_map are auto-generated at build time:
 # - source: category-tree.json (category tree)
 # - source: tags from markdown front-matter
-# - output: _config.taxonomy.generated.yml
 category_map: {}
 tag_map: {}
 
