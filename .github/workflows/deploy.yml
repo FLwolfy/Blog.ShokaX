@@ -47,7 +47,7 @@ jobs:
           echo "== submodule status =="
           git submodule status
           echo "== _config.shokax.yml (cateCards) =="
-          rg -n "homeConfig:|cateCards:|slug:|cover:" _config.shokax.yml || true
+          grep -nE "homeConfig:|cateCards:|slug:|cover:" _config.shokax.yml || true
 
       # 编译 ShokaX 主题
       - name: Build ShokaX theme
@@ -77,9 +77,9 @@ jobs:
       - name: Validate cateCards rendered
         run: |
           echo "== check zh-cn cards =="
-          rg -n "精选分类|<div class=\"cards\">" public/zh-cn/index.html
+          grep -nE "精选分类|<div class=\"cards\">" public/zh-cn/index.html
           echo "== check zh-tw cards =="
-          rg -n "精選分類|<div class=\"cards\">" public/zh-tw/index.html
+          grep -nE "精選分類|<div class=\"cards\">" public/zh-tw/index.html
 
       - name: Setup Python
         uses: actions/setup-python@v5
