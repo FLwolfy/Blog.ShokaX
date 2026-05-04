@@ -166,7 +166,13 @@ function normalizeVariantSeoTags(variantDirName, baseDir) {
   });
 }
 
+let hasCleanedBeforeGenerate = false;
+
 function runHexoGenerateWithConfig(extraConfigFilename) {
+  if (!hasCleanedBeforeGenerate) {
+    execSync('pnpm exec hexo clean', { stdio: 'inherit' });
+    hasCleanedBeforeGenerate = true;
+  }
   const draftFlag = process.env.HEXO_INCLUDE_DRAFTS === '1' ? ' --draft' : '';
   execSync(
     `pnpm exec hexo generate --config _config.yml,${path.basename(TAXONOMY_CONFIG_PATH)},${extraConfigFilename}${draftFlag}`,

@@ -13,4 +13,4 @@ node tools/generate-taxonomy-map.js --out "$TAXONOMY_TMP"
 
 hexo clean
 hexo g --config _config.yml,"$TAXONOMY_TMP" --draft
-hexo s --config _config.yml,"$TAXONOMY_TMP" --draft
+hexo s --config _config.yml,"$TAXONOMY_TMP"
