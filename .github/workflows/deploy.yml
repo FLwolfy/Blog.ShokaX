@@ -33,11 +33,6 @@ jobs:
         run: |
           pnpm install --prod=false
 
-      # 安装 ShokaX 子模块依赖（含 devDependencies）
-      - name: Install ShokaX dependencies
-        run: |
-          CI=true pnpm --dir themes/shokaX install --prod=false --no-frozen-lockfile --config.confirmModulesPurge=false
-
       # 编译 ShokaX 主题
       - name: Build ShokaX theme
         run: |
@@ -46,10 +41,6 @@ jobs:
           cd ../..
           pnpm config set ignore-workspace-root-check true
           node ./themes/shokaX/toolbox/hoistdep.mjs
-
-      # 清理 Hexo 旧文件
-      - name: Clean old files
-        run: pnpm dlx hexo clean
 
       # 生成双语静态文件
       - name: Build bilingual static files
