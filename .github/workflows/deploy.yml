@@ -45,6 +45,11 @@ jobs:
       - name: Build bilingual static files
         run: pnpm run build:bilingual
 
+      # DEBUG DEBUG 验证 cateCards 是否正确渲染（独立工具）DEBUG DEBUG
+      # ==================================
+      - name: Validate cateCards rendered
+        run: ./tools/validate-catecards.sh
+
       # 运行 Pagefind 初始化
       - name: Run Pagefind Initialization
         run: pnpm dlx pagefind --site public
@@ -56,9 +61,6 @@ jobs:
       # SEO 发布前校验（canonical / hreflang / sitemap / robots）
       - name: Verify SEO
         run: pnpm run verify:seo
-
-      - name: Validate cateCards rendered
-        run: ./tools/validate-catecards.sh
 
       - name: Setup Python
         uses: actions/setup-python@v5
