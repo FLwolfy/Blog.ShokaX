@@ -41,6 +41,19 @@ jobs:
           cd ../..
           node ./themes/shokaX/toolbox/hoistdep.mjs
 
+      # 验证 CI 环境中的 themes/shokaX 子模块版本是否与仓库记录一致
+      - name: Verify ShokaX submodule revision
+        run: |
+          set -euo pipefail
+          EXPECTED_SHA="$(git ls-tree HEAD themes/shokaX | awk '{print $3}')"
+          ACTUAL_SHA="$(git -C themes/shokaX rev-parse HEAD)"
+          echo "Expected themes/shokaX SHA: ${EXPECTED_SHA}"
+          echo "Actual themes/shokaX SHA:   ${ACTUAL_SHA}"
+          if [ "${EXPECTED_SHA}" != "${ACTUAL_SHA}" ]; then
+            echo "::error::themes/shokaX revision mismatch"
+            exit 1
+          fi
+
       # 对齐 local-deploy.sh：生成双语静态文件（不包含 draft）
       - name: Build bilingual static files
         run: pnpm run build:bilingual

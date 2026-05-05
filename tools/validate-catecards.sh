@@ -8,14 +8,12 @@ check_file() {
   local title2="$4"
 
   if [ ! -f "$file" ]; then
-    echo "::error::${lang} index file not found: $file"
+    echo "::error::not found"
     exit 1
   fi
 
   if ! grep -nE "${title1}|${title2}|<div class=\"cards\">" "$file"; then
-    echo "::error::${lang} cateCards not rendered"
-    echo "== ${lang} index first 220 lines =="
-    sed -n '1,220p' "$file" || true
+    echo "::error::not found"
     exit 1
   fi
 }
