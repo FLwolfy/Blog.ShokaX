@@ -2,14 +2,32 @@
 /* eslint-disable no-console */
 const fs = require('node:fs');
 const path = require('node:path');
+const yaml = require('js-yaml');
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const SOURCE_DIR = path.join(ROOT, 'source');
+const CONFIG_PATH = path.join(ROOT, '_config.yml');
 const API_ENDPOINT = 'https://api.indexnow.org/indexnow';
-const DEFAULT_HOST = 'blog.flwolfy.xyz';
-const DEFAULT_SITEMAPS = ['sitemap.xml', 'sitemap.zh-cn.xml', 'sitemap.zh-tw.xml'];
+const DEFAULT_SITEMAPS = ['sitemap.xml'];
 const MAX_URLS_PER_REQUEST = 10000;
+
+function readSiteUrlFromConfig() {
+  if (!fs.existsSync(CONFIG_PATH)) return '';
+  const raw = fs.readFileSync(CONFIG_PATH, 'utf8');
+  const config = yaml.load(raw) || {};
+  return String(config.url || '').trim();
+}
+
+function parseSiteUrl(rawUrl) {
+  const input = String(rawUrl || '').trim();
+  if (!input) return null;
+  const url = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
+  return {
+    host: url.host,
+    origin: url.origin
+  };
+}
 
 function readUrlsFromSitemap(xml) {
   const out = [];
@@ -86,9 +104,14 @@ async function main() {
     return;
   }
 
-  const host = (process.env.INDEXNOW_HOST || DEFAULT_HOST).trim();
+  const siteInfo = parseSiteUrl(process.env.INDEXNOW_SITE_URL || readSiteUrlFromConfig());
+  const host = (process.env.INDEXNOW_HOST || siteInfo?.host || '').trim();
+  if (!host) {
+    throw new Error('site host not found. Set url in _config.yml or INDEXNOW_HOST.');
+  }
+  const origin = siteInfo?.origin || `https://${host}`;
   const keyLocation = (
-    process.env.INDEXNOW_KEY_LOCATION || `https://${host}/${key}.txt`
+    process.env.INDEXNOW_KEY_LOCATION || `${origin}/${key}.txt`
   ).trim();
 
   const urls = collectUrls();

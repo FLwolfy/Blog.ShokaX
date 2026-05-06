@@ -4,13 +4,17 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-blog-pages
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout 博客源码
       - name: Checkout Blog source
         uses: actions/checkout@v4
         with:
@@ -18,22 +22,16 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10.33.2
 
-      # 配置 Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '25.9.0'
+          node-version: 'node'
           cache: pnpm
 
-      # 安装依赖
       - name: Install dependencies
-        run: |
-          pnpm install --frozen-lockfile --prod=false
+        run: pnpm install --frozen-lockfile --prod=false
 
-      # 对齐 local-build.sh：编译 ShokaX 主题
       - name: Build ShokaX theme
         run: |
           cd themes/shokaX
@@ -41,76 +39,29 @@ jobs:
           cd ../..
           node ./themes/shokaX/toolbox/hoistdep.mjs
 
-      # 验证 CI 环境中的 themes/shokaX 子模块版本是否与仓库记录一致
-      - name: Verify ShokaX submodule revision
+      - name: Generate taxonomy maps
+        run: node tools/generate-taxonomy-map.js
+
+      - name: Build Hexo site
         run: |
-          set -euo pipefail
-          EXPECTED_SHA="$(git ls-tree HEAD themes/shokaX | awk '{print $3}')"
-          ACTUAL_SHA="$(git -C themes/shokaX rev-parse HEAD)"
-          echo "Expected themes/shokaX SHA: ${EXPECTED_SHA}"
-          echo "Actual themes/shokaX SHA:   ${ACTUAL_SHA}"
-          if [ "${EXPECTED_SHA}" != "${ACTUAL_SHA}" ]; then
-            echo "::error::themes/shokaX revision mismatch"
-            exit 1
-          fi
+          hexo clean
+          hexo generate
 
-      # 对齐 local-deploy.sh：生成双语静态文件（不包含 draft）
-      - name: Build bilingual static files
-        run: pnpm run build:bilingual
-
-      # DEBUG DEBUG 验证 cateCards 是否正确渲染（独立工具）DEBUG DEBUG
-      # ==================================
-      - name: Validate cateCards rendered
-        run: ./tools/validate-catecards.sh
-
-      # 运行 Pagefind 初始化
-      - name: Run Pagefind Initialization
+      - name: Build Pagefind index
         run: pnpm dlx pagefind --site public
 
-      # 导出双语 sitemap（独立工具）
-      - name: Export bilingual sitemaps
-        run: pnpm run export-sitemaps
-
-      # SEO 发布前校验（canonical / hreflang / sitemap / robots）
-      - name: Verify SEO
-        run: pnpm run verify:seo
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      # 部署到 Blog Pages
+      - name: Deploy to Blog Pages
+        uses: peaceiris/actions-gh-pages@v3
         with:
-          python-version: '3.x'
+          personal_token: ${{ secrets.API_TOKEN_GITHUB }}
+          external_repository: FLwolfy/Blog-Pages
+          publish_dir: ./public
+          publish_branch: main
+          keep_files: false  # 旧文件会被清空
+          user_name: Hsuan-Kai Liao
+          user_email: hsuankailiao@gmail.com
+          commit_message: Deploy blog from ${{ github.sha }}
 
-      # Checkout Blog Pages 仓库
-      - name: Checkout Pages repository
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.API_TOKEN_GITHUB }}
-          repository: FLwolfy/Blog-Pages
-          path: pages  # 会把仓库 clone 到 pages/ 目录
-
-      # 保留 Pages 仓库中的 README/CNAME
-      - name: Preserve Pages metadata
-        run: |
-          if [ -f pages/README.md ]; then
-            cp pages/README.md public/README.md
-          fi
-          if [ -f pages/CNAME ]; then
-            cp pages/CNAME public/CNAME
-          fi
-
-      - name: Configure git identity
-        run: |
-          git -C pages config user.name "Hsuan-Kai Liao"
-          git -C pages config user.email "hsuankailiao@gmail.com"
-
-      # 用 Python 脚本执行部署
-      - name: Deploy with Python script
-        run: |
-          python3 tools/deploy_pages.py --source public --target pages --commit-message "Deploy blog from ${{ github.sha }}"
-
-      # 部署后自动通知 IndexNow（未配置密钥则跳过）
       - name: Submit IndexNow
-        env:
-          INDEXNOW_HOST: blog.flwolfy.xyz
         run: pnpm run indexnow:submit
-          

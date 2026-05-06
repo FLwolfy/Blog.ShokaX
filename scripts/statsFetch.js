@@ -1,13 +1,11 @@
 hexo.extend.filter.register('after_render:html', function (str, data) {
   if ((data.path || '') !== 'stats/index.html') return str;
 
-  const buildPath = (rawPath, mergeByRoot, root) => {
+  const buildPath = (rawPath, root) => {
     let raw = (rawPath || '').toString().replace(/index\.html$/i, '').trim();
     if (!raw.startsWith('/')) raw = '/' + raw;
     if (!raw.endsWith('/')) raw += '/';
     if (raw === '//') return '/';
-
-    if (mergeByRoot) return raw;
 
     const rootNoTrailing = ((root || '/').toString().startsWith('/') ? (root || '/').toString() : `/${root || '/'}`).replace(/\/+$/, '');
     if (!rootNoTrailing || rootNoTrailing === '/') return raw;
@@ -15,7 +13,6 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
     return `${rootNoTrailing}${raw}`;
   };
 
-  const mergeByRoot = hexo.theme.config.waline?.mergeByRoot !== false;
   const root = hexo.config.root || '/';
   const rawServerURL = hexo.theme.config.waline.serverURL || '';
   const normalizedServerURL = (() => {
@@ -27,12 +24,12 @@ hexo.extend.filter.register('after_render:html', function (str, data) {
 
   const posts = hexo.locals.get('posts').toArray();
   const pageviewSpans = posts.map(post => {
-    const postPath = buildPath(post.path || '', mergeByRoot, root);
+    const postPath = buildPath(post.path || '', root);
     const spanId = 'waline-pv-' + post.slug.replace(/[^\w-]/g, '-');
     return `  <span id="${spanId}" class="waline-pageview-count" data-path="${postPath}" data-title="${post.title || ''}"></span>\n`;
   }).join('');
   const commentSpans = posts.map(post => {
-    const postPath = buildPath(post.path || '', mergeByRoot, root);
+    const postPath = buildPath(post.path || '', root);
     const spanId = 'waline-cmt-' + post.slug.replace(/[^\w-]/g, '-');
     return `  <span id="${spanId}" class="waline-comment-count" data-path="${postPath}" data-title="${post.title || ''}"></span>\n`;
   }).join('');
