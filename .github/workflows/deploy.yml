@@ -46,8 +46,8 @@ jobs:
 
       - name: Build Hexo site
         run: |
-          hexo clean
-          hexo generate
+          pnpm dlx hexo clean
+          pnpm dlx hexo generate
 
       - name: Build Pagefind index
         run: pnpm dlx pagefind --site public
