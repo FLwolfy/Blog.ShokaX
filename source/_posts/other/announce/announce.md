@@ -24,9 +24,9 @@ sticky: true
 ## 最新资讯 | News
 
  - 已发布 | Published
-   [25-05-27]{.label .success} [**《圣地巡礼之〈命运石之门〉》**]({% post_path acg/pilgrimage/sg-visit %}) => 讲了站主去秋叶原玩打卡的经历，欢迎阅读～
-   [25-06-21]{.label .success} [**《路卡利欧全方位教程》**]({% post_path acg/guide/lucario-guide %}) => 如果你玩《任天堂明星大乱斗》，同时又对路卡利欧感兴趣想学习，这是一个不错的参考～
-   [25-11-01]{.label .success} [**《旮旯杂谈之〈魔法使之夜〉》**]({% post_path acg/review/wothn-review %}) => 简单回顾和分析了《魔法使之夜》的剧情、人物刻画，分享了自己的看法～
+   [25-05-27]{.label .success} [**《圣地巡礼之〈命运石之门〉》**](/acg/pilgrimage/sg-visit/) => 讲了站主去秋叶原玩打卡的经历，欢迎阅读～
+   [25-06-21]{.label .success} [**《路卡利欧全方位教程》**](/acg/guide/lucario-guide/) => 如果你玩《任天堂明星大乱斗》，同时又对路卡利欧感兴趣想学习，这是一个不错的参考～
+   [25-11-01]{.label .success} [**《旮旯杂谈之〈魔法使之夜〉》**](/acg/review/wothn-review/) => 简单回顾和分析了《魔法使之夜》的剧情、人物刻画，分享了自己的看法～
    &nbsp;
 
  - 更新中 | Updating
