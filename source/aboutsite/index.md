@@ -103,7 +103,7 @@ toc: false
 ## 特别鸣谢
 
 - [>网站搭建<]{.label .primary} 特别感谢 **流萤白沙** 的 ***ShokaX*** 博客搭建教学！本站很多建设和魔改部分均参考自 [Noctilumina](https://lyrashore.com/) 网站，希望大家也去支持一下这位博客作者，非常漂亮的博客界面和很不错的小说撰写。
-- [>网站搭建<]{.label .primary} 特别感谢 **ESING** 提供的 ***Waline*** 迁移 ***LeanCloud*** 数据库到 ***MongoDB Atlas*** 数据库的教学！希望大家也去支持一下[ESING的小站](https://lyrashore.com/)这个博客，非常多有用的干货。
+- [>网站搭建<]{.label .primary} 特别感谢 **ESING** 提供的 ***Waline*** 迁移 ***LeanCloud*** 数据库到 ***MongoDB Atlas*** 数据库的教学！希望大家也去支持一下[ESING的小站](https://blog.esing.dev/)这个博客，非常多有用的干货。
 - [>网站搭建<]{.label .primary} 感谢 **Shoka** 和 **ShokaX** 作者们提供的安装和配置文档，这对建站提供很多帮助。文档链接：[Shoka](https://shoka.lostyu.me/categories/computer-science/note/theme-shoka-doc/)；[ShokaX](https://docs.shokax.kaitaku.xyz)。
 - [>网站搭建<]{.label .primary} 感谢 **CloudFlare** 提供的免费CDN设置，方便架设网站图床。之后网站也许会用 [CloudFlare](https://www.cloudflare-cn.com/) 大家感兴趣也可以去了解并使用它。
 
