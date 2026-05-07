@@ -131,9 +131,8 @@ script.
       // --------------------------
       const osuContainer = document.getElementById('osuContainer');
       const isPortrait = () => window.matchMedia('(orientation: portrait)').matches;
-      const getShowTransform = () => (isPortrait() ? 'translate(-50%, -55%)' : 'translate(-50%, -55%)');
-      const getHideTransform = () => (isPortrait() ? 'translate(-50%, -80%)' : 'translate(-50%, -80%)');
-      const getContainerTop = () => (isPortrait() ? '50%' : '50%');
+      const getShowTop = () => (isPortrait() ? '7.1%' : '11.5%');
+      const getHideTop = () => (isPortrait() ? '-12.4%' : '-6%');
       let osuReady = false;
 
       function ensureOsuReady() {
@@ -149,7 +148,7 @@ script.
         if (osuContainer.style.display === 'block') {
           hideOsuContainer();
         } else {
-          osuContainer.style.top = getContainerTop();
+          osuContainer.style.top = getHideTop();
           // 首次显示前先完成布局初始化，避免首开抽搐
           if (!osuReady) {
             osuContainer.style.visibility = 'hidden';
@@ -160,7 +159,7 @@ script.
                 osuContainer.style.visibility = '';
                 void osuContainer.offsetWidth;
                 osuContainer.style.opacity = '1';
-                osuContainer.style.transform = getShowTransform();
+                osuContainer.style.top = getShowTop();
                 requestAnimationFrame(() => window.forceOsuTitleTruncation?.());
               });
             });
@@ -169,16 +168,15 @@ script.
           osuContainer.style.display = 'block';
           void osuContainer.offsetWidth;
           osuContainer.style.opacity = '1';
-          osuContainer.style.transform = getShowTransform();
+          osuContainer.style.top = getShowTop();
           requestAnimationFrame(() => window.forceOsuTitleTruncation?.());
         }
       }
 
       function hideOsuContainer() {
         if (!osuContainer) return;
-        osuContainer.style.top = getContainerTop();
         osuContainer.style.opacity = '0';
-        osuContainer.style.transform = getHideTransform();
+        osuContainer.style.top = getHideTop();
         osuContainer.addEventListener('transitionend', () => {
           osuContainer.style.display = 'none';
         }, { once: true });
