@@ -80,7 +80,7 @@ toc: false
 - site: FLwolfy's Blog (旧址仓库)
   url: https://github.com/FLwolfy/Blog
   desc: 博客旧址
-  image: https://blog.flwolfy.xyz/assets/core/avatar.jpg
+  image: https://blog.wolfiora.site/assets/core/avatar.jpg
   color: var(--color-pink)
 
 - site: NexT

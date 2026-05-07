@@ -8,7 +8,7 @@ js: "js"
 open_graph:
   type: website
   title: FLwolfy's Blog
-  image: https://blog.flwolfy.xyz/assets/core/avatar.jpg
+  image: https://blog.wolfiora.site/assets/core/avatar.jpg
   site_name: FLwolfy's Blog
   description: FLwolfy的博客～不定时分享编程、游戏、动漫的小干货、技巧、观后感等，期待你的拜访～
 #twitter_id:
@@ -198,7 +198,7 @@ twikoo:
 # https://waline.js.org/
 waline:
   enable: true
-  serverURL: "comment.flwolfy.xyz"
+  serverURL: "comment.wolfiora.site"
   lang: "zh-CN"
   countLocalhost: false # 本地 localhost/127.0.0.1 访问是否计入 Waline 阅读量
   locale: {} # 本地化替换，详见 waline 文档 https://waline.js.org/guide/features/i18n.html#%E8%87%AA%E5%AE%9A%E4%B9%89%E8%AF%AD%E8%A8%80
