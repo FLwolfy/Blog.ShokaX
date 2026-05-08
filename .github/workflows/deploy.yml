@@ -32,7 +32,7 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --prod=false
+        run: pnpm install --frozen-lockfile --prod=false --config.strict-dep-builds=false
 
       - name: Build ShokaX theme
         run: |
@@ -46,8 +46,8 @@ jobs:
 
       - name: Build Hexo site
         run: |
-          pnpm exec hexo clean
-          pnpm exec hexo generate
+          pnpm exec hexo clean --config.strict-dep-builds=false
+          pnpm exec hexo generate --config.strict-dep-builds=false
 
       - name: Build Pagefind index
         run: pnpm dlx pagefind --site public
