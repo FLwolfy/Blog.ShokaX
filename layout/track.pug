@@ -131,8 +131,7 @@ script.
       // --------------------------
       const osuContainer = document.getElementById('osuContainer');
       const isPortrait = () => window.matchMedia('(orientation: portrait)').matches;
-      const getShowTop = () => (isPortrait() ? '7.1%' : '11.5%');
-      const getHideTop = () => (isPortrait() ? '-12.4%' : '-6%');
+      const getHideTranslate = () => (isPortrait() ? 'translate3d(0, -19.5%, 0)' : 'translate3d(0, -17.5%, 0)');
       let osuReady = false;
 
       function ensureOsuReady() {
@@ -148,7 +147,8 @@ script.
         if (osuContainer.style.display === 'block') {
           hideOsuContainer();
         } else {
-          osuContainer.style.top = getHideTop();
+          osuContainer.classList.add('is-toggling');
+          osuContainer.style.transform = getHideTranslate();
           // 首次显示前先完成布局初始化，避免首开抽搐
           if (!osuReady) {
             osuContainer.style.visibility = 'hidden';
@@ -159,7 +159,10 @@ script.
                 osuContainer.style.visibility = '';
                 void osuContainer.offsetWidth;
                 osuContainer.style.opacity = '1';
-                osuContainer.style.top = getShowTop();
+                osuContainer.style.transform = 'translate3d(0, 0, 0)';
+                osuContainer.addEventListener('transitionend', () => {
+                  osuContainer.classList.remove('is-toggling');
+                }, { once: true });
                 requestAnimationFrame(() => window.forceOsuTitleTruncation?.());
               });
             });
@@ -168,17 +171,22 @@ script.
           osuContainer.style.display = 'block';
           void osuContainer.offsetWidth;
           osuContainer.style.opacity = '1';
-          osuContainer.style.top = getShowTop();
+          osuContainer.style.transform = 'translate3d(0, 0, 0)';
+          osuContainer.addEventListener('transitionend', () => {
+            osuContainer.classList.remove('is-toggling');
+          }, { once: true });
           requestAnimationFrame(() => window.forceOsuTitleTruncation?.());
         }
       }
 
       function hideOsuContainer() {
         if (!osuContainer) return;
+        osuContainer.classList.add('is-toggling');
         osuContainer.style.opacity = '0';
-        osuContainer.style.top = getHideTop();
+        osuContainer.style.transform = getHideTranslate();
         osuContainer.addEventListener('transitionend', () => {
           osuContainer.style.display = 'none';
+          osuContainer.classList.remove('is-toggling');
         }, { once: true });
       }
 
