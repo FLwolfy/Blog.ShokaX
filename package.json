@@ -12,15 +12,6 @@
   "hexo": {
     "version": "7.3.0"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "ejs",
-      "esbuild",
-      "fsevents",
-      "hexo-util",
-      "highlight.js"
-    ]
-  },
   "devDependencies": {
     "glob": "^11.0.3"
   },
