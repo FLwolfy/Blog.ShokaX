@@ -4,6 +4,7 @@
 //- CSS / JS
 //- ==========================
 link(rel="stylesheet", href=url_for('/css/track.css'))
+link(rel="stylesheet", href=url_for('/css/post.css'))
 script(src=url_for('/js/track.js'))
 
 //- ==========================
@@ -44,19 +45,27 @@ mixin postTrack(post)
   - var title = post.title || __('post.untitled')
   - var linkPath = post.link || post.path
   - var postText = post.title || post.link || __('post.untitled')
+  - var previewHtml = (function() {
+  -   var html = String(post.content || '');
+  -   if (!html) return '';
+  -   var blockRegex = /<(p|h[1-6]|ul|ol|blockquote|pre|table|figure)[^>]*>[\s\S]*?<\/\1>/gi;
+  -   var stripTags = function(s) { return s.replace(/<[^>]*>/g, ''); };
+  -   var blocks = [];
+  -   var m = null;
+  -   while ((m = blockRegex.exec(html)) !== null) {
+  -     var block = m[0];
+  -     var textLen = stripTags(block).trim().length;
+  -     if (textLen === 0) continue;
+  -     blocks.push(block);
+  -   }
+  -   if (blocks.length) return blocks.join('');
+  -   var fallbackText = _truncate(escape_html(_striptags(html)), 600);
+  -   return fallbackText ? ('<p>' + fallbackText + '</p>') : '';
+  - })()
   .track(
     data-created=post.date.toISOString()
     data-title=title
-    data-description= _truncate(
-      (() => {
-        let result = [], m;
-        const regex = /<p[^>]*>([\s\S]*?)<\/p>/gi;
-        while ((m = regex.exec(post.content)) !== null) {
-          result.push('<p>' + m[1].replace(/<(?!br\s*\/?)[^>]+>/gi,'').trim() + '</p>');
-        }
-        return result.join('<br>');
-      })(),
-    1000) + ' ...'
+    data-description=previewHtml
     data-cover=url_for(cover)
     data-link=url_for(linkPath)
   )
@@ -88,7 +97,8 @@ mixin postInfo()
     h3.track-info-title=__('post.untitled')
   .track-card
     .track-info-meta
-    p.track-info-description='123'
+    .track-post-proxy.post.block
+      .track-info-description.track-md.md='123'
     a.track-info-readmore(href='#') more...
 
 
@@ -105,6 +115,8 @@ div(class="osu-container" id="osuContainer" style="display:none;opacity:0;")
     span(class="label right") L
   .track-detail
     +postInfo()
+  //- 提供给主题 post 脚本的安全锚点（隐藏，不参与 layout）
+  .post.block#track-post-sentinel(style="display:none;" aria-hidden="true")
   i(class="i-ri-close-line absolute top-4 right-4 cursor-pointer text-8" id="osu-close")
 
 script.
