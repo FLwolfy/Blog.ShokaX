@@ -32,9 +32,8 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        run: | 
-          pnpm install --frozen-lockfile --prod=false
-          pnpm approve-builds --all
+        run: pnpm install --frozen-lockfile --prod=false --config.strict-dep-builds=false
+
 
       - name: Build ShokaX theme
         run: |
