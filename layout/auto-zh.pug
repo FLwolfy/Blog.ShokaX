@@ -1,1 +1,25 @@
-script(src=url_for('/js/auto-zh.js') defer)
+style.
+  html.zh-auto-pending {
+    overflow: hidden;
+  }
+  html.zh-auto-pending #container,
+  html.zh-auto-pending #pagefind_mount {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  html.zh-auto-pending #loading {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+script.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('zh-auto-pending');
+    // 防止极端网络下长期白屏；正常情况会被 auto-zh.js 中 reveal() 提前清掉
+    window.__zhAutoRevealTimer = window.setTimeout(function () {
+      root.classList.remove('zh-auto-pending');
+      window.__zhAutoRevealTimer = null;
+    }, 3200);
+  })();
+script(src=url_for('/js/auto-zh.js'))
