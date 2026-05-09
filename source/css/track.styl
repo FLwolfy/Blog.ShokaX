@@ -885,6 +885,11 @@ mobile() {
       margin-bottom: .2rem;
     }
 
+    @media (orientation: portrait) {
+      font-size: 0.52rem;
+      line-height: 0.64rem;
+      padding-bottom: 1.8rem;
+    }
   }
 }
 
@@ -938,6 +943,100 @@ mobile() {
 
   h1 .anchor::before {
     content: "" !important;
+  }
+
+  /* 水平状态：紧凑（但不激进） */
+  font-size: 0.9em;
+  line-height: 1.24;
+
+  p, li, blockquote, td, th {
+    font-size: 0.94em;
+    line-height: 1.24;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-size: 0.92em;
+    line-height: 1.16;
+    margin-top: .34rem;
+    margin-bottom: .18rem;
+  }
+
+  .note {
+    font-size: 0.9em;
+    line-height: 1.16;
+    padding: .72rem .76rem .72rem 2rem;
+  }
+
+  .note::before {
+    top: 50%;
+    left: .42rem;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  +mobile() {
+    @media (orientation: portrait) {
+      font-size: 0.74em;
+      line-height: 1.12;
+
+      /* 正文整体再缩小一档 */
+      p, li, blockquote, td, th {
+        font-size: 0.84em;
+        line-height: 1.16;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        font-size: 0.82em;
+        line-height: 1.08;
+        margin-top: .22rem;
+        margin-bottom: .1rem;
+      }
+
+      /* 标题装饰伪元素：直接调尺寸，避免 transform 造成左右错位 */
+      h1::before,
+      h1::after {
+        height: .56rem;
+      }
+      h1::before { margin-right: .58rem; }
+      h1::after  { margin-left:  .58rem; }
+
+      h2::before,
+      h2::after {
+        border-top-width: .09rem;
+      }
+      h2::before { margin-right: .52rem; }
+      h2::after  { margin-left:  .52rem; }
+
+      h3::before,
+      h3::after {
+        font-size: .82em;
+      }
+      h3::before { margin-right: .32rem; }
+      h3::after  { margin-left:  .32rem; }
+
+      .anchor::before,
+      .anchor::after {
+        font-size: .72em;
+        line-height: 1;
+      }
+
+      /* note 区块整体缩小 */
+      .note {
+        font-size: 0.8em;
+        line-height: 1.08;
+        padding: .54rem .6rem .54rem 1.68rem;
+      }
+
+      /* 稳定居中修复：不再用固定 top 偏移 */
+      .note::before {
+        top: 50%;
+        left: .34rem;
+        transform: translateY(-50%);
+        font-size: .92rem;
+        line-height: 1;
+      }
+    }
   }
 }
 
