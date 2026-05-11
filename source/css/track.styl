@@ -648,6 +648,8 @@ mobile() {
    track-detail：右侧详情区域
    ============================== */
 .track-detail {
+  --track-detail-border-width: .5rem;
+  --track-detail-content-padding: var(--track-detail-border-width);
   --track-detail-fade-ms: 180ms;
   --track-detail-fade-ease: cubic-bezier(.22, .61, .36, 1);
   --track-detail-shift-x: 36px;
@@ -659,10 +661,10 @@ mobile() {
   height: 100%; /* 整体撑满容器 */
   overflow: visible;
   display: block;
-  border: 0.5rem solid var(--grey-6-a2);
+  border: var(--track-detail-border-width) solid var(--grey-6-a2);
   border-radius: 1rem;
   gap: 0;
-  z-index: 1;
+  z-index: 80;
 
   /* 动画效果 */
   opacity: 1;
@@ -813,7 +815,7 @@ mobile() {
   left: 0;
   width: 100%;
   height: 70%;
-  padding: 0.6rem 1rem 0.6rem 1rem;
+  padding: var(--track-detail-content-padding);
   box-sizing: border-box;
 
   display: flex;
@@ -821,7 +823,7 @@ mobile() {
   min-height: 0;
 
   +mobile() {
-    padding: 0.1rem 0.25rem 0.3rem 0.25rem;
+    padding: var(--track-detail-content-padding);
   }
 }
 
@@ -942,7 +944,7 @@ mobile() {
 
 /* track-md 容器 */
 .track-detail .track-info-description.track-md {
-  --track-md-inline: .76rem;   /* 正文 / note / 标题装饰 的统一左右基准 */
+  --track-md-inline: var(--track-detail-content-padding);   /* 正文 / note / 标题装饰 的统一左右基准 */
   --track-md-gap: .58rem;      /* 标题文字与装饰伪元素间距 */
 
   display: block;
@@ -952,8 +954,8 @@ mobile() {
   word-break: break-word;
   max-width: 100%;
   overflow-wrap: anywhere;
-  padding-left: var(--track-md-inline);
-  padding-right: var(--track-md-inline);
+  padding-left: 0;
+  padding-right: 0;
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
@@ -1063,7 +1065,7 @@ mobile() {
 
   +mobile() {
     @media (orientation: portrait) {
-      --track-md-inline: .6rem;
+      --track-md-inline: var(--track-detail-content-padding);
       --track-md-gap: .46rem;
 
       font-size: 0.74em;
