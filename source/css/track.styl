@@ -150,6 +150,7 @@ mobile() {
   width: 70%;
   height: 100%;
   overflow: hidden;
+  z-index: 90;
 
   +mobile() {
     bottom: 0%;
@@ -394,7 +395,7 @@ mobile() {
 .track {
   position: absolute;
   transform-origin: left center; /* 左边缘中间 */
-  transition: transform 0.2s;
+  transition: none;
   width: 90%;
   height: 9rem;
   display: flex;
@@ -406,6 +407,8 @@ mobile() {
   backdrop-filter: blur(0.375rem)
   -webkit-backdrop-filter: blur(0.375rem)
   border-radius: 0 0.375rem 0.375rem 0
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0);
+  transition: box-shadow var(--track-detail-fade-ms, 180ms) var(--track-detail-fade-ease, cubic-bezier(.22, .61, .36, 1));
 
   will-change: transform;
   backface-visibility: hidden;
@@ -429,7 +432,7 @@ mobile() {
 
   /* active 状态 */
   &.active {
-    box-shadow: 
+    box-shadow:
       0 0.5rem 1rem rgba(0,0,0,0.12),
       0 0 1.25rem 0.5rem var(--color-pink-a3);
 
@@ -442,6 +445,18 @@ mobile() {
   +mobile() {
     width: 95%;
     height: 5.5rem;
+  }
+}
+
+.osu-container.is-wheel-moving .track {
+  transition: none !important;
+
+  &::after {
+    transition: none !important;
+  }
+
+  &.active {
+    box-shadow: 0 0.35rem .8rem rgba(0,0,0,0.12);
   }
 }
 
@@ -667,37 +682,19 @@ mobile() {
   z-index: 80;
 
   /* 动画效果 */
-  opacity: 1;
-  transform: translateX(0);
+  opacity: 0;
+  transform: translateX(var(--track-detail-shift-x));
   transition-property: opacity, transform;
   transition-duration: var(--track-detail-fade-ms), var(--track-detail-fade-ms);
   transition-timing-function: var(--track-detail-fade-ease), var(--track-detail-fade-ease);
   transition-delay: 0ms, 0ms;
 
-  /* ==============================
-     fade-out / fade-in 动画类
-     ============================== */
-  &.fade-out {
-    opacity: 0;
-    transform: translateX(var(--track-detail-shift-x)); /* 向右淡出 */
-
-    +mobile() {
-      @media (orientation: portrait) {
-        transform: translateX(0);
-      }
-    }
-  }
-
-  &.fade-in {
+  &.is-visible {
     opacity: 1;
-    transform: translateX(0); /* 从右淡入 */
+    transform: translateX(0);
   }
 
-  /* 进入前锁：任何中途切换都先锁在隐藏态，避免闪现 */
-  &.pending-lock {
-    opacity: 0;
-    transform: translateX(var(--track-detail-shift-x));
-
+  &:not(.is-visible) {
     +mobile() {
       @media (orientation: portrait) {
         transform: translateX(0);
@@ -792,7 +789,6 @@ mobile() {
   text-overflow: ellipsis;         /* 省略号 */
   word-break: break-word;          /* 避免长单词撑开 */
   opacity: 1;
-  transition: opacity .22s ease;
 
   +mobile() {
     top: 25%;
@@ -888,7 +884,6 @@ mobile() {
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   opacity: 1;
-  transition: opacity .22s ease;
 
   p {
     margin: 0 0 .35rem 0;
@@ -920,17 +915,6 @@ mobile() {
   opacity: 0;
 }
 
-.track-info-description .track-detail-chunk-reveal {
-  opacity: 0;
-  transform: translateY(.22rem);
-  transition: opacity .2s ease, transform .2s ease;
-}
-
-.track-info-description .track-detail-chunk-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* 仅供主题脚本探测使用，不参与 track 布局 */
 #track-post-sentinel.post.block {
   display: none !important;
@@ -943,11 +927,14 @@ mobile() {
 
 /* track 内的 post 包裹容器：保留语义但不干扰布局 */
 .track-detail .track-post-proxy.post.block {
+  display: flex;
+  flex-direction: column;
   padding: 0 !important;
   margin: 0 !important;
   width: 100%;
   flex: 1 1 auto;
   min-height: 0;
+  height: 100%;
   max-height: 100%;
   overflow: hidden;
   box-sizing: border-box;
@@ -959,6 +946,9 @@ mobile() {
   --track-md-gap: .58rem;      /* 标题文字与装饰伪元素间距 */
 
   display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
   white-space: normal;
   font-size: inherit;
   line-height: inherit;
