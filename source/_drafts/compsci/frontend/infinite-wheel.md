@@ -73,55 +73,71 @@ function renderWheel(offset) {
 }
 ```
 
+---
+
 ### 异步回填 | Async Refill
 
-节点复用解决了“壳子”的问题，但内容还是要换。  
-如果每次一换位就立刻 `innerHTML = html`，高速滚动时还是会掉帧。
+在通过**节点复用**解决了轮盘无限增长的问题之后，我们又遇到了一个会严重影响卡顿的问题，具体就是在高速滚动的状态下，会有频繁的内容进行更新和渲染，在极端状况下，某些轮转的卡片可能来不及在一次轮转中渲染出它所需的东西，这就会占据主线程导致大量卡顿，这不是我们想要的。一个粗暴的解决办法是通过限制转轮的最高转速来解决，但是这治标不治本，特别是在文章达到几十上百篇的时候，限制转轮速度会带来很不适的体验（具体来说就是需要转很久）。这个问题其实是由于我们解决第一个问题所带来的，**节点复用**解决了“壳子”的无限增长问题，但带来了频繁的内容切换：如果每次一换位就立刻更新卡片的 DOM，高速滚动时会严重掉帧。
 
-所以我这边做成两阶段：
+![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/WheelLag.webp)
+{ .medium-imgs }
 
-1. 先给槽位放一个空卡占位（保留 height / dataset）。  
-2. 真内容进入待回填队列，晚一点再填。
+对于上面的问题，我参考了图片异步加载的方法，想到了一个解决办法。在我们浏览图集的时候，会发现快速的滚动并不会卡顿，这是因为图片的加载是**异步**的，它不是等到图片完全加载出现了才释放交互锁，这就带来了无比丝滑的浏览体验，只不过图片的显示会有滞后效果。不过这个滞后效果正是我们需要的，因为对于正在高速转转轮的用户来说，他们并不需要完整地看完路上每一个文章的内容信息，一般高速滚动只会发生在他们知道文章大概位置从而快速切换过去的时刻。这个情况下，中间快速略过的卡片不需要完整展示内容信息，甚至可以优化掉内容渲染。
 
-这个思路对应到你现在的函数就是：
-- `applyEmptyCardToSlot()`
-- `slotPendingSourceIndex`
-- `processOneSlotRender()`
+基于上面的思路，我设计了一个主要的实现方法：在轮盘高速滚动的时候，卡片转圈的时候收到「需要更新」的指令后，不会立刻更新卡片上的内容，而是会做上一个标记，表示「这个卡片是脏的」，同时完全不显示上面的内容（这一块只是视觉上，不需要做到清空真实 DOM 内容从而不会造成卡顿）。之后按照
+一个固定的时间间隔 `asyncRenderInterval`（越短越丝滑，但卡顿也越高）进行异步渲染。
 
-简化版代码：
+![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/AsyncRefill.webp)
+{ .medium-imgs }
+
+简而言之就是，不论用户如何滚动，卡片之间总是按照「渲染 A 卡片 -> 间隔 -> 渲染 B 卡片 -> 间隔 -> ...」的固定顺序。这样即便滚动很快，也只是卡片上内容展示没显示而已，稍微等待一会就会逐步显示，类似图片的那种异步出现效果。简化版伪代码如下：
 
 ```js
-function bindSlotSourceAsync(slotIndex, sourceIndex) {
-  const slot = trackPool[slotIndex];
-  poolAssignments[slotIndex] = sourceIndex;
-  slotPendingSourceIndex[slotIndex] = sourceIndex;
+const asyncRenderInterval = 30;
+let nextRenderTime = 0;
+let renderCursor = 0;
 
-  if (sourceIndex >= 0 && sourceIndex < sourceTracks.length) {
-    applyEmptyCardToSlot(slot, sourceTracks[sourceIndex], sourceIndex);
-  } else {
-    applyEmptySlot(slot);
-  }
+function markSlotDirty(slotIndex, sourceIndex) {
+  const slot = trackPool[slotIndex];
+
+  poolAssignments[slotIndex] = sourceIndex;
+  pendingSourceIndex[slotIndex] = sourceIndex;
+
+  // Hide content visually first, but do not rebuild the DOM immediately.
+  slot.classList.add('is-content-hidden');
 }
 
-function processOneSlotRender(slotIndex, now) {
-  const sourceIndex = slotPendingSourceIndex[slotIndex];
-  const slot = trackPool[slotIndex];
-  const expectedIndex = poolAssignments[slotIndex];
+function renderOneDirtySlot(now) {
+  if (now < nextRenderTime) return;
 
-  // Drop stale tasks when the slot has already moved to another source.
-  if (sourceIndex !== expectedIndex) {
-    slotPendingSourceIndex[slotIndex] = null;
-    return;
+  for (let i = 0; i < trackPool.length; i++) {
+    const slotIndex = (renderCursor + i) % trackPool.length;
+    const sourceIndex = pendingSourceIndex[slotIndex];
+
+    if (sourceIndex == null) continue;
+
+    // Only apply the latest async render task for this slot.
+    // Drop stale work if this slot has already moved to another post.
+    if (sourceIndex !== poolAssignments[slotIndex]) {
+      pendingSourceIndex[slotIndex] = null;
+      continue;
+    }
+
+    updateCardContent(trackPool[slotIndex], posts[sourceIndex]);
+    trackPool[slotIndex].classList.remove('is-content-hidden');
+
+    pendingSourceIndex[slotIndex] = null;
+    renderCursor = slotIndex + 1;
+    nextRenderTime = now + asyncRenderInterval;
+    break;
   }
-
-  applyTrackDataToSlot(slot, sourceTracks[sourceIndex], sourceIndex);
-  slotContentReadyAt[slotIndex] = now; // Used for fade-in.
-  slotPendingSourceIndex[slotIndex] = null;
 }
 ```
 
-这块是防“串位”的关键。  
-因为你高速滚动时，旧任务真的很容易晚到，如果不做过期判定，会出现 A 卡位突然显示 B 的内容，画面会很怪。
+有个需要注意的事项，每次回填前都必须确认当前槽位仍然对应同一篇文章，必须得要保证每个槽位只接收最新的异步渲染任务。
+这块是防“串位”的关键。因为你高速滚动时，旧任务很容易晚到，所以每次回填前都必须确认当前槽位仍然对应同一篇文章。这样可以保证每个槽位只接收最新的异步渲染任务；如果不做这个过期判定，就可能出现 A 卡位突然显示 B 内容的情况。
+
+---
 
 ### 轻量化修改：每帧只动样式，不动结构
 
