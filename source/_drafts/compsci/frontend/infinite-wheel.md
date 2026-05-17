@@ -29,63 +29,51 @@ date: 2026-05-03
 
 ## 实战方案拆解 | Workflow
 
-由于上面提到的掉帧等问题，我不得不考虑在实际渲染中，添加一些优化模块，这些优化模块虽说可能不能解决真正的**无限**滚轮（由于 *hexo* 是静态页面，文章数量不可能无限制的网上张，本质内存也会受不住），但至少能保证在有限的界面中渲染可以保证高效且不失美观的显示效果。即便我敢保证我的方法一定不是最优甚至可能有很多欠妥当的地方，但我仍然认为我应该把这里的方法给大家分享一下，至少也能当作一个技能记录，给可能会需要类似功能的人提供一个参考想法。
+由于上面提到的掉帧等问题，我不得不考虑在实际渲染中，添加一些优化模块，这些优化模块虽说可能不能解决真正的**无限**滚轮（由于 *hexo* 是静态页面，文章数量不可能无限制的网上张，本质内存也会受不住），但至少能保证在有限的界面中渲染可以保证高效且不失美观的显示效果。即便我自己知道我的方法一定不是最优甚至可能有很多欠妥当的地方，但我仍然认为我应该把这里的方法给大家分享一下，至少也能当作一个技能记录，给可能会需要类似功能的人提供一个参考想法。
 
 概括的来讲，我的优化其实就只有三件事：**节点复用**、**异步回填**、**轻量化修改**。  
 
-### 节点复用：把“重建”改成“搬运”
+### 节点复用 | Reusable Nodes
 
-我一开始最卡的点就是：滚一次就改一批节点内容，滚快一点就开始抖。  
-后来改成“固定槽位池”之后，体感立刻不一样。
+我最开始注意到其中一个卡顿原因，就是最开始给每一篇文章都分配一个自己的** track 卡片**，这导致但文章的数量上涨的时候，每一帧所需更新的 DOM 数量也会随之增长。经过测试，在文章数量在 100 篇以上之后，滚动就会有明显卡顿和滞后，更不要说再加上 css 实现美化的效果了。
 
-我的做法是：
-- 先创建固定数量的 `.track` 槽位（不是文章数量，而是可见数量的两倍左右）。
-- 每次滚动不新增/删除节点，而是把离场节点搬到另一端继续用。
-- 具体就是 `shift/push` 和 `pop/unshift` 这种循环复用。
+于是我立刻就想到我们可以固定实际渲染的卡片数量，让他们以轮盘的方式轮转，然后只需要在这些卡片不显示的时候替换掉内部的实际内容为所需文章的内容就可以了，这样既能解决同一帧中大量 DOM 更新的问题，也能解决大量卡片带来的内存存储问题。
 
-代码骨架大概就是这样（和你当前实现一致）：
+![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/ReusableNodes.webp)
+{ .medium-imgs }
+
+这一步的主要收益是能保证 DOM 数量恒定，浏览器不用频繁创建/销毁，布局树稳定很多。唯一的难点就在于如何保证正在显示的卡片与所有文章的索引 **index** 之间的同步。给大家提供一个伪代码在下方（实际上因为可能大家的主题之类的不一样，实际代码会有变动，这边只提供伪代码表达逻辑即可）
 
 ```js
-function initTracks() {
-  const poolSize = getPoolSize(); // visibleCount * 2
-  trackPool = [];
-  poolAssignments = new Array(poolSize).fill(-1);
+const visibleCount = 11;
+const trackPool = createTrackCards(visibleCount); // Create a fixed-size DOM pool.
 
-  osuWheel.innerHTML = '';
-  for (let i = 0; i < poolSize; i++) {
-    const slot = document.createElement('div');
-    slot.className = 'track';
-    slot.style.position = 'absolute';
-    slot.style.willChange = 'transform, opacity';
-    trackPool.push(slot);
-    osuWheel.appendChild(slot);
-  }
-}
+function renderWheel(offset) {
+  const headIndex = Math.floor(offset) - Math.floor(visibleCount / 2);
 
-function syncPoolAssignments() {
-  const desiredHead = Math.floor(offset) - getLeadSlotCount();
+  trackPool.forEach((card, slotIndex) => {
+    const sourceIndex = headIndex + slotIndex;
+    const post = posts[sourceIndex];
 
-  while (currentPoolHeadSource < desiredHead) {
-    const firstTrack = trackPool.shift();
-    trackPool.push(firstTrack);
-    currentPoolHeadSource += 1;
-    bindSlotSourceAsync(trackPool.length - 1, currentPoolHeadSource + trackPool.length - 1);
-  }
+    if (!post) {
+      card.hidden = true;
+      return;
+    }
 
-  while (currentPoolHeadSource > desiredHead) {
-    const lastTrack = trackPool.pop();
-    trackPool.unshift(lastTrack);
-    currentPoolHeadSource -= 1;
-    bindSlotSourceAsync(0, currentPoolHeadSource);
-  }
+    card.hidden = false;
+
+    // Only update content when this slot points to a new post.
+    if (card.dataset.sourceIndex !== String(sourceIndex)) {
+      card.dataset.sourceIndex = String(sourceIndex);
+      updateCardContent(card, post);
+    }
+
+    updateCardPosition(card, slotIndex, offset);
+  });
 }
 ```
 
-这一步的收益是：  
-DOM 数量恒定，浏览器不用频繁创建/销毁，布局树稳定很多。  
-你会发现“滚很快的时候画面还是稳的”，这个就是基础盘。
-
-### 异步回填：先占位，再补真内容
+### 异步回填 | Async Refill
 
 节点复用解决了“壳子”的问题，但内容还是要换。  
 如果每次一换位就立刻 `innerHTML = html`，高速滚动时还是会掉帧。
@@ -120,14 +108,14 @@ function processOneSlotRender(slotIndex, now) {
   const slot = trackPool[slotIndex];
   const expectedIndex = poolAssignments[slotIndex];
 
-  // 如果任务过期（槽位已经分配给别的 source），直接丢掉
+  // Drop stale tasks when the slot has already moved to another source.
   if (sourceIndex !== expectedIndex) {
     slotPendingSourceIndex[slotIndex] = null;
     return;
   }
 
   applyTrackDataToSlot(slot, sourceTracks[sourceIndex], sourceIndex);
-  slotContentReadyAt[slotIndex] = now; // 用于淡入
+  slotContentReadyAt[slotIndex] = now; // Used for fade-in.
   slotPendingSourceIndex[slotIndex] = null;
 }
 ```
