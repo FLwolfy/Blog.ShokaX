@@ -79,16 +79,14 @@ function renderWheel(offset) {
 
 在通过**节点复用**解决了轮盘无限增长的问题之后，我们又遇到了一个会严重影响卡顿的问题，具体就是在高速滚动的状态下，会有频繁的内容进行更新和渲染，在极端状况下，某些轮转的卡片可能来不及在一次轮转中渲染出它所需的东西，这就会占据主线程导致大量卡顿，这不是我们想要的。一个粗暴的解决办法是通过限制转轮的最高转速来解决，但是这治标不治本，特别是在文章达到几十上百篇的时候，限制转轮速度会带来很不适的体验（具体来说就是需要转很久）。这个问题其实是由于我们解决第一个问题所带来的，**节点复用**解决了“壳子”的无限增长问题，但带来了频繁的内容切换：如果每次一换位就立刻更新卡片的 DOM，高速滚动时会严重掉帧。
 
-![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/WheelLag.webp)
-{ .medium-imgs }
+| ![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/WheelLag.webp) | ![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/AsyncRefill.webp) |
+|---|---|
+{: .medium-imgs .no-borders}
 
 对于上面的问题，我参考了图片异步加载的方法，想到了一个解决办法。在我们浏览图集的时候，会发现快速的滚动并不会卡顿，这是因为图片的加载是**异步**的，它不是等到图片完全加载出现了才释放交互锁，这就带来了无比丝滑的浏览体验，只不过图片的显示会有滞后效果。不过这个滞后效果正是我们需要的，因为对于正在高速转转轮的用户来说，他们并不需要完整地看完路上每一个文章的内容信息，一般高速滚动只会发生在他们知道文章大概位置从而快速切换过去的时刻。这个情况下，中间快速略过的卡片不需要完整展示内容信息，甚至可以优化掉内容渲染。
 
 基于上面的思路，我设计了一个主要的实现方法：在轮盘高速滚动的时候，卡片转圈的时候收到「需要更新」的指令后，不会立刻更新卡片上的内容，而是会做上一个标记，表示「这个卡片是脏的」，同时完全不显示上面的内容（这一块只是视觉上，不需要做到清空真实 DOM 内容从而不会造成卡顿）。之后按照
 一个固定的时间间隔 `asyncRenderInterval`（越短越丝滑，但卡顿也越高）进行异步渲染。
-
-![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/AsyncRefill.webp)
-{ .medium-imgs }
 
 简而言之就是，不论用户如何滚动，卡片之间总是按照「渲染 A 卡片 -> 间隔 -> 渲染 B 卡片 -> 间隔 -> ...」的固定顺序。这样即便滚动很快，也只是卡片上内容展示没显示而已，稍微等待一会就会逐步显示，类似图片的那种异步出现效果。简化版伪代码如下：
 
@@ -139,92 +137,54 @@ function renderOneDirtySlot(now) {
 
 ---
 
-### 轻量化修改：每帧只动样式，不动结构
+### 轻量化修改 | Lightweight Updates
 
-最后一层是渲染阶段的“克制”。
+在完成**节点复用**和**异步回填**之后，轮盘的主要性能问题基本就已经被拆开了：DOM 数量不会随着文章数量无限增长，内容回填也不会在某一帧突然集中爆发。但这里还有最后一个容易被忽略的问题，就是每一帧到底修改了什么。因为滚动动画本身一定需要逐帧更新，如果我们在 `render()` 里频繁读写布局、创建节点、改 `innerHTML`、重新计算复杂内容，那么前面做的优化还是会被抵消掉。
 
-你现在的 `render()` 里做得很对：
-- 每帧主要改 `transform / opacity / zIndex / visibility`
-- 不在每帧重建节点结构
-- 详情区只有 activeIndex 改变时才更新
+所以我这里采用的思路是：把每一帧的更新范围压到最小。渲染循环只负责计算当前卡片应该出现在什么位置、应该有多大、透明度和层级是多少；至于内容更新、详情预览、标题截断这些相对重的事情，都放到状态变化或异步队列里处理。简而言之，每一帧只做“视觉层”的修改，不做“结构层”的修改。也就是说，动画帧里只改 `transform`、`opacity`、`zIndex`、`visibility` 这类样式属性，不在这里新增/删除 DOM，也不在这里替换大块 HTML。这样浏览器可以更稳定地走合成层更新，减少重新布局和重绘的压力。
 
-也就是把“重活”从每帧中剥离出去。
+![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/LightweightInfo.webp)
+{ .medium-imgs }
 
-核心片段：
+这一步的主要收益是让滚动动画本身保持稳定。即使内容还没回填完，轮盘的位置计算和视觉运动也不会被内容渲染拖住。简化版伪代码如下：
 
 ```js
-function render() {
-  const activeIndex = clamp(Math.round(offset), 0, sourceTracks.length - 1);
-  syncPoolAssignments();
+function renderFrame(offset) {
+  syncPoolAssignments(offset);
 
   for (let i = 0; i < trackPool.length; i++) {
-    const track = trackPool[i];
+    const card = trackPool[i];
     const sourceIndex = poolAssignments[i];
     const sourceDiff = sourceIndex - offset;
 
-    const angle = ((i - (offset - Math.floor(offset))) - getLeadSlotCount()) * getSpacing();
-    const rad = angle * Math.PI / 180;
-    const x = CONFIG.offsetX + Math.cos(rad) * CONFIG.radius - CONFIG.radius;
-    const y = centerY - trackHeight / 2 + Math.sin(rad) * CONFIG.radius;
+    const visual = calculateCardVisual(sourceDiff);
 
-    track.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
-    track.style.opacity = String(opacity);
-    track.style.zIndex = String(CONFIG.activeZIndex - Math.round(Math.abs(sourceDiff)));
+    // Only update lightweight visual styles in the animation frame.
+    card.style.transform = `translate3d(${visual.x}px, ${visual.y}px, 0) scale(${visual.scale})`;
+    card.style.opacity = String(visual.opacity);
+    card.style.zIndex = String(visual.zIndex);
+    card.style.visibility = visual.visible ? 'visible' : 'hidden';
+
+    // Never rebuild content here.
+    if (card.dataset.sourceIndex !== String(sourceIndex)) {
+      markSlotDirty(i, sourceIndex);
+    }
   }
+
+  renderOneDirtySlot(performance.now());
+  requestAnimationFrame(() => renderFrame(nextOffset));
 }
 ```
 
-然后再加上你的“异步队列节流”（`asyncRenderInternal`）：
+值得注意的是：不要在动画帧里读取会强制布局的属性之后，又立刻写样式，比如在循环中反复读取 `offsetHeight / getBoundingClientRect()` 再写 `transform`。如果确实需要测量高度，最好在初始化、resize、内容回填完成之后单独缓存下来。这样 `renderFrame()` 才能保持足够轻，轮盘滚动也会更稳定。
 
-```text
-┌────────────────────────────┐
-│ 队列扫描开始               │
-└────────────┬───────────────┘
-             ↓
-      ┌──────────────────┐
-      │ 有 pending slot? │
-      └───────┬──────────┘
-          否   │   是
-           ↓   │   ↓
-┌──────────────────────┐   ┌────────────────────────────────────┐
-│ 等待下一帧           │   │ 按 slotRenderCursor 选下一个 slot │
-└──────────────────────┘   └────────────────┬───────────────────┘
-                                             ↓
-                               ┌──────────────────────────┐
-                               │ 回填该 slot 的真实内容   │
-                               └────────────┬─────────────┘
-                                            ↓
-                               ┌──────────────────────────┐
-                               │ 记录 slotContentReadyAt  │
-                               └────────────┬─────────────┘
-                                            ↓
-                               ┌──────────────────────────┐
-                               │ 设置 slotRenderUnlockAt  │
-                               └────────────┬─────────────┘
-                                            ↓
-                                     ┌──────────────┐
-                                     │ 还有 pending?│
-                                     └──────┬───────┘
-                                        有   │   无
-                                         ↓   │   ↓
-                            ┌──────────────────────────┐
-                            │ requestAnimationFrame    │
-                            │ 下一轮继续处理           │
-                            └────────────┬─────────────┘
-                                         └────→ 回到「选下一个 slot」
-```
-
-这个节流非常实用。  
-虽然看起来像“故意拖慢”，但实际上是在保护主线程，避免某一帧突然吃一大坨 `innerHTML` 更新。
+---
 
 ## 小结 | Conclusion
 
-如果你也想做这种“看起来无限”的轮盘，真不用一上来就整特别复杂。  
-先把下面这三步做稳，效果就很够用了：
+以上三个方法就是我主要的实现至少**流畅**的思路，就如我最开始说的，这绝对不是最优的方法，我只是提供了一个思路。现在 `Vibe Coding` 已经那么流行了，前端的部分交给 AI 实现实在是非常容易。我觉得有必要整理一些思路方面的设计方法，这对于我们驾驭 AI，或是防止被 AI 替代都是有好处的。如果你也想做这种“看起来无限”的轮盘，或者是其他有的没的样式，不用一上来就考虑特别复杂，在制作的时候吧问题汇总起来然后逐步击破我觉得更重要。我把我的整体思路整理成下面这张思维导图：
 
-1. 固定池子，节点复用。
-2. 先占位，再异步回填。
-3. 每帧只做样式更新，重活拆到队列里慢慢做。
+![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/Mindmap.webp)
+{ .large-imgs }
 
-我自己这版上线后最大的感受是：  
-平时看起来只是“顺一点”，但当你高速滚轮的时候，差距会非常明显。
+如果你觉得我的思路不错，或是有更好的方法和看法，请麻烦留下您宝贵的留言和意见，或者通过我的 [email](mailto:hsuankailiao@gmail.com) 都是可以的，再次感谢你的阅读～
