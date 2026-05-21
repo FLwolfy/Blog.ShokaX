@@ -7,79 +7,51 @@ categories:
 tags:
   - 日志
   - 魔改
-cover: https://imgs.flwolfy.site/img/post/eustia-review/Cover.webp
+cover: https://imgs.flwolfy.site/img/post/shokax-fork/Cover.webp
 date: 2025-11-01
 ---
 
 # 简要说明
 
-范围：本总结基于当前 fork 分支 `main` 相对上游 `upstream/main` 的差异整理，只统计本人 **FLwolfy** 魔改内容的功能性新增与体验增强。  
-整理方式：本文不再按提交时间逐条罗列，而是按功能模块归类；每一类会点名相关主要 commit，再统一说明这组修改解决了什么问题、增加了什么功能。  
+范围：本总结基于当前 fork 分支 `main` 相对主题 *ShokaX* 的上游 `upstream/main` 的差异整理，只统计 *FLwolfy.ShokaX* 魔改内容的功能性新增与体验增强。  
+整理方式：本文不按提交时间逐条罗列，而是按功能模块归类；每一类会点名相关主要 commit，再统一说明这组修改解决了什么问题、增加了什么功能。  
 时间范围主要覆盖 `2025-09-28` 至 `2026-05-17`。同步上游的 merge commit 不计入个人功能新增。
 {.note .warning}
 
 ## 总览
 
-Fork 之后，Hsuan-Kai Liao 对 ShokaX 主题做了一组面向个人博客实际使用的功能增强。整体可以归为以下几类：
+在 Fork 之后，*FLwolfy.ShokaX* 相对 *ShokaX* 主题做了一组面向实际使用的功能增强。整体可以归为以下几类：
 
-- 站点基础配置与资源系统：站点名、菜单、社交链接、图标路径、播放器、Pagefind、Waline、资源递归生成、多语言 root 兼容。
-- 首页与全局视觉体验：沉浸式头图、背景轮播、视差滚动、波浪动画、移动端标题居中、侧边栏头像阴影修正。
+- 资源生成与路径兼容：资源递归生成、子目录资源输出、多语言 root 兼容、特殊字符锚点定位修正。
+- 首页与全局视觉体验：沉浸式头图、背景轮播、视差滚动、波浪动画、移动端标题居中。
 - 内容组织页与分类卡片：首页分类卡片、归档页、分类页、标签页统一布局，分类封面支持本地与远程资源。
 - Markdown 与文章阅读体验：标题装饰、图片表格样式、Markdown attributes、文章页脚开关、Shiki 代码块折叠。
 - Waline 评论系统：服务地址规范化、阅读量统计、最近评论、评论深链、输入框样式、本地统计控制。
 - 侧边栏、目录与搜索交互：侧边栏滚动阴影、快捷工具栏、ToC 点击定位、ToC 实时高亮、Pagefind 点击外部关闭。
 - 实验能力与组件拆分：响应式 siteData、页面可见性标题随机文案、osu wheel 从主题核心中移出。
 
-## 不计入最终功能新增的提交
+## 1. 资源生成与路径兼容
 
-以下提交属于调试、尝试、撤销或中间状态，不作为最终功能新增统计：
-
-- `4829fb1` / `751a21d`：移除评论后又恢复。
-- `45335a9` / `cb7d070` / `c00752e` / `c65bdf7`：Waline path helper 的尝试与撤销。
-- `4ed8f15` / `5075468`：分类卡调试信息添加与移除。
-- `9790780`：同步上游 `theme-shoka-x:main` 的 merge commit，不计入个人功能新增。
-
-## 1. 站点基础配置与资源系统
-
-主要 commit：
-
-- `2a56be1` - commit all changes
-- `b63602c` - Support multiple language root
-
-这一类修改奠定了当前 fork 的基础形态：主题不再只是原版 ShokaX 的默认配置，而是被整理成适合 `Wolfiora` 站点长期使用的一套配置与资源系统。
+这一类修改主要解决资源生成和路径处理的可扩展性问题，让主题在资源目录更复杂、多语言 root、非根目录部署等场景下更稳。
 
 具体功能包括：
 
-- 将站点大标题改为 `Wolfiora`。
-- 重构导航菜单，增加文章、归档、分类、标签、关于本站、站点统计等入口。
-- 配置 GitHub、Twitter、Email 等社交链接。
-- 调整 favicon、Apple Touch Icon、侧边栏头像等资源路径，将核心资源收束到 `core/` 目录。
-- 更换 iconfont 项目，支持自定义菜单图标与站点图标。
-- 启用或准备 Pagefind、Waline、播放器、深色模式等站点能力。
-- 新增 `_images.yml`，作为网站轮播图片备用配置。
 - 扩展资源生成器，使其支持递归读取 `source/_data/{assets}` 下的子目录，并在输出时保留目录结构。
 - 统一 Windows 路径分隔符为 `/`，避免不同系统下生成路径不一致。
 - 增强多语言或非根目录部署场景下的路径处理，引入 `waline.mergeByRoot` 表达多语言评论/浏览量键是否共享。
 - 锚点定位改用 `getElementById(decodeURIComponent(...))`，避免特殊字符在 `querySelector` 中解析失败。
 
-相关文件：
-
-- `_config.yml`
-- `_images.yml`
-- `languages/zh-CN.yml`
-- `scripts/generaters/images.ts`
-- `source/js/_app/globals/tools.ts`
-- `source/assets/core/favicon.ico`
-- `source/assets/core/apple-touch-icon.png`
+> 主要 commit：
+>
+> - `2a56be1` - commit all changes
+> - `b63602c` - Support multiple language root
+>
+> 相关文件：
+>
+> - `scripts/generaters/images.ts`
+> - `source/js/_app/globals/tools.ts`
 
 ## 2. 首页、视觉与响应式体验
-
-主要 commit：
-
-- `2a56be1` - commit all changes
-- `16b5046` - Improve responsive styles and parallax effect
-- `e4373bf` - Make mobile mode title centered
-- `c026f20` - Add little padding to avatar to avoid shadow being covered
 
 这一类修改主要集中在“博客看起来和动起来的方式”。原版主题的结构被保留，但首页头图、滚动视差、颜色、波浪、移动端导航等视觉层都做了明显定制。
 
@@ -94,28 +66,25 @@ Fork 之后，Hsuan-Kai Liao 对 ShokaX 主题做了一组面向个人博客实�
 - 滚动监听使用 `requestAnimationFrame` 节流，减少性能压力。
 - 调整 header、footer、sidebar、quick toolbar 在不同屏幕下的样式。
 - 移动端导航标题居中显示，并通过 `white-space: nowrap` 避免换行破坏导航栏布局。
-- 为侧边栏头像增加少量 padding，避免阴影被容器裁切。
-- 调整烟花粒子颜色、数量、大小与动画持续时间，使动效更轻量。
 
-相关文件：
-
-- `source/css/_colors.styl`
-- `source/css/_common/outline/header/header.styl`
-- `source/css/_common/outline/header/brand.styl`
-- `source/css/_common/outline/header/image.styl`
-- `source/css/_common/outline/header/waves.styl`
-- `source/css/_common/outline/header/tool.styl`
-- `source/css/_common/outline/header/menu.styl`
-- `source/css/_common/outline/sidebar/author.styl`
-- `source/js/_app/pjax/domInit.ts`
+> 主要 commit：
+>
+> - `2a56be1` - commit all changes
+> - `16b5046` - Improve responsive styles and parallax effect
+> - `e4373bf` - Make mobile mode title centered
+>
+> 相关文件：
+>
+> - `source/css/_colors.styl`
+> - `source/css/_common/outline/header/header.styl`
+> - `source/css/_common/outline/header/brand.styl`
+> - `source/css/_common/outline/header/image.styl`
+> - `source/css/_common/outline/header/waves.styl`
+> - `source/css/_common/outline/header/tool.styl`
+> - `source/css/_common/outline/header/menu.styl`
+> - `source/js/_app/pjax/domInit.ts`
 
 ## 3. 内容组织页与分类卡片
-
-主要 commit：
-
-- `2a56be1` - commit all changes
-- `d0aef81` - Update new changes
-- `193feab` - Move cateCard image to cloud
 
 这一类修改把归档、分类、标签和首页分类卡片从零散页面整理成更统一的内容入口。重点不是新增某一个单页，而是让站点的信息架构更一致。
 
@@ -133,25 +102,24 @@ Fork 之后，Hsuan-Kai Liao 对 ShokaX 主题做了一组面向个人博客实�
 - 若分类封面配置为远程 URL，直接写入 `cat.cardCover`；若为本地文件，则继续读取并生成对应资源。
 - 支持从 `category_map` 和 `category-tree.json` 解析分类 slug，并统一转小写匹配，减少配置大小写不一致导致的失败。
 
-相关文件：
-
-- `layout/archive.pug`
-- `layout/category.pug`
-- `layout/tag.pug`
-- `layout/page.pug`
-- `layout/_mixin/card.pug`
-- `source/css/_common/components/pages/home.styl`
-- `scripts/generaters/index.ts`
-- `languages/zh-CN.yml`
+> 主要 commit：
+>
+> - `2a56be1` - commit all changes
+> - `d0aef81` - Update new changes
+> - `193feab` - Move cateCard image to cloud
+>
+> 相关文件：
+>
+> - `layout/archive.pug`
+> - `layout/category.pug`
+> - `layout/tag.pug`
+> - `layout/page.pug`
+> - `layout/_mixin/card.pug`
+> - `source/css/_common/components/pages/home.styl`
+> - `scripts/generaters/index.ts`
+> - `languages/zh-CN.yml`
 
 ## 4. Markdown 与文章阅读体验
-
-主要 commit：
-
-- `2a56be1` - commit all changes
-- `d0aef81` - Update new changes
-- `2c76434` - Update new changes
-- `e252095` - Add codeline collapse for Shiki codeblock
 
 这一类修改集中在文章正文的阅读体验上，包括标题、图片、表格、正文属性、文章页脚和代码块。目标是让长文、图文文章和技术文章都更容易阅读。
 
@@ -176,29 +144,25 @@ Fork 之后，Hsuan-Kai Liao 对 ShokaX 主题做了一组面向个人博客实�
 - 展开时自动计算完整高度，收起后自动滚回代码块位置，避免用户在长代码块中迷失当前位置。
 - 对 Web Component / Shadow DOM 渲染延迟做重试处理，避免代码块还没渲染完成就错过初始化。
 
-相关文件：
-
-- `layout/_mixin/sidebar.pug`
-- `layout/_partials/post/post.pug`
-- `source/js/_app/components/sidebar.ts`
-- `source/js/_app/page/post.ts`
-- `source/css/_common/components/post/expand.styl`
-- `source/css/_common/components/post/md-attrs.styl`
-- `source/css/_common/components/post/post.styl`
-- `source/css/_common/components/pages/pages.styl`
+> 主要 commit：
+>
+> - `2a56be1` - commit all changes
+> - `d0aef81` - Update new changes
+> - `2c76434` - Update new changes
+> - `e252095` - Add codeline collapse for Shiki codeblock
+>
+> 相关文件：
+>
+> - `layout/_mixin/sidebar.pug`
+> - `layout/_partials/post/post.pug`
+> - `source/js/_app/components/sidebar.ts`
+> - `source/js/_app/page/post.ts`
+> - `source/css/_common/components/post/expand.styl`
+> - `source/css/_common/components/post/md-attrs.styl`
+> - `source/css/_common/components/post/post.styl`
+> - `source/css/_common/components/pages/pages.styl`
 
 ## 5. Waline 评论系统
-
-主要 commit：
-
-- `d0aef81` - Update new changes
-- `b290fde` - Add https protocol to waline server URL
-- `b63602c` - Support multiple language root
-- `827f040` - fix pageView lag due to pjax and fix shouldSkipLocalPageview
-- `da11aec` - Fix bug where Pjax refresh cause non-post page add waline pageview
-- `142bc8a` - Fix recent comments not showing on the article page
-- `4cb585c` - Fix and Handle Waline recent comment deep links
-- `4c7ebaf` - Add input highlight border for waline
 
 Waline 是这次 fork 中改动最集中的第三方功能之一。相关修改覆盖了样式、服务地址、阅读量统计、最近评论、评论深链、多语言路径和本地开发统计控制，最终形成了一套更适合 PJAX 博客的评论系统接入方式。
 
@@ -227,26 +191,27 @@ Waline 是这次 fork 中改动最集中的第三方功能之一。相关修改�
 - 修复评论输入框在特定尺寸下出现异常红线的问题。
 - 输入框聚焦时使用主题色内描边高亮，统一评论输入区与当前站点调色板的视觉风格。
 
-相关文件：
-
-- `_config.yml`
-- `source/js/_app/components/comments.ts`
-- `source/js/_app/pjax/refresh.ts`
-- `source/js/_app/globals/tools.ts`
-- `source/css/_common/components/third-party/waline.styl`
-- `source/css/_common/components/third-party/third-party.styl`
+> 主要 commit：
+>
+> - `d0aef81` - Update new changes
+> - `b290fde` - Add https protocol to waline server URL
+> - `b63602c` - Support multiple language root
+> - `827f040` - fix pageView lag due to pjax and fix shouldSkipLocalPageview
+> - `da11aec` - Fix bug where Pjax refresh cause non-post page add waline pageview
+> - `142bc8a` - Fix recent comments not showing on the article page
+> - `4cb585c` - Fix and Handle Waline recent comment deep links
+> - `4c7ebaf` - Add input highlight border for waline
+>
+> 相关文件：
+>
+> - `_config.yml`
+> - `source/js/_app/components/comments.ts`
+> - `source/js/_app/pjax/refresh.ts`
+> - `source/js/_app/globals/tools.ts`
+> - `source/css/_common/components/third-party/waline.styl`
+> - `source/css/_common/components/third-party/third-party.styl`
 
 ## 6. 侧边栏、目录与搜索交互
-
-主要 commit：
-
-- `2a56be1` - commit all changes
-- `d0aef81` - Update new changes
-- `16b5046` - Improve responsive styles and parallax effect
-- `2443356` - Add pagefind autoclose on outside click
-- `3e7cec7` - Add auto aligned toc for sidebar
-- `e3683ad` - Make sidebar toc more accurate
-- `b2d9718` - Make sidebar realtime scrolling identical to final snap
 
 这一类修改主要解决“页面在滚动、点击目录、打开侧栏或搜索时是否顺手”的问题。相比视觉改造，这一组更偏交互细节。
 
@@ -271,20 +236,25 @@ Waline 是这次 fork 中改动最集中的第三方功能之一。相关修改�
 - 使用 `scrollend` 在滚动结束时再同步一次，保证滚动中看到的高亮项与最终停靠后的高亮项一致。
 - 避免 PJAX 后重复绑定旧的滚动监听。
 
-相关文件：
-
-- `source/js/_app/components/sidebar.ts`
-- `source/js/_app/pjax/domInit.ts`
-- `source/js/_app/pjax/siteInit.ts`
-- `source/css/_common/outline/sidebar/sidebar.styl`
-- `source/css/_common/outline/sidebar/quick.styl`
+> 主要 commit：
+>
+> - `2a56be1` - commit all changes
+> - `d0aef81` - Update new changes
+> - `16b5046` - Improve responsive styles and parallax effect
+> - `2443356` - Add pagefind autoclose on outside click
+> - `3e7cec7` - Add auto aligned toc for sidebar
+> - `e3683ad` - Make sidebar toc more accurate
+> - `b2d9718` - Make sidebar realtime scrolling identical to final snap
+>
+> 相关文件：
+>
+> - `source/js/_app/components/sidebar.ts`
+> - `source/js/_app/pjax/domInit.ts`
+> - `source/js/_app/pjax/siteInit.ts`
+> - `source/css/_common/outline/sidebar/sidebar.styl`
+> - `source/css/_common/outline/sidebar/quick.styl`
 
 ## 7. 第三方组件、实验能力与组件拆分
-
-主要 commit：
-
-- `d0aef81` - Update new changes
-- `e4de4b6` - Remove osu wheel (use hexo inject instead)
 
 这一类修改不完全属于某个单一页面，而是围绕第三方组件接入、站点运行时能力和主题核心代码边界做整理。
 
@@ -299,19 +269,24 @@ Waline 是这次 fork 中改动最集中的第三方功能之一。相关修改�
 - 移除曾经内置在主题核心中的 osu wheel / track 相关页面与样式，改为通过 Hexo Inject 或外部注入方式维护。
 - 减少主题核心代码中的强耦合娱乐组件，降低维护成本，同时保留扩展可能。
 
-相关文件：
-
-- `layout/_partials/siteData.pug`
-- `layout/_mixin/track.pug`
-- `source/js/_app/globals/handles.ts`
-- `source/js/_app/pjax/domInit.ts`
-- `source/css/_common/components/third-party/player.styl`
-- `source/css/_common/components/third-party/third-party.styl`
-- `source/css/_common/components/pages/track.styl`
+> 主要 commit：
+>
+> - `d0aef81` - Update new changes
+> - `e4de4b6` - Remove osu wheel (use hexo inject instead)
+>
+> 相关文件：
+>
+> - `layout/_partials/siteData.pug`
+> - `layout/_mixin/track.pug`
+> - `source/js/_app/globals/handles.ts`
+> - `source/js/_app/pjax/domInit.ts`
+> - `source/css/_common/components/third-party/player.styl`
+> - `source/css/_common/components/third-party/third-party.styl`
+> - `source/css/_common/components/pages/track.styl`
 
 ## 小结
 
-这组魔改的核心目标并不是单纯“加功能”，而是把 ShokaX 调整成更贴近个人博客长期维护的形态：站点资源路径更可控，内容组织页更统一，文章阅读体验更完整，Waline 在 PJAX 场景下更稳定，侧边栏和 ToC 交互也更符合实际阅读习惯。
+这组魔改的核心目标并不是单纯“加功能”，而是把 ShokaX 调整成更贴近长期维护的形态：资源路径更可控，内容组织页更统一，文章阅读体验更完整，Waline 在 PJAX 场景下更稳定，侧边栏和 ToC 交互也更符合实际阅读习惯。
 
 如果按维护价值排序，最重要的几组改动是：
 
@@ -319,4 +294,4 @@ Waline 是这次 fork 中改动最集中的第三方功能之一。相关修改�
 - Markdown 与文章阅读体验：直接影响所有文章的展示质量。
 - 内容组织页与分类卡片：让读者更容易浏览站点内容结构。
 - 侧边栏与 ToC：改善长文阅读和目录跳转体验。
-- 站点基础配置与资源系统：为后续所有定制提供稳定基础。
+- 资源生成与路径兼容：为后续扩展和非根目录部署提供稳定基础。
