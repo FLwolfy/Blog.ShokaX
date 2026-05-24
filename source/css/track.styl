@@ -10,26 +10,6 @@ mobile() {
   }
 }
 
-@keyframes track-detail-mobile-fade-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes track-detail-mobile-fade-out {
-  from {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0;
-  }
-}
-
 /* ==============================
    osu-container：整体容器
    ============================== */
@@ -712,24 +692,11 @@ mobile() {
   &.is-visible {
     opacity: 1;
     transform: translateX(0);
-
-    +mobile() {
-      animation: track-detail-mobile-fade-in var(--track-detail-fade-ms) var(--track-detail-fade-ease) both;
-    }
-  }
-
-  &:not(.is-visible) {
-    +mobile() {
-      animation: track-detail-mobile-fade-out var(--track-detail-fade-ms) var(--track-detail-fade-ease) both;
-
-      @media (orientation: portrait) {
-        transform: translateX(0);
-      }
-    }
   }
 
   /* 响应式 */
   +mobile() {
+    --track-detail-shift-x: 0;
     width: 100%;
     height: 60%;
     border: none;
@@ -1242,8 +1209,9 @@ mobile() {
     transform: translateZ(-2.5rem);
   }
 }
-  .anchor::before,
-  .anchor::after {
-    content: none !important;
-    display: none !important;
-  }
+
+.track-post-proxy .track-md .anchor::before,
+.track-post-proxy .track-md .anchor::after {
+  content: none !important;
+  display: none !important;
+}
