@@ -22,7 +22,7 @@ date: 2026-05-03
 
 本人在美化博客的时候，突发奇想想说复刻一个类似 *Osu! Lazer* 那样的轮盘系统来选文章一定很酷，刚好网络上没有找到完全契合我的需求的，想说就自己手写一个。我的需求其实很简单，就只要满足：**可以滚动**挑选、有**预览展示**、支持**无上限**的文章（其实本质上一个博客的文章基本上不会超过三位数，其实这一步可以不用考虑，但是我想说既然做了，那么就尽量做一个一劳永逸的功能）。
 
-![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/OsuWheel.webp)
+![Osu Wheel](https://imgs.flwolfy.site/img/post/infinite-wheel/OsuWheel.webp)
 { .medium-imgs }
 
 最开始我的想法很简单也实现了几乎所有的功能，那就是直接通过 *hexo* 模板先把文章卡片都渲染出来，然后在前端用 `querySelectorAll('.track')` 一次性把全部文章信息抓进来（标题、描述、封面、链接、日期这些），再交给轮盘去排位置和滚动。这套做法在文章少的时候其实很好用，开发成本也低，功能很快就齐了。但问题也很快出现：当我开始高速滚轮、快速拖动，DOM 更新会变得很重，掉帧和闪烁也开始冒出来。  
@@ -39,7 +39,7 @@ date: 2026-05-03
 
 于是我立刻就想到我们可以固定实际渲染的卡片数量，让他们以轮盘的方式轮转，然后只需要在这些卡片不显示的时候替换掉内部的实际内容为所需文章的内容就可以了，这样既能解决同一帧中大量 DOM 更新的问题，也能解决大量卡片带来的内存存储问题。
 
-![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/ReusableNodes.webp)
+![Reusable Nodes](https://imgs.flwolfy.site/img/post/infinite-wheel/ReusableNodes.webp)
 { .medium-imgs }
 
 这一步的主要收益是能保证 DOM 数量恒定，浏览器不用频繁创建/销毁，布局树稳定很多。唯一的难点就在于如何保证正在显示的卡片与所有文章的索引 **index** 之间的同步。给大家提供一个伪代码在下方（实际上因为可能大家的主题之类的不一样，实际代码会有变动，这边只提供伪代码表达逻辑即可）
@@ -79,7 +79,7 @@ function renderWheel(offset) {
 
 在通过**节点复用**解决了轮盘无限增长的问题之后，我们又遇到了一个会严重影响卡顿的问题，具体就是在高速滚动的状态下，会有频繁的内容进行更新和渲染，在极端状况下，某些轮转的卡片可能来不及在一次轮转中渲染出它所需的东西，这就会占据主线程导致大量卡顿，这不是我们想要的。一个粗暴的解决办法是通过限制转轮的最高转速来解决，但是这治标不治本，特别是在文章达到几十上百篇的时候，限制转轮速度会带来很不适的体验（具体来说就是需要转很久）。这个问题其实是由于我们解决第一个问题所带来的，**节点复用**解决了“壳子”的无限增长问题，但带来了频繁的内容切换：如果每次一换位就立刻更新卡片的 DOM，高速滚动时会严重掉帧。
 
-| ![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/WheelLag.webp) | ![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/AsyncRefill.webp) |
+| ![Wheel Lag](https://imgs.flwolfy.site/img/post/infinite-wheel/WheelLag.webp) | ![Async Refill](https://imgs.flwolfy.site/img/post/infinite-wheel/AsyncRefill.webp) |
 |---|---|
 {: .medium-imgs .no-borders}
 
@@ -143,7 +143,7 @@ function renderOneDirtySlot(now) {
 
 所以我这里采用的思路是：把每一帧的更新范围压到最小。渲染循环只负责计算当前卡片应该出现在什么位置、应该有多大、透明度和层级是多少；至于内容更新、详情预览、标题截断这些相对重的事情，都放到状态变化或异步队列里处理。简而言之，每一帧只做“视觉层”的修改，不做“结构层”的修改。也就是说，动画帧里只改 `transform`、`opacity`、`zIndex`、`visibility` 这类样式属性，不在这里新增/删除 DOM，也不在这里替换大块 HTML。这样浏览器可以更稳定地走合成层更新，减少重新布局和重绘的压力。
 
-![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/LightweightInfo.webp)
+![Lightweight Info](https://imgs.flwolfy.site/img/post/infinite-wheel/LightweightInfo.webp)
 { .medium-imgs }
 
 这一步的主要收益是让滚动动画本身保持稳定。即使内容还没回填完，轮盘的位置计算和视觉运动也不会被内容渲染拖住。简化版伪代码如下：
@@ -184,7 +184,7 @@ function renderFrame(offset) {
 
 以上三个方法就是我主要的实现至少**流畅**的思路，就如我最开始说的，这绝对不是最优的方法，我只是提供了一个思路。现在 `Vibe Coding` 已经那么流行了，前端的部分交给 AI 实现实在是非常容易。我觉得有必要整理一些思路方面的设计方法，这对于我们驾驭 AI，或是防止被 AI 替代都是有好处的。如果你也想做这种“看起来无限”的轮盘，或者是其他有的没的样式，不用一上来就考虑特别复杂，在制作的时候吧问题汇总起来然后逐步击破我觉得更重要。我把我的整体思路整理成下面这张思维导图：
 
-![Overview](https://imgs.flwolfy.site/img/post/infinite-wheel/Mindmap.webp)
+![Mind Map](https://imgs.flwolfy.site/img/post/infinite-wheel/Mindmap.webp)
 { .large-imgs }
 
 如果你觉得我的思路不错，或是有更好的方法和看法，请麻烦留下您宝贵的留言和意见，或者通过我的 [email](mailto:hsuankailiao@gmail.com) 都是可以的，再次感谢你的阅读～
