@@ -14,12 +14,6 @@ style.
   }
 script.
   (function () {
-    var root = document.documentElement;
-    root.classList.add('zh-auto-pending');
-    // 防止极端网络下长期白屏；正常情况会被 auto-zh.js 中 reveal() 提前清掉
-    window.__zhAutoRevealTimer = window.setTimeout(function () {
-      root.classList.remove('zh-auto-pending');
-      window.__zhAutoRevealTimer = null;
-    }, 3200);
+    document.documentElement.classList.add('zh-auto-pending');
   })();
 script(src=url_for('/js/auto-zh.js'))
