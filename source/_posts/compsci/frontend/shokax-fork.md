@@ -15,7 +15,7 @@ date: 2026-05-21
 
 范围：本总结基于当前 fork 分支 `main` 相对主题 *ShokaX* 的上游 `upstream/main` 的差异整理，只统计 *FLwolfy.ShokaX* 魔改内容的功能性新增与体验增强。  
 整理方式：本文不按提交时间逐条罗列，而是按功能模块归类；每一类会点名相关主要 commit，再统一说明这组修改解决了什么问题、增加了什么功能。  
-时间范围主要覆盖 `2025-09-28` 至 `2026-05-17`。同步上游的 merge commit 不计入个人功能新增。
+时间范围主要覆盖 `2025-09-28` 至 `2026-06-07`。同步上游的 merge commit 不计入个人功能新增。
 {.note .warning}
 
 ## 总览
@@ -25,7 +25,7 @@ date: 2026-05-21
 - 资源生成与路径兼容：资源递归生成、子目录资源输出、多语言 root 兼容、特殊字符锚点定位修正。
 - 首页与全局视觉体验：沉浸式头图、背景轮播、视差滚动、波浪动画、移动端标题居中。
 - 内容组织页与分类卡片：首页分类卡片、归档页、分类页、标签页统一布局，分类封面支持本地与远程资源。
-- Markdown 与文章阅读体验：标题装饰、图片表格样式、Markdown attributes、文章页脚开关、Shiki 代码块折叠。
+- Markdown 与文章阅读体验：标题装饰、图片表格样式、Markdown attributes、文章页脚开关、Shiki 代码块折叠、现代化图片查看器。
 - Waline 评论系统：服务地址规范化、阅读量统计、最近评论、评论深链、输入框样式、本地统计控制。
 - 侧边栏、目录与搜索交互：侧边栏滚动阴影、快捷工具栏、ToC 点击定位、ToC 实时高亮、Pagefind 点击外部关闭。
 - 实验能力与组件拆分：响应式 siteData、页面可见性标题随机文案、osu wheel 从主题核心中移出。
@@ -143,6 +143,16 @@ date: 2026-05-21
 - 折叠状态下显示最大高度、底部渐隐遮罩和展开按钮。
 - 展开时自动计算完整高度，收起后自动滚回代码块位置，避免用户在长代码块中迷失当前位置。
 - 对 Web Component / Shadow DOM 渲染延迟做重试处理，避免代码块还没渲染完成就错过初始化。
+- 重构文章图片查看功能，移除原有基于 `hana-img-viewer` 和 Vue 的逐图组件挂载方式。
+- 不再使用 `replaceWith()` 替换正文图片，保留原始 `<img>` 节点及其 `alt`、`title`、懒加载和正文布局。
+- 新增站点级全屏图片查看层，支持暗色毛玻璃背景、图片计数、标题说明、查看原图、上一张和下一张切换。
+- 支持按钮、滚轮、双击和移动端双指缩放；放大后可以使用鼠标或触摸拖拽查看图片细节。
+- 支持方向键切换图片、`Esc` 关闭、`+` / `-` 缩放和 `0` 复位。
+- 查看器图片以浏览器视口的 `50% / 50%` 为基准定位，避免横图、竖图和表格图片因可用区域留白不对称而视觉偏移。
+- 查看器通过固定定位覆盖页面，不修改 `body` 的 `overflow`、宽度或内边距，避免滚动条消失导致文章布局在打开和关闭时横向跳动。
+- 在查看器打开期间直接拦截遮罩层上的滚轮、触摸和页面滚动快捷键，使背景保持当前位置，同时不改变原页面尺寸。
+- 增加移动端安全区域、响应式工具栏和 `prefers-reduced-motion` 适配。
+- 从主题依赖中彻底移除不再使用的 `hana-img-viewer`。
 
 > 主要 commit：
 >
@@ -150,14 +160,18 @@ date: 2026-05-21
 > - `d0aef81` - Update new changes
 > - `2c76434` - Update new changes
 > - `e252095` - Add codeline collapse for Shiki codeblock
+> - 当前修改（待提交）- Replace Hana image viewer and preserve post layout
 >
 > 相关文件：
 >
+> - `package.json`
 > - `layout/_mixin/sidebar.pug`
 > - `layout/_partials/post/post.pug`
 > - `source/js/_app/components/sidebar.ts`
+> - `source/js/_app/page/imageviewer.ts`
 > - `source/js/_app/page/post.ts`
 > - `source/css/_common/components/post/expand.styl`
+> - `source/css/_common/components/post/image-viewer.styl`
 > - `source/css/_common/components/post/md-attrs.styl`
 > - `source/css/_common/components/post/post.styl`
 > - `source/css/_common/components/pages/pages.styl`
@@ -286,7 +300,7 @@ Waline 是这次 fork 中改动最集中的第三方功能之一。相关修改�
 
 ## 小结
 
-这组魔改的核心目标并不是单纯“加功能”，而是把 ShokaX 调整成更贴近长期维护的形态：资源路径更可控，内容组织页更统一，文章阅读体验更完整，Waline 在 PJAX 场景下更稳定，侧边栏和 ToC 交互也更符合实际阅读习惯。
+这组魔改的核心目标并不是单纯“加功能”，而是把 ShokaX 调整成更贴近长期维护的形态：资源路径更可控，内容组织页更统一，文章阅读体验更完整，图片查看不再破坏正文节点和页面布局，Waline 在 PJAX 场景下更稳定，侧边栏和 ToC 交互也更符合实际阅读习惯。
 
 如果按维护价值排序，最重要的几组改动是：
 
