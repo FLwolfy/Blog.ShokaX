@@ -153,6 +153,10 @@ date: 2026-05-21
 - 在查看器打开期间直接拦截遮罩层上的滚轮、触摸和页面滚动快捷键，使背景保持当前位置，同时不改变原页面尺寸。
 - 增加移动端安全区域、响应式工具栏和 `prefers-reduced-motion` 适配。
 - 从主题依赖中彻底移除不再使用的 `hana-img-viewer`。
+- 修复执行 `bash local-build.sh` 后 `hana-img-viewer` 被重新写回博客根目录 `package.json` 和 `pnpm-lock.yaml` 的问题。
+- 问题来自构建流程最后调用的 `toolbox/hoistdep.mjs`：原逻辑会访问 npm 镜像，读取官方最新版 `hexo-theme-shokax` 的依赖，并通过 `pnpm add` 将这些依赖提升到博客根目录。由于官方版本仍然依赖 `hana-img-viewer`，本地删除会在每次构建后失效。
+- 将依赖提升的数据源改为当前 fork 中的 `themes/shokaX/package.json`，使构建工具同步本地主题实际声明的依赖，不再受 npm 上官方最新版依赖清单影响。
+- 保留原有依赖提升机制，因此本地主题后续新增或移除依赖时，`local-build.sh` 仍然能够正常同步到博客根项目。
 
 > 主要 commit：
 >
@@ -160,11 +164,14 @@ date: 2026-05-21
 > - `d0aef81` - Update new changes
 > - `2c76434` - Update new changes
 > - `e252095` - Add codeline collapse for Shiki codeblock
-> - 当前修改（待提交）- Replace Hana image viewer and preserve post layout
+> - `44ee048` - Reforged imageviewer and get rid of hana-img-viewer
+> - `ebbf68d` - Polish imageviewer
+> - `56110b4` - Make dependencies using local package.json
 >
 > 相关文件：
 >
 > - `package.json`
+> - `toolbox/lib.mjs`
 > - `layout/_mixin/sidebar.pug`
 > - `layout/_partials/post/post.pug`
 > - `source/js/_app/components/sidebar.ts`
