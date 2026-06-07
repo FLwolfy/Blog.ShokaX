@@ -26,9 +26,6 @@ importers:
       esbuild:
         specifier: ^0.25.8
         version: 0.25.10
-      hana-img-viewer:
-        specifier: ^1.2.3
-        version: 1.2.7
       hexo:
         specifier: ^7.3.0
         version: 7.3.0(chokidar@3.6.0)
@@ -77,9 +74,6 @@ importers:
       hexo-theme-landscape:
         specifier: ^1.0.0
         version: 1.1.0
-      hexo-theme-shokax:
-        specifier: ^0.5.4
-        version: 0.5.4(@types/node@24.5.2)(chalk@4.1.2)(chokidar@3.6.0)(postcss@8.5.6)(rollup@4.52.0)(typescript@5.9.2)(vite@7.1.7(@types/node@24.5.2)(jiti@2.6.0)(stylus@0.62.0))
       hexo-util:
         specifier: ^3.3.0
         version: 3.3.0
@@ -1674,9 +1668,6 @@ packages:
     resolution: {integrity: sha512-ax7ZYomf6jqPTQ4+XCpUGyXKHk5WweS+e05MBO4/y3WJ5RkmPXNKvX+bx1behVILVwr6JSQvZAku021CHPXG3Q==}
     engines: {node: '>=10'}
 
-  hana-img-viewer@1.2.7:
-    resolution: {integrity: sha512-UV7wyOjRO2Kyr/TRHZgUGuhPZHSv91ypNXDdIQNzOuFDpbXs05cv91qknBuU2BDZk27MqZuPkAcRlvVNT8KLMg==}
-
   has-ansi@2.0.0:
     resolution: {integrity: sha512-C8vBJ8DwUCx19vhm7urhTuUsr4/IyP6l4VzNQDv+ryHQObW3TTTp9yB68WpYgRe2bbaGuZ/se74IqFeVnMnLZg==}
     engines: {node: '>=0.10.0'}
@@ -1835,10 +1826,6 @@ packages:
 
   hexo-theme-landscape@1.1.0:
     resolution: {integrity: sha512-nszjixBEiEDZjf7glAGbHg0nKGHZdUDwzFVVdRDeu4FeHfGcY5CZNl9sF4vSligjnD8IwFXpDfx5E+GRmNKvWg==}
-
-  hexo-theme-shokax@0.5.4:
-    resolution: {integrity: sha512-BYib864pl1oQk3JLTWoTlFDfpe17WLWPh4yKYjRD9/PcEYdIoi4PTG8TMEJmW7b+dJwZHLJi6YyFKbsdkcMT8A==}
-    engines: {node: '>=20.0.0'}
 
   hexo-util@0.6.3:
     resolution: {integrity: sha512-zPxaqCWZz3/25SAB4FlrRtWktJ+Pr+vBiv/nyHpXKgXPt1m70liViKlRwWLqDmRjJ72x6/k4qCEeXHajvcGHUw==}
@@ -5097,8 +5084,6 @@ snapshots:
     dependencies:
       duplexer: 0.1.2
 
-  hana-img-viewer@1.2.7: {}
-
   has-ansi@2.0.0:
     dependencies:
       ansi-regex: 2.1.1
@@ -5338,46 +5323,6 @@ snapshots:
       - supports-color
 
   hexo-theme-landscape@1.1.0: {}
-
-  hexo-theme-shokax@0.5.4(@types/node@24.5.2)(chalk@4.1.2)(chokidar@3.6.0)(postcss@8.5.6)(rollup@4.52.0)(typescript@5.9.2)(vite@7.1.7(@types/node@24.5.2)(jiti@2.6.0)(stylus@0.62.0)):
-    dependencies:
-      '@algolia/client-search': 5.37.0
-      '@common.js/p-limit': 6.1.0
-      '@waline/client': 3.6.0(typescript@5.9.2)
-      algoliasearch: 5.34.1
-      es-toolkit: 1.39.10
-      esbuild: 0.25.10
-      hana-img-viewer: 1.2.7
-      hexo: 7.3.0(chokidar@3.6.0)
-      hexo-algoliasearch: 2.0.1
-      hexo-feed: 1.1.2(chalk@4.1.2)(hexo@7.3.0(chokidar@3.6.0))
-      hexo-fs: 5.0.0
-      hexo-pagination: 4.0.0
-      hexo-renderer-aether: 0.0.6(chokidar@3.6.0)
-      hexo-renderer-pug: 3.0.0
-      hexo-util: 3.3.0
-      instantsearch.js: 4.80.0(algoliasearch@5.34.1)
-      js-yaml: 4.1.0
-      katex: 0.16.22
-      mouse-firework: 0.1.1
-      nyx-player: 0.1.1(postcss@8.5.6)(rollup@4.52.0)(typescript@5.9.2)(vite@7.1.7(@types/node@24.5.2)(jiti@2.6.0)(stylus@0.62.0))
-      shokax-uikit: 0.0.5(@types/node@24.5.2)(rollup@4.52.0)(typescript@5.9.2)(vite@7.1.7(@types/node@24.5.2)(jiti@2.6.0)(stylus@0.62.0))
-      theme-shokax-anime: 0.0.8
-      twikoo: 1.6.44
-      vue: 3.5.21(typescript@5.9.2)
-    transitivePeerDependencies:
-      - '@nuxt/kit'
-      - '@pinia/nuxt'
-      - '@types/node'
-      - '@unocss/webpack'
-      - chalk
-      - chokidar
-      - postcss
-      - rolldown
-      - rollup
-      - supports-color
-      - typescript
-      - vite
 
   hexo-util@0.6.3:
     dependencies:
