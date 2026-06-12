@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "categories": [
     {
       "name": "编程",
@@ -7,9 +7,11 @@
       "children": [
         { "name": "前端", "slug": "frontend" },
         { "name": "后端", "slug": "backend" },
+        { "name": "基础", "slug": "basics" },
         { "name": "算法", "slug": "algorithm" },
         { "name": "工具", "slug": "tools" },
-        { "name": "图形学", "slug": "graphics" }
+        { "name": "图形学", "slug": "graphics" },
+        { "name": "游戏开发", "slug": "gamedev" }
       ]
     },
     {
